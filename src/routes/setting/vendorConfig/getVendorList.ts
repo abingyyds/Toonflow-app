@@ -4,6 +4,7 @@ import u from "@/utils";
 import { getEffectiveVendorConfig } from "@/utils/userConfig";
 import { ensureSubrouterVendor } from "@/utils/subrouter";
 import { INTERNAL_ROUTER_VENDOR_ID, isHiddenBuiltInVendorId } from "@/utils/vendorVisibility";
+import { isEletron } from "@/utils/getPath";
 const router = express.Router();
 
 export default router.post("/", async (req, res) => {
@@ -20,7 +21,7 @@ export default router.post("/", async (req, res) => {
           vendor = null;
         }
         if (!vendor) {
-          await u.db("o_vendorConfig").where("id", item.id).delete();
+          if (isEletron()) await u.db("o_vendorConfig").where("id", item.id).delete();
           return null;
         }
         const effective = await getEffectiveVendorConfig(item.id!);

@@ -4,6 +4,8 @@ import jwt from "jsonwebtoken";
 import { success, error } from "@/lib/responseFormat";
 import { validateFields } from "@/middleware/middleware";
 import { z } from "zod";
+import { isEletron } from "@/utils/getPath";
+import { getSessionSigningKey } from "@/utils/sessionSigning";
 import { formatSubrouterError, loginAndPrepareSubrouter, loginWithDefaultSubrouterProviders, SubrouterProvider, toPublicSubrouterAccount } from "@/utils/subrouter";
 const router = express.Router();
 
@@ -51,18 +53,18 @@ export default router.post(
       }
     }
 
-    const data = await u.db("o_user").where("name", "=", username).first();
+    const data = isEletron() ? await u.db("o_user").where("name", "=", username).first() : undefined;
 
-    if (data && data!.password == password && data!.name == username) {
-      const tokenData = await u.db("o_setting").where("key", "tokenKey").first();
-      if (!tokenData) return res.status(400).send(error("未找到tokenKey"));
+    if (data && data.password === password && data.name === username) {
+      const tokenKey = await getSessionSigningKey();
+      if (!tokenKey) return res.status(400).send(error("未找到tokenKey"));
       const token = setToken(
         {
           id: data!.id,
           name: data!.name,
         },
         "180Days",
-        tokenData?.value as string,
+        tokenKey,
       );
 
       return res.status(200).send(success({ token: "Bearer " + token, name: data!.name, id: data!.id }, "登录成功"));

@@ -3,6 +3,12 @@ import fs from "fs";
 import path from "path";
 import u from "@/utils";
 import { getEffectiveVendorConfig } from "@/utils/userConfig";
+import { isEletron } from "@/utils/getPath";
+import { subrouterVendorCode } from "@/utils/subrouter";
+import { INTERNAL_ROUTER_VENDOR_ID } from "@/utils/vendorVisibility";
+import rawVendorData from "@/lib/vendor.json";
+
+const bundledVendorCode: Record<string, string> = rawVendorData;
 
 export function writeCode(id: string | number, tsCode: string) {
   const rootDir = u.getPath("vendor")
@@ -14,6 +20,9 @@ export function writeCode(id: string | number, tsCode: string) {
 }
 
 export function getCode(id: string): string {
+  if (!isEletron()) {
+    return id === INTERNAL_ROUTER_VENDOR_ID ? subrouterVendorCode() : bundledVendorCode[`${id}.ts`] ?? "";
+  }
   const rootDir = u.getPath("vendor");
   const targetFile = path.join(rootDir, `${id}.ts`);
   if (!fs.existsSync(targetFile)) return "";

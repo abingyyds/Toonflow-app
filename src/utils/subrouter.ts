@@ -2,6 +2,8 @@ import axios, { AxiosError, AxiosInstance } from "axios";
 import jwt from "jsonwebtoken";
 import db from "@/utils/db";
 import { getCode, writeCode } from "@/utils/vendor";
+import { isEletron } from "@/utils/getPath";
+import { getSessionSigningKey } from "@/utils/sessionSigning";
 import { upsertUserAgentDeploy, upsertUserVendorConfig } from "@/utils/userConfig";
 
 export type SubrouterProvider = "subrouterai" | "sub2api";
@@ -188,6 +190,7 @@ function getErrorMessage(err: unknown): string {
 function getAxios(baseUrl: string, headers: Record<string, string> = {}, timeout = 30000): AxiosInstance {
   return axios.create({
     baseURL: apiBase(baseUrl),
+    maxRedirects: isEletron() ? undefined : 0,
     timeout,
     headers,
     validateStatus: (status) => status >= 200 && status < 300,
@@ -256,12 +259,21 @@ function getEnvLoginProviders(): SubrouterLoginProvider[] {
   return normalizeLoginProviders(providers);
 }
 
+function configuredSubrouterLoginProviders(): SubrouterLoginProvider[] {
+  return normalizeLoginProviders([
+    ...subrouterAIOnly(getEnvLoginProviders()),
+    { provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL },
+  ]);
+}
+
 export async function getDefaultSubrouterLoginProviders(): Promise<SubrouterLoginProvider[]> {
-  const providers: SubrouterLoginProvider[] = [...subrouterAIOnly(getEnvLoginProviders())];
+  if (!isEletron()) return configuredSubrouterLoginProviders();
   const setting = await db("o_setting").where("key", SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY).first();
-  providers.push(...subrouterAIOnly(parseLoginProviders(setting?.value)));
-  providers.push({ provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL });
-  return normalizeLoginProviders(providers);
+  return normalizeLoginProviders([
+    ...subrouterAIOnly(getEnvLoginProviders()),
+    ...subrouterAIOnly(parseLoginProviders(setting?.value)),
+    { provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL },
+  ]);
 }
 
 function extractItems(data: any): any[] {
@@ -480,10 +492,8 @@ async function fetchSubrouterAIModels(account: StoredAccount): Promise<ModelFetc
 
 async function fetchGatewayModels(baseUrl: string, apiKey: string): Promise<NormalizedModel[]> {
   if (!apiKey) return [];
-  const res = await axios.get(`${gatewayBase(baseUrl)}/models`, {
-    timeout: 30000,
-    headers: { Authorization: bearer(apiKey) },
-  });
+  const client = getAxios(baseUrl, { Authorization: bearer(apiKey) });
+  const res = await client.get(`${gatewayBase(baseUrl)}/models`);
   return normalizeModels(extractItems(res.data).map((item) => ({ id: item.id || item.model || item.name, category: item.category || item.type })));
 }
 
@@ -575,7 +585,7 @@ function buildModelNotice(result: ModelFetchResult, defaultTextModel?: Normalize
   return undefined;
 }
 
-function subrouterVendorCode(): string {
+export function subrouterVendorCode(): string {
   return `
 type VideoMode = "singleImage" | "startEndRequired" | "endFrameOptional" | "startFrameOptional" | "text" | string[];
 interface TextModel { name: string; modelName: string; type: "text"; think: boolean; }
@@ -891,6 +901,7 @@ export async function ensureSubrouterVendor(): Promise<void> {
   if (!existing) {
     await db("o_vendorConfig").insert({ id: SUBROUTER_VENDOR_ID, inputValues: "{}", models: "[]", enable: 0 });
   }
+  if (!isEletron()) return;
   const code = getCode(SUBROUTER_VENDOR_ID);
   // 按 author 判定自动模板：name 改过三次（SubRouter 智能路由 / 内置智能路由 / 模型服务），不能用它匹配
   const isAutoSubrouterVendor = !code || code.includes('author: "ToonFlow"');
@@ -939,9 +950,19 @@ export async function getStoredSubrouterAccount(userId: number, provider?: Subro
 
 async function authenticateSubrouter(options: SubrouterLoginOptions): Promise<LoginResult> {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  return options.provider === "subrouterai"
-    ? await loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs)
-    : await loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
+  if (isEletron()) {
+    return options.provider === "subrouterai"
+      ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs)
+      : loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
+  }
+
+  // Hosted accounts must come from the configured SubRouter deployment.
+  // The upstream user ID by itself does not identify a user at another gateway.
+  const trusted = configuredSubrouterLoginProviders().find((source) => source.provider === options.provider && apiBase(source.baseUrl) === apiBase(baseUrl));
+  if (!trusted) throw new Error("托管版仅支持平台配置的模型账号登录");
+  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs);
+  if (!/^[1-9]\d*$/.test(login.externalUserId ?? "")) throw new Error("模型账号登录未返回有效的用户 ID");
+  return login;
 }
 
 async function prepareSubrouterLogin(login: LoginResult, fallbackUsername: string, fallbackPassword: string): Promise<PreparedSubrouterLogin> {
@@ -964,9 +985,9 @@ async function prepareSubrouterLogin(login: LoginResult, fallbackUsername: strin
   });
   const defaultTextModel = await autoSelectDefaultTextAgentModels(localUser.id, models);
 
-  const tokenData = await db("o_setting").where("key", "tokenKey").first();
-  if (!tokenData?.value) throw new Error("未找到 ToonFlow tokenKey");
-  const token = signToken({ id: localUser.id, name: localUser.name }, "180Days", tokenData.value);
+  const tokenKey = await getSessionSigningKey();
+  if (!tokenKey) throw new Error("未找到 ToonFlow tokenKey");
+  const token = signToken({ id: localUser.id, name: localUser.name }, "180Days", tokenKey);
 
   return {
     token: `Bearer ${token}`,
@@ -1006,7 +1027,7 @@ async function ensureLocalUser(name: string, fallbackPassword: string): Promise<
   if (existing?.id) return { id: existing.id, name: existing.name || name };
   const max = await db("o_user").max<{ maxId?: number }>("id as maxId").first();
   const id = Math.max(Number(max?.maxId || 0) + 1, Date.now());
-  await db("o_user").insert({ id, name, password: fallbackPassword });
+  await db("o_user").insert({ id, name, password: isEletron() ? fallbackPassword : null });
   return { id, name };
 }
 

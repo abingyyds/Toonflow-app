@@ -18,6 +18,8 @@ import jwt from "jsonwebtoken";
 import socketInit from "@/socket/index";
 import { isEletron } from "@/utils/getPath";
 import { normalizeAuthUser, runWithUser } from "@/utils/requestContext";
+import { restrictDesktopOperations } from "@/middleware/desktopOperations";
+import { getSessionSigningKey } from "@/utils/sessionSigning";
 
 const app = express();
 const server = http.createServer(app);
@@ -1160,6 +1162,7 @@ export default async function startServe(randomPort: Boolean = false) {
 
   app.use(logger("dev"));
   app.use(cors({ origin: "*" }));
+  restrictDesktopOperations(app);
   app.use(express.json({ limit: "100mb" }));
   app.use(express.urlencoded({ extended: true, limit: "100mb" }));
   app.get("/healthz", (_, res) => res.status(200).send("ok"));
@@ -1272,9 +1275,8 @@ export default async function startServe(randomPort: Boolean = false) {
   }
   console.log("静态网站目录:", webDir);
   app.use(async (req, res, next) => {
-    const setting = await u.db("o_setting").where("key", "tokenKey").select("value").first();
-    if (!setting) return res.status(444).send({ message: "服务器秘钥未配置，请联系管理员" });
-    const { value: tokenKey } = setting;
+    const tokenKey = await getSessionSigningKey();
+    if (!tokenKey) return res.status(444).send({ message: "服务器秘钥未配置，请联系管理员" });
     // 从 header 或 query 参数获取 token
     const rawToken = req.headers.authorization || (req.query.token as string) || "";
     const token = rawToken.replace("Bearer ", "");
@@ -1284,7 +1286,7 @@ export default async function startServe(randomPort: Boolean = false) {
 
     if (!token) return res.status(401).send({ message: "未提供token" });
     try {
-      const decoded = jwt.verify(token, tokenKey as string);
+      const decoded = jwt.verify(token, tokenKey, { algorithms: ["HS256"] });
       const authUser = normalizeAuthUser(decoded);
       if (!authUser) return res.status(401).send({ message: "无效的token" });
       (req as any).user = decoded;

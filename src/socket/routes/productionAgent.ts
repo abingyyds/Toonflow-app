@@ -7,15 +7,15 @@ import * as agent from "@/agents/productionAgent/index";
 import ChatKit from "@/socket/chatKit";
 import { AuthUser, normalizeAuthUser, runWithUser } from "@/utils/requestContext";
 import { buildAgentMemoryIsolationKey } from "@/utils/agent/isolation";
+import { getSessionSigningKey } from "@/utils/sessionSigning";
 
 async function verifyToken(rawToken: string): Promise<AuthUser | null> {
-  const setting = await u.db("o_setting").where("key", "tokenKey").select("value").first();
-  if (!setting) return null;
-  const { value: tokenKey } = setting;
   if (!rawToken) return null;
+  const tokenKey = await getSessionSigningKey();
+  if (!tokenKey) return null;
   const token = rawToken.replace("Bearer ", "");
   try {
-    const decoded = jwt.verify(token, tokenKey as string);
+    const decoded = jwt.verify(token, tokenKey, { algorithms: ["HS256"] });
     return normalizeAuthUser(decoded) ?? null;
   } catch (err) {
     return null;
