@@ -273878,7 +273878,7 @@ init_sessionSigning();
 init_subrouter();
 var app = (0, import_express192.default)();
 var server = import_node_http.default.createServer(app);
-var WEB_CACHE_VERSION = "v12";
+var WEB_CACHE_VERSION = "v13";
 var WEB_MAIN_SCRIPT_PREFIX = "toonflow-inline-main";
 var WEB_STYLESHEET_PREFIX = "toonflow-inline-style";
 var LONG_CACHE_SECONDS = 60 * 60 * 24 * 365;
@@ -274194,15 +274194,18 @@ function getLoginTurnstilePatch() {
   }
 
   function findLoginSubmitAnchor() {
+    var btn = document.querySelector(".loginPage .loginBtn, .loginBtn");
+    if (btn && btn.offsetParent) {
+      return { form: btn.parentElement || document.body, button: btn };
+    }
     var pwd = document.querySelector('input[type="password"]');
     if (!pwd || !pwd.offsetParent) return null;
-    var form = pwd.closest("form") || pwd.parentElement;
-    if (!form) return null;
-    var buttons = form.querySelectorAll("button");
+    var root = pwd.closest(".loginPage, form") || document.body;
+    var buttons = root.querySelectorAll("button");
     for (var i = 0; i < buttons.length; i++) {
       var text = (buttons[i].textContent || "").trim();
       if (/\u767B\u5F55|login/i.test(text)) {
-        return { form: form, button: buttons[i] };
+        return { form: buttons[i].parentElement || root, button: buttons[i] };
       }
     }
     return null;

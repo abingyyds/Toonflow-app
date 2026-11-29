@@ -25,7 +25,7 @@ import { getSubrouterTurnstileConfig } from "@/utils/subrouter";
 
 const app = express();
 const server = http.createServer(app);
-const WEB_CACHE_VERSION = "v12";
+const WEB_CACHE_VERSION = "v13";
 const WEB_MAIN_SCRIPT_PREFIX = "toonflow-inline-main";
 const WEB_STYLESHEET_PREFIX = "toonflow-inline-style";
 const LONG_CACHE_SECONDS = 60 * 60 * 24 * 365;
@@ -343,15 +343,18 @@ function getLoginTurnstilePatch() {
   }
 
   function findLoginSubmitAnchor() {
+    var btn = document.querySelector(".loginPage .loginBtn, .loginBtn");
+    if (btn && btn.offsetParent) {
+      return { form: btn.parentElement || document.body, button: btn };
+    }
     var pwd = document.querySelector('input[type="password"]');
     if (!pwd || !pwd.offsetParent) return null;
-    var form = pwd.closest("form") || pwd.parentElement;
-    if (!form) return null;
-    var buttons = form.querySelectorAll("button");
+    var root = pwd.closest(".loginPage, form") || document.body;
+    var buttons = root.querySelectorAll("button");
     for (var i = 0; i < buttons.length; i++) {
       var text = (buttons[i].textContent || "").trim();
       if (/登录|login/i.test(text)) {
-        return { form: form, button: buttons[i] };
+        return { form: buttons[i].parentElement || root, button: buttons[i] };
       }
     }
     return null;
