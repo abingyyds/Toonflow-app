@@ -1,6 +1,6 @@
 import db from "@/utils/db";
 import { getCurrentUserId } from "@/utils/requestContext";
-import getPath from "@/utils/getPath";
+import getPath, { isEletron } from "@/utils/getPath";
 import path from "path";
 
 export interface VendorConfigRow {
@@ -123,19 +123,24 @@ export async function getEffectiveVendorConfig(vendorId: string, userId = getCur
   if (!userId) return global;
 
   const userConfig = await db("o_userVendorConfig").where({ userId, vendorId }).first();
-  if (!userConfig) return global;
+  const inheritGlobalCredentials = isEletron();
+  if (!userConfig) {
+    return inheritGlobalCredentials ? global : { ...global, inputValues: "{}", enable: 0, userId };
+  }
 
-  const inputValues = {
-    ...parseJsonObject(global.inputValues),
-    ...parseJsonObject(userConfig.inputValues),
-  };
+  const inputValues = inheritGlobalCredentials
+    ? {
+        ...parseJsonObject(global.inputValues),
+        ...parseJsonObject(userConfig.inputValues),
+      }
+    : parseJsonObject(userConfig.inputValues);
   const models = [...parseJsonArray(global.models), ...parseJsonArray(userConfig.models)];
 
   return {
     ...global,
     inputValues: JSON.stringify(inputValues),
     models: JSON.stringify(models),
-    enable: userConfig.enable ?? global.enable,
+    enable: inheritGlobalCredentials ? (userConfig.enable ?? global.enable) : (userConfig.enable ?? 0),
     userId,
   };
 }
@@ -151,21 +156,26 @@ export async function getEffectiveEnabledVendors(userId = getCurrentUserId()): P
     enable?: number | null;
   }>;
   const userByVendor = new Map(userRows.map((row) => [row.vendorId, row]));
+  const inheritGlobalCredentials = isEletron();
 
   return globalRows
     .map((global) => {
       const userConfig = userByVendor.get(global.id);
-      if (!userConfig) return global;
-      const inputValues = {
-        ...parseJsonObject(global.inputValues),
-        ...parseJsonObject(userConfig.inputValues),
-      };
+      if (!userConfig) {
+        return inheritGlobalCredentials ? global : { ...global, inputValues: "{}", enable: 0, userId };
+      }
+      const inputValues = inheritGlobalCredentials
+        ? {
+            ...parseJsonObject(global.inputValues),
+            ...parseJsonObject(userConfig.inputValues),
+          }
+        : parseJsonObject(userConfig.inputValues);
       const models = [...parseJsonArray(global.models), ...parseJsonArray(userConfig.models)];
       return {
         ...global,
         inputValues: JSON.stringify(inputValues),
         models: JSON.stringify(models),
-        enable: userConfig.enable ?? global.enable,
+        enable: inheritGlobalCredentials ? (userConfig.enable ?? global.enable) : (userConfig.enable ?? 0),
         userId,
       };
     })

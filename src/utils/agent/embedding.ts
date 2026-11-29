@@ -2,27 +2,42 @@ import * as ONNX_WEB from "onnxruntime-web";
 import { pipeline, env as transformersEnv, FeatureExtractionPipeline } from "@huggingface/transformers";
 import path from "path";
 import fs from "fs";
-import getPath from "@/utils/getPath";
+import isPathInside from "is-path-inside";
+import getPath, { isEletron } from "@/utils/getPath";
 import { getUserSettings } from "@/utils/userConfig";
 
 // ── 模型配置 ──
-// const modelOnnxFile = ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"]; // 模型文件路径
-// const modelDtype = "fp16" as const; // 量化类型：fp32
+const DEFAULT_MODEL_ONNX_FILE = ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"];
+const DEFAULT_MODEL_DTYPE = "fp16" as const;
 let extractor: FeatureExtractionPipeline | null = null;
 let extractorConfigKey = "";
 
 export async function initEmbedding(): Promise<void> {
-  const modelObj = await getUserSettings({
-    modelOnnxFile: '["all-MiniLM-L6-v2","onnx","model_fp16.onnx"]',
-    modelDtype: "fp16",
-  });
+  const modelObj = isEletron()
+    ? await getUserSettings({
+        modelOnnxFile: JSON.stringify(DEFAULT_MODEL_ONNX_FILE),
+        modelDtype: DEFAULT_MODEL_DTYPE,
+      })
+    : {
+        modelOnnxFile: JSON.stringify(DEFAULT_MODEL_ONNX_FILE),
+        modelDtype: DEFAULT_MODEL_DTYPE,
+      };
   const currentConfigKey = `${modelObj.modelOnnxFile}:${modelObj.modelDtype}`;
   if (extractor && extractorConfigKey === currentConfigKey) return;
   if (extractor) await disposeEmbedding();
 
-  let modelOnnxFile = modelObj.modelOnnxFile ? JSON.parse(modelObj.modelOnnxFile) : ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"]; // 模型文件路径
-  let modelDtype = modelObj.modelDtype ?? ("fp16" as const); // 量化类型：fp32
-  const onnxPath = path.join(getPath("models"), ...modelOnnxFile);
+  const rawModelOnnxFile = modelObj.modelOnnxFile ? JSON.parse(modelObj.modelOnnxFile) : DEFAULT_MODEL_ONNX_FILE;
+  const modelOnnxFile: string[] = Array.isArray(rawModelOnnxFile) ? rawModelOnnxFile.map(String) : DEFAULT_MODEL_ONNX_FILE;
+  const modelDtype = modelObj.modelDtype ?? DEFAULT_MODEL_DTYPE;
+  const modelsRoot = path.resolve(getPath("models"));
+  const onnxPath = path.resolve(modelsRoot, ...modelOnnxFile);
+  if (
+    !modelOnnxFile.length ||
+    modelOnnxFile.some((seg) => !seg || seg === "." || seg === ".." || seg.includes("/") || seg.includes("\\")) ||
+    !isPathInside(onnxPath, modelsRoot)
+  ) {
+    throw new Error("无效的 Embedding 模型路径");
+  }
   if (!fs.existsSync(onnxPath)) {
     throw new Error(`Embedding 模型文件不存在: ${onnxPath}`);
   }

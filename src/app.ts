@@ -12,6 +12,7 @@ import path from "path";
 import fs from "fs";
 import zlib from "zlib";
 import crypto from "crypto";
+import isPathInside from "is-path-inside";
 import { ensureThumbnail, ThumbnailSize } from "@/utils/image";
 import u from "@/utils";
 import jwt from "jsonwebtoken";
@@ -824,7 +825,11 @@ function getStaticContentType(fileName: string) {
   return fileName.endsWith(".css") ? "text/css; charset=utf-8" : "application/javascript; charset=utf-8";
 }
 
-const projectIdFromIdRoutes = new Set([
+function createRouteSet(routes: string[]) {
+  return new Set(routes.map((route) => route.toLowerCase()));
+}
+
+const projectIdFromIdRoutes = createRouteSet([
   "/api/project/delProject",
   "/api/project/editProject",
   "/api/general/getSingleProject",
@@ -832,7 +837,7 @@ const projectIdFromIdRoutes = new Set([
   "/api/general/generalStatistics",
 ]);
 
-const assetIdFromIdRoutes = new Set([
+const assetIdFromIdRoutes = createRouteSet([
   "/api/assets/batchDelete",
   "/api/assets/delAssets",
   "/api/assets/saveAssets",
@@ -845,9 +850,9 @@ const assetIdFromIdRoutes = new Set([
   "/api/production/assets/updateAssetsUrl",
 ]);
 
-const scriptIdFromIdRoutes = new Set(["/api/script/delScript", "/api/script/exportScript", "/api/script/pollScriptAssets", "/api/script/updateScript"]);
+const scriptIdFromIdRoutes = createRouteSet(["/api/script/delScript", "/api/script/exportScript", "/api/script/pollScriptAssets", "/api/script/updateScript"]);
 
-const storyboardIdFromIdRoutes = new Set([
+const storyboardIdFromIdRoutes = createRouteSet([
   "/api/production/storyboard/batchDelete",
   "/api/production/storyboard/editStoryboardInfo",
   "/api/production/storyboard/pollingImage",
@@ -855,14 +860,14 @@ const storyboardIdFromIdRoutes = new Set([
   "/api/production/storyboard/updateStoryboardUrl",
 ]);
 
-const novelIdFromIdRoutes = new Set(["/api/novel/batchDeleteNovel", "/api/novel/delNovel", "/api/novel/getNovelEventState", "/api/novel/updateNovel"]);
-const eventIdFromIdRoutes = new Set(["/api/novel/event/batchDeleteEvent", "/api/novel/event/deletEvent"]);
-const imageIdFromIdRoutes = new Set(["/api/assets/delImage", "/api/assetsGenerate/cancelGenerate"]);
-const videoIdFromIdRoutes = new Set(["/api/production/workbench/delVideo"]);
-const videoTrackIdFromIdRoutes = new Set(["/api/production/workbench/deleteTrack", "/api/production/workbench/updateVideoDuration", "/api/production/workbench/updateVideoPrompt"]);
-const flowIdFromIdRoutes = new Set(["/api/production/editImage/getImageFlow"]);
-const agentWorkDataIdFromIdRoutes = new Set(["/api/scriptAgent/updateData"]);
-const scriptAssetsFieldRoutes = new Set(["/api/script/addScript", "/api/script/updateScript"]);
+const novelIdFromIdRoutes = createRouteSet(["/api/novel/batchDeleteNovel", "/api/novel/delNovel", "/api/novel/getNovelEventState", "/api/novel/updateNovel"]);
+const eventIdFromIdRoutes = createRouteSet(["/api/novel/event/batchDeleteEvent", "/api/novel/event/deletEvent"]);
+const imageIdFromIdRoutes = createRouteSet(["/api/assets/delImage", "/api/assetsGenerate/cancelGenerate"]);
+const videoIdFromIdRoutes = createRouteSet(["/api/production/workbench/delVideo"]);
+const videoTrackIdFromIdRoutes = createRouteSet(["/api/production/workbench/deleteTrack", "/api/production/workbench/updateVideoDuration", "/api/production/workbench/updateVideoPrompt"]);
+const flowIdFromIdRoutes = createRouteSet(["/api/production/editImage/getImageFlow"]);
+const agentWorkDataIdFromIdRoutes = createRouteSet(["/api/scriptAgent/updateData"]);
+const scriptAssetsFieldRoutes = createRouteSet(["/api/script/addScript", "/api/script/updateScript"]);
 
 interface ResourceProjectIds {
   directProjectIds: Set<number>;
@@ -880,7 +885,8 @@ interface ResourceProjectIds {
 }
 
 function getApiPath(req: Request) {
-  return req.path.startsWith("/api/") ? req.path : `/api${req.path}`;
+  const normalized = req.path.replace(/\/+/g, "/").replace(/\/+$/, "").toLowerCase() || "/";
+  return normalized === "/api" || normalized.startsWith("/api/") ? normalized : `/api${normalized}`;
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -974,16 +980,16 @@ function collectRequestResourceIds(req: Request): ResourceProjectIds {
   if (projectIdFromIdRoutes.has(apiPath)) addIds(resourceIds.directProjectIds, collectIdsFromKeys(req, ["id", "ids"]));
   if (assetIdFromIdRoutes.has(apiPath)) addIds(resourceIds.assetIds, collectIdsFromKeys(req, ["id", "ids"]));
   if (scriptAssetsFieldRoutes.has(apiPath)) addIds(resourceIds.assetIds, collectIdsFromKeys(req, ["assets"]));
-  if (apiPath === "/api/assets/updateAudioAssets") {
+  if (apiPath === "/api/assets/updateaudioassets") {
     addIds(resourceIds.assetIds, collectNestedIdsByKey(body.assetsItem, "id"));
     addIds(resourceIds.assetIds, collectNestedIdsByKey(query.assetsItem, "id"));
   }
-  if (apiPath === "/api/assetsGenerate/batchGenerateImageAssets") {
+  if (apiPath === "/api/assetsgenerate/batchgenerateimageassets") {
     addIds(resourceIds.assetIds, collectNestedIdsByKey(body.items, "id"));
     addIds(resourceIds.assetIds, collectNestedIdsByKey(query.items, "id"));
   }
   if (scriptIdFromIdRoutes.has(apiPath)) addIds(resourceIds.scriptIds, collectIdsFromKeys(req, ["id", "ids"]));
-  if (apiPath === "/api/production/getFlowData" || apiPath === "/api/production/saveFlowData") {
+  if (apiPath === "/api/production/getflowdata" || apiPath === "/api/production/saveflowdata") {
     addIds(resourceIds.scriptIds, collectIdsFromKeys(req, ["episodesId"]));
   }
   if (storyboardIdFromIdRoutes.has(apiPath)) addIds(resourceIds.storyboardIds, collectIdsFromKeys(req, ["id", "ids"]));
@@ -1182,9 +1188,19 @@ export default async function startServe(randomPort: Boolean = false) {
 
       // 如果传参 size=20 或 size=200x300，则返回小图
       if (req.query.size) {
-        const size = req.query.size as string;
-        const smallImageBaseDir = path.join(ossDir, "smallImage");
-        const originalPath = path.join(ossDir, req.path);
+        const size = String(req.query.size);
+        const resolvedOssDir = path.resolve(ossDir);
+        const smallImageBaseDir = path.resolve(resolvedOssDir, "smallImage");
+        let decodedPath: string;
+        try {
+          decodedPath = decodeURIComponent(req.path);
+        } catch {
+          return res.status(400).end();
+        }
+        const originalPath = path.resolve(resolvedOssDir, `.${decodedPath}`);
+        if (!isPathInside(originalPath, resolvedOssDir)) {
+          return res.status(403).end();
+        }
 
         // 解析 size 参数
         let sizeSubDir: string;
@@ -1198,10 +1214,16 @@ export default async function startServe(randomPort: Boolean = false) {
         if (dimensMatch) {
           const w = parseInt(dimensMatch[1], 10);
           const h = parseInt(dimensMatch[2], 10);
+          if (w < 1 || h < 1 || w > 2048 || h > 2048) {
+            return res.status(400).end();
+          }
           sizeSubDir = `${w}x${h}`;
           sizeOpts = { type: "dimensions", width: w, height: h };
         } else if (percentMatch) {
           const pct = parseFloat(percentMatch[1]);
+          if (!Number.isFinite(pct) || pct < 1 || pct > 100) {
+            return res.status(400).end();
+          }
           sizeSubDir = `${percentMatch[1]}p`;
           sizeOpts = { type: "percentage", value: pct };
         } else {
@@ -1210,13 +1232,17 @@ export default async function startServe(randomPort: Boolean = false) {
           return;
         }
 
-        const ext = path.extname(req.path);
-        const base = path.basename(req.path, ext);
-        const dir = path.dirname(req.path);
-        const smallImagePath = path.join(smallImageBaseDir, dir, `${base}_${sizeSubDir}${ext}`);
+        const relOriginal = path.relative(resolvedOssDir, originalPath);
+        const ext = path.extname(relOriginal);
+        const base = path.basename(relOriginal, ext);
+        const dir = path.dirname(relOriginal);
+        const smallImagePath = path.resolve(smallImageBaseDir, dir, `${base}_${sizeSubDir}${ext}`);
+        if (!isPathInside(smallImagePath, smallImageBaseDir)) {
+          return res.status(403).end();
+        }
 
         ensureThumbnail(originalPath, smallImagePath, sizeOpts).then((thumbnailPath) => {
-          if (thumbnailPath) {
+          if (thumbnailPath && isPathInside(path.resolve(thumbnailPath), smallImageBaseDir)) {
             res.sendFile(thumbnailPath);
           } else {
             // 缩略图生成失败，降级返回原图
@@ -1281,7 +1307,7 @@ export default async function startServe(randomPort: Boolean = false) {
     const rawToken = req.headers.authorization || (req.query.token as string) || "";
     const token = rawToken.replace("Bearer ", "");
     // 白名单路径
-    const apiPath = req.path.startsWith("/api/") ? req.path : `/api${req.path}`;
+    const apiPath = getApiPath(req);
     if (apiPath === "/api/login/login" || apiPath === "/api/model-service/login") return next();
 
     if (!token) return res.status(401).send({ message: "未提供token" });
@@ -1307,10 +1333,12 @@ export default async function startServe(randomPort: Boolean = false) {
 
   // 错误处理
   app.use((err: any, _: Request, res: Response, __: NextFunction) => {
-    res.locals.message = err.message;
+    const status = typeof err?.status === "number" && err.status >= 400 && err.status < 600 ? err.status : 500;
+    const message = typeof err?.message === "string" && err.message ? err.message : "Internal Server Error";
+    res.locals.message = message;
     res.locals.error = err;
     console.error(err);
-    res.status(err.status || 500).send(err);
+    res.status(status).send({ message });
   });
 
   const configuredPort = Number.parseInt(process.env.PORT ?? "10588", 10);

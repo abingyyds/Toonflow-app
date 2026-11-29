@@ -1,4 +1,4 @@
-// @db-hash c312b4fc3e0b14acd931e4031e1e716d
+// @db-hash a605654d6fa550203a531e10fc09a092
 //该文件由脚本自动生成，请勿手动修改
 
 export interface memories {
@@ -23,6 +23,7 @@ export interface o_agentDeploy {
   'modelName'?: string | null;
   'name'?: string | null;
   'temperature'?: number | null;
+  'type'?: string | null;
   'vendorId'?: string | null;
 }
 export interface o_agentWorkData {
@@ -40,6 +41,7 @@ export interface o_artStyle {
   'label'?: string | null;
   'name'?: string | null;
   'prompt'?: string | null;
+  'userId'?: number | null;
 }
 export interface o_assets {
   'assetsId'?: number | null;
@@ -82,6 +84,7 @@ export interface o_flowProject {
   'id'?: number;
   'intro'?: string | null;
   'name'?: string | null;
+  'userId'?: number | null;
   'workFlow'?: string | null;
 }
 export interface o_image {
@@ -197,6 +200,9 @@ export interface o_subrouterAccount {
   'baseUrl'?: string;
   'createdTime'?: number | null;
   'displayName'?: string | null;
+  'distributorId'?: number | null;
+  'distributorName'?: string | null;
+  'distributorSlug'?: string | null;
   'email'?: string | null;
   'externalUserId'?: string | null;
   'models'?: string | null;

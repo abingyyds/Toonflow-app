@@ -1,6 +1,7 @@
 import express from "express";
 import { z } from "zod";
-import { exec } from "child_process";
+import { execFile } from "child_process";
+import isPathInside from "is-path-inside";
 import { success, error } from "@/lib/responseFormat";
 import { validateFields } from "@/middleware/middleware";
 import { isEletron } from "@/utils/getPath";
@@ -19,9 +20,13 @@ export default router.post(
     }
     const { path: folderPath } = req.body;
     const platform = process.platform;
-    const target = u.getPath(folderPath);
-    const cmd = platform === "win32" ? `explorer "${target}"` : platform === "darwin" ? `open "${target}"` : `xdg-open "${target}"`;
-    exec(cmd, (err) => {
+    const dataRoot = path.resolve(u.getPath());
+    const target = path.resolve(u.getPath(folderPath));
+    if (target !== dataRoot && !isPathInside(target, dataRoot)) {
+      return res.status(400).send(error("无效的路径"));
+    }
+    const cmd = platform === "win32" ? "explorer" : platform === "darwin" ? "open" : "xdg-open";
+    execFile(cmd, [target], (err) => {
       if (err) {
         return res.status(200).send(error(err.message));
       }

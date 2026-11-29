@@ -11,6 +11,9 @@ const desktopOperations = [
   "/setting/vendorConfig/deleteVendor",
   "/setting/vendorConfig/getCodeByLink",
   "/setting/pluginConfig",
+  "/setting/skillManagement/saveSkillContent",
+  "/setting/logViewer/getLogs",
+  "/setting/fileManagement/openFolder",
   "/plugin",
 ];
 

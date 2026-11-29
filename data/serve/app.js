@@ -307,20 +307,20 @@ var init_non_error = __esm({
             return (async () => {
               try {
                 return await result;
-              } catch (error74) {
-                if (error74 instanceof Error) {
-                  throw error74;
+              } catch (error69) {
+                if (error69 instanceof Error) {
+                  throw error69;
                 }
-                throw new _NonError(error74);
+                throw new _NonError(error69);
               }
             })();
           }
           return result;
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            throw error69;
           }
-          throw new _NonError(error74);
+          throw new _NonError(error69);
         }
       }
       static try(callback) {
@@ -979,14 +979,14 @@ var require_browser = __commonJS({
         } else {
           exports2.storage.removeItem("debug");
         }
-      } catch (error74) {
+      } catch (error69) {
       }
     }
     function load() {
       let r;
       try {
         r = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
-      } catch (error74) {
+      } catch (error69) {
       }
       if (!r && typeof process !== "undefined" && "env" in process) {
         r = process.env.DEBUG;
@@ -996,7 +996,7 @@ var require_browser = __commonJS({
     function localstorage() {
       try {
         return localStorage;
-      } catch (error74) {
+      } catch (error69) {
       }
     }
     module2.exports = require_common()(exports2);
@@ -1004,8 +1004,8 @@ var require_browser = __commonJS({
     formatters.j = function(v) {
       try {
         return JSON.stringify(v);
-      } catch (error74) {
-        return "[UnexpectedJSONParseError]: " + error74.message;
+      } catch (error69) {
+        return "[UnexpectedJSONParseError]: " + error69.message;
       }
     };
   }
@@ -1220,7 +1220,7 @@ var require_node = __commonJS({
           221
         ];
       }
-    } catch (error74) {
+    } catch (error69) {
     }
     exports2.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
@@ -1573,30 +1573,30 @@ var require_depd = __commonJS({
       Object.defineProperty(obj, prop, descriptor);
     }
     function DeprecationError(namespace, message, stack) {
-      var error74 = new Error();
+      var error69 = new Error();
       var stackString;
-      Object.defineProperty(error74, "constructor", {
+      Object.defineProperty(error69, "constructor", {
         value: DeprecationError
       });
-      Object.defineProperty(error74, "message", {
+      Object.defineProperty(error69, "message", {
         configurable: true,
         enumerable: false,
         value: message,
         writable: true
       });
-      Object.defineProperty(error74, "name", {
+      Object.defineProperty(error69, "name", {
         enumerable: false,
         configurable: true,
         value: "DeprecationError",
         writable: true
       });
-      Object.defineProperty(error74, "namespace", {
+      Object.defineProperty(error69, "namespace", {
         configurable: true,
         enumerable: false,
         value: namespace,
         writable: true
       });
-      Object.defineProperty(error74, "stack", {
+      Object.defineProperty(error69, "stack", {
         configurable: true,
         enumerable: false,
         get: function() {
@@ -1609,7 +1609,7 @@ var require_depd = __commonJS({
           stackString = val;
         }
       });
-      return error74;
+      return error69;
     }
   }
 });
@@ -6188,11 +6188,11 @@ var require_on_finished = __commonJS({
       var eeMsg;
       var eeSocket;
       var finished = false;
-      function onFinish(error74) {
+      function onFinish(error69) {
         eeMsg.cancel();
         eeSocket.cancel();
         finished = true;
-        callback(error74);
+        callback(error69);
       }
       eeMsg = eeSocket = first([[msg, "end", "finish"]], onFinish);
       function onSocket(socket) {
@@ -15848,11 +15848,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path40) {
-      if (!path40 || typeof path40 !== "string") {
+    function lookup(path41) {
+      if (!path41 || typeof path41 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path40).toLowerCase().slice(1);
+      var extension2 = extname("x." + path41).toLowerCase().slice(1);
       if (!extension2) {
         return false;
       }
@@ -16277,16 +16277,16 @@ var require_read = __commonJS({
         }));
       }
       debug("read body");
-      getBody(stream4, opts, function(error74, body) {
-        if (error74) {
+      getBody(stream4, opts, function(error69, body) {
+        if (error69) {
           var _error;
-          if (error74.type === "encoding.unsupported") {
+          if (error69.type === "encoding.unsupported") {
             _error = createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
               charset: encoding.toLowerCase(),
               type: "charset.unsupported"
             });
           } else {
-            _error = createError(400, error74);
+            _error = createError(400, error69);
           }
           if (stream4 !== req) {
             req.unpipe();
@@ -16438,17 +16438,17 @@ var require_json = __commonJS({
       var match = FIRST_CHAR_REGEXP.exec(str);
       return match ? match[1] : void 0;
     }
-    function normalizeJsonSyntaxError(error74, obj) {
-      var keys2 = Object.getOwnPropertyNames(error74);
+    function normalizeJsonSyntaxError(error69, obj) {
+      var keys2 = Object.getOwnPropertyNames(error69);
       for (var i = 0; i < keys2.length; i++) {
         var key = keys2[i];
         if (key !== "stack" && key !== "message") {
-          delete error74[key];
+          delete error69[key];
         }
       }
-      error74.stack = obj.stack.replace(error74.message, obj.message);
-      error74.message = obj.message;
-      return error74;
+      error69.stack = obj.stack.replace(error69.message, obj.message);
+      error69.message = obj.message;
+      return error69;
     }
   }
 });
@@ -19450,13 +19450,13 @@ var require_view = __commonJS({
   "node_modules/.pnpm/express@5.2.1/node_modules/express/lib/view.js"(exports2, module2) {
     "use strict";
     var debug = require_src()("express:view");
-    var path40 = require("node:path");
+    var path41 = require("node:path");
     var fs42 = require("node:fs");
-    var dirname2 = path40.dirname;
-    var basename2 = path40.basename;
-    var extname = path40.extname;
-    var join3 = path40.join;
-    var resolve3 = path40.resolve;
+    var dirname2 = path41.dirname;
+    var basename2 = path41.basename;
+    var extname = path41.extname;
+    var join3 = path41.join;
+    var resolve3 = path41.resolve;
     module2.exports = View;
     function View(name28, options) {
       var opts = options || {};
@@ -19485,17 +19485,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name28) {
-      var path41;
+      var path42;
       var roots = [].concat(this.root);
       debug('lookup "%s"', name28);
-      for (var i = 0; i < roots.length && !path41; i++) {
+      for (var i = 0; i < roots.length && !path42; i++) {
         var root2 = roots[i];
         var loc = resolve3(root2, name28);
         var dir = dirname2(loc);
         var file3 = basename2(loc);
-        path41 = this.resolve(dir, file3);
+        path42 = this.resolve(dir, file3);
       }
-      return path41;
+      return path42;
     };
     View.prototype.render = function render(options, callback) {
       var sync = true;
@@ -19517,21 +19517,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve4(dir, file3) {
       var ext = this.ext;
-      var path41 = join3(dir, file3);
-      var stat = tryStat(path41);
+      var path42 = join3(dir, file3);
+      var stat = tryStat(path42);
       if (stat && stat.isFile()) {
-        return path41;
+        return path42;
       }
-      path41 = join3(dir, basename2(file3, ext), "index" + ext);
-      stat = tryStat(path41);
+      path42 = join3(dir, basename2(file3, ext), "index" + ext);
+      stat = tryStat(path42);
       if (stat && stat.isFile()) {
-        return path41;
+        return path42;
       }
     };
-    function tryStat(path41) {
-      debug('stat "%s"', path41);
+    function tryStat(path42) {
+      debug('stat "%s"', path42);
       try {
-        return fs42.statSync(path41);
+        return fs42.statSync(path42);
       } catch (e) {
         return void 0;
       }
@@ -20150,7 +20150,7 @@ var require_ipaddr = __commonJS({
         return new this(octets);
       };
       ipaddr.IPv4.broadcastAddressFromCIDR = function(string5) {
-        var cidr, error74, i, ipInterfaceOctets, octets, subnetMaskOctets;
+        var cidr, error69, i, ipInterfaceOctets, octets, subnetMaskOctets;
         try {
           cidr = this.parseCIDR(string5);
           ipInterfaceOctets = cidr[0].toByteArray();
@@ -20163,12 +20163,12 @@ var require_ipaddr = __commonJS({
           }
           return new this(octets);
         } catch (error1) {
-          error74 = error1;
+          error69 = error1;
           throw new Error("ipaddr: the address does not have IPv4 CIDR format");
         }
       };
       ipaddr.IPv4.networkAddressFromCIDR = function(string5) {
-        var cidr, error74, i, ipInterfaceOctets, octets, subnetMaskOctets;
+        var cidr, error69, i, ipInterfaceOctets, octets, subnetMaskOctets;
         try {
           cidr = this.parseCIDR(string5);
           ipInterfaceOctets = cidr[0].toByteArray();
@@ -20181,7 +20181,7 @@ var require_ipaddr = __commonJS({
           }
           return new this(octets);
         } catch (error1) {
-          error74 = error1;
+          error69 = error1;
           throw new Error("ipaddr: the address does not have IPv4 CIDR format");
         }
       };
@@ -20671,15 +20671,15 @@ var require_dist2 = __commonJS({
       let index = 0;
       function consumeUntil(end) {
         const output = [];
-        let path40 = "";
+        let path41 = "";
         function writePath() {
-          if (!path40)
+          if (!path41)
             return;
           output.push({
             type: "text",
-            value: encodePath(path40)
+            value: encodePath(path41)
           });
-          path40 = "";
+          path41 = "";
         }
         while (index < chars.length) {
           const value = chars[index++];
@@ -20691,7 +20691,7 @@ var require_dist2 = __commonJS({
             if (index === chars.length) {
               throw new PathError(`Unexpected end after \\ at index ${index}`, str);
             }
-            path40 += chars[index++];
+            path41 += chars[index++];
             continue;
           }
           if (value === ":" || value === "*") {
@@ -20735,7 +20735,7 @@ var require_dist2 = __commonJS({
           if (value === "}" || value === "(" || value === ")" || value === "[" || value === "]" || value === "+" || value === "?" || value === "!") {
             throw new PathError(`Unexpected ${value} at index ${index - 1}`, str);
           }
-          path40 += value;
+          path41 += value;
         }
         if (end) {
           throw new PathError(`Unexpected end at index ${index}, expected ${end}`, str);
@@ -20745,17 +20745,17 @@ var require_dist2 = __commonJS({
       }
       return new TokenData(consumeUntil(""), str);
     }
-    function compile(path40, options = {}) {
+    function compile(path41, options = {}) {
       const { encode: encode6 = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const data = typeof path40 === "object" ? path40 : parse4(path40, options);
+      const data = typeof path41 === "object" ? path41 : parse4(path41, options);
       const fn = tokensToFunction(data.tokens, delimiter, encode6);
-      return function path41(params = {}) {
+      return function path42(params = {}) {
         const missing = [];
-        const path42 = fn(params, missing);
+        const path43 = fn(params, missing);
         if (missing.length) {
           throw new TypeError(`Missing parameters: ${missing.join(", ")}`);
         }
-        return path42;
+        return path43;
       };
     }
     function tokensToFunction(tokens, delimiter, encode6) {
@@ -20817,9 +20817,9 @@ var require_dist2 = __commonJS({
         return encodeValue(value);
       };
     }
-    function match(path40, options = {}) {
+    function match(path41, options = {}) {
       const { decode: decode4 = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const { regexp, keys: keys2 } = pathToRegexp(path40, options);
+      const { regexp, keys: keys2 } = pathToRegexp(path41, options);
       const decoders = keys2.map((key) => {
         if (decode4 === false)
           return NOOP_VALUE;
@@ -20831,7 +20831,7 @@ var require_dist2 = __commonJS({
         const m = regexp.exec(input);
         if (!m)
           return false;
-        const path41 = m[0];
+        const path42 = m[0];
         const params = /* @__PURE__ */ Object.create(null);
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
@@ -20840,21 +20840,21 @@ var require_dist2 = __commonJS({
           const decoder = decoders[i - 1];
           params[key.name] = decoder(m[i]);
         }
-        return { path: path41, params };
+        return { path: path42, params };
       };
     }
-    function pathToRegexp(path40, options = {}) {
+    function pathToRegexp(path41, options = {}) {
       const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
       const keys2 = [];
       let source = "";
       let combinations = 0;
-      function process4(path41) {
-        if (Array.isArray(path41)) {
-          for (const p6 of path41)
+      function process4(path42) {
+        if (Array.isArray(path42)) {
+          for (const p6 of path42)
             process4(p6);
           return;
         }
-        const data = typeof path41 === "object" ? path41 : parse4(path41, options);
+        const data = typeof path42 === "object" ? path42 : parse4(path42, options);
         flatten(data.tokens, 0, [], (tokens) => {
           if (combinations >= 256) {
             throw new PathError("Too many path combinations", data.originalPath);
@@ -20865,7 +20865,7 @@ var require_dist2 = __commonJS({
           combinations++;
         });
       }
-      process4(path40);
+      process4(path41);
       let pattern = `^(?:${source})`;
       if (trailing)
         pattern += "(?:" + escape2(delimiter) + "$)?";
@@ -21005,18 +21005,18 @@ var require_layer = __commonJS({
     var TRAILING_SLASH_REGEXP = /\/+$/;
     var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
     module2.exports = Layer;
-    function Layer(path40, options, fn) {
+    function Layer(path41, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path40, options, fn);
+        return new Layer(path41, options, fn);
       }
-      debug("new %o", path40);
+      debug("new %o", path41);
       const opts = options || {};
       this.handle = fn;
       this.keys = [];
       this.name = fn.name || "<anonymous>";
       this.params = void 0;
       this.path = void 0;
-      this.slash = path40 === "/" && opts.end === false;
+      this.slash = path41 === "/" && opts.end === false;
       function matcher(_path) {
         if (_path instanceof RegExp) {
           const keys2 = [];
@@ -21055,21 +21055,21 @@ var require_layer = __commonJS({
           decode: decodeParam
         });
       }
-      this.matchers = Array.isArray(path40) ? path40.map(matcher) : [matcher(path40)];
+      this.matchers = Array.isArray(path41) ? path41.map(matcher) : [matcher(path41)];
     }
-    Layer.prototype.handleError = function handleError(error74, req, res, next) {
+    Layer.prototype.handleError = function handleError(error69, req, res, next) {
       const fn = this.handle;
       if (fn.length !== 4) {
-        return next(error74);
+        return next(error69);
       }
       try {
-        const ret = fn(error74, req, res, next);
+        const ret = fn(error69, req, res, next);
         if (isPromise(ret)) {
           if (!(ret instanceof Promise)) {
             deprecate("handlers that are Promise-like are deprecated, use a native Promise instead");
           }
-          ret.then(null, function(error75) {
-            next(error75 || new Error("Rejected promise"));
+          ret.then(null, function(error70) {
+            next(error70 || new Error("Rejected promise"));
           });
         }
       } catch (err) {
@@ -21087,17 +21087,17 @@ var require_layer = __commonJS({
           if (!(ret instanceof Promise)) {
             deprecate("handlers that are Promise-like are deprecated, use a native Promise instead");
           }
-          ret.then(null, function(error74) {
-            next(error74 || new Error("Rejected promise"));
+          ret.then(null, function(error69) {
+            next(error69 || new Error("Rejected promise"));
           });
         }
       } catch (err) {
         next(err);
       }
     };
-    Layer.prototype.match = function match(path40) {
+    Layer.prototype.match = function match(path41) {
       let match2;
-      if (path40 != null) {
+      if (path41 != null) {
         if (this.slash) {
           this.params = {};
           this.path = "";
@@ -21105,7 +21105,7 @@ var require_layer = __commonJS({
         }
         let i = 0;
         while (!match2 && i < this.matchers.length) {
-          match2 = this.matchers[i](path40);
+          match2 = this.matchers[i](path41);
           i++;
         }
       }
@@ -21133,13 +21133,13 @@ var require_layer = __commonJS({
         throw err;
       }
     }
-    function loosen(path40) {
-      if (path40 instanceof RegExp || path40 === "/") {
-        return path40;
+    function loosen(path41) {
+      if (path41 instanceof RegExp || path41 === "/") {
+        return path41;
       }
-      return Array.isArray(path40) ? path40.map(function(p6) {
+      return Array.isArray(path41) ? path41.map(function(p6) {
         return loosen(p6);
-      }) : String(path40).replace(TRAILING_SLASH_REGEXP, "");
+      }) : String(path41).replace(TRAILING_SLASH_REGEXP, "");
     }
   }
 });
@@ -21155,9 +21155,9 @@ var require_route = __commonJS({
     var flatten = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
     module2.exports = Route;
-    function Route(path40) {
-      debug("new %o", path40);
-      this.path = path40;
+    function Route(path41) {
+      debug("new %o", path41);
+      this.path = path41;
       this.stack = [];
       this.methods = /* @__PURE__ */ Object.create(null);
     }
@@ -21365,8 +21365,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err);
         }
-        const path40 = getPathname(req);
-        if (path40 == null) {
+        const path41 = getPathname(req);
+        if (path41 == null) {
           return done(layerError);
         }
         let layer;
@@ -21374,7 +21374,7 @@ var require_router = __commonJS({
         let route;
         while (match !== true && idx < stack.length) {
           layer = stack[idx++];
-          match = matchLayer(layer, path40);
+          match = matchLayer(layer, path41);
           route = layer.route;
           if (typeof match !== "boolean") {
             layerError = layerError || match;
@@ -21412,18 +21412,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handleRequest(req, res, next);
           } else {
-            trimPrefix(layer, layerError, layerPath, path40);
+            trimPrefix(layer, layerError, layerPath, path41);
           }
           sync = 0;
         });
       }
-      function trimPrefix(layer, layerError, layerPath, path40) {
+      function trimPrefix(layer, layerError, layerPath, path41) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path40.substring(0, layerPath.length)) {
+          if (layerPath !== path41.substring(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          const c = path40[layerPath.length];
+          const c = path41[layerPath.length];
           if (c && c !== "/") {
             next(layerError);
             return;
@@ -21447,7 +21447,7 @@ var require_router = __commonJS({
     };
     Router.prototype.use = function use(handler) {
       let offset = 0;
-      let path40 = "/";
+      let path41 = "/";
       if (typeof handler !== "function") {
         let arg = handler;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21455,7 +21455,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path40 = handler;
+          path41 = handler;
         }
       }
       const callbacks = flatten.call(slice.call(arguments, offset), Infinity);
@@ -21467,8 +21467,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("argument handler must be a function");
         }
-        debug("use %o %s", path40, fn.name || "<anonymous>");
-        const layer = new Layer(path40, {
+        debug("use %o %s", path41, fn.name || "<anonymous>");
+        const layer = new Layer(path41, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -21478,9 +21478,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router.prototype.route = function route(path40) {
-      const route2 = new Route(path40);
-      const layer = new Layer(path40, {
+    Router.prototype.route = function route(path41) {
+      const route2 = new Route(path41);
+      const layer = new Layer(path41, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -21493,8 +21493,8 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router.prototype[method] = function(path40) {
-        const route = this.route(path40);
+      Router.prototype[method] = function(path41) {
+        const route = this.route(path41);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -21523,9 +21523,9 @@ var require_router = __commonJS({
       const fqdnIndex = url4.substring(0, pathLength).indexOf("://");
       return fqdnIndex !== -1 ? url4.substring(0, url4.indexOf("/", 3 + fqdnIndex)) : void 0;
     }
-    function matchLayer(layer, path40) {
+    function matchLayer(layer, path41) {
       try {
-        return layer.match(path40);
+        return layer.match(path41);
       } catch (err) {
         return err;
       }
@@ -21606,8 +21606,8 @@ var require_router = __commonJS({
             if (!(ret instanceof Promise)) {
               deprecate("parameters that are Promise-like are deprecated, use a native Promise instead");
             }
-            ret.then(null, function(error74) {
-              paramCallback(error74 || new Error("Rejected promise"));
+            ret.then(null, function(error69) {
+              paramCallback(error69 || new Error("Rejected promise"));
             });
           }
         } catch (e) {
@@ -21753,7 +21753,7 @@ var require_application = __commonJS({
     };
     app2.use = function use(fn) {
       var offset = 0;
-      var path40 = "/";
+      var path41 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21761,7 +21761,7 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path40 = fn;
+          path41 = fn;
         }
       }
       var fns = flatten.call(slice.call(arguments, offset), Infinity);
@@ -21771,12 +21771,12 @@ var require_application = __commonJS({
       var router192 = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router192.use(path40, fn2);
+          return router192.use(path41, fn2);
         }
-        debug(".use app under %s", path40);
-        fn2.mountpath = path40;
+        debug(".use app under %s", path41);
+        fn2.mountpath = path41;
         fn2.parent = this;
-        router192.use(path40, function mounted_app(req, res, next) {
+        router192.use(path41, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             Object.setPrototypeOf(req, orig.request);
@@ -21788,8 +21788,8 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app2.route = function route(path40) {
-      return this.router.route(path40);
+    app2.route = function route(path41) {
+      return this.router.route(path41);
     };
     app2.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -21832,7 +21832,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.path = function path40() {
+    app2.path = function path41() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app2.enabled = function enabled(setting) {
@@ -21848,17 +21848,17 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app2[method] = function(path40) {
+      app2[method] = function(path41) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path40);
+          return this.set(path41);
         }
-        var route = this.route(path40);
+        var route = this.route(path41);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app2.all = function all3(path40) {
-      var route = this.route(path40);
+    app2.all = function all3(path41) {
+      var route = this.route(path41);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
@@ -22768,7 +22768,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP(hostname4) ? hostname4.split(".").reverse() : [hostname4];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path40() {
+    defineGetter(req, "path", function path41() {
       return parse4(this).pathname;
     });
     defineGetter(req, "host", function host() {
@@ -22979,8 +22979,8 @@ var require_content_disposition = __commonJS({
       this.type = type;
       this.parameters = parameters;
     }
-    function basename2(path40) {
-      const normalized = path40.replaceAll("\\", "/");
+    function basename2(path41) {
+      const normalized = path41.replaceAll("\\", "/");
       let end = normalized.length;
       while (end > 0 && normalized[end - 1] === "/") {
         end--;
@@ -23227,27 +23227,27 @@ var require_send = __commonJS({
     var ms = require_ms();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path40 = require("path");
+    var path41 = require("path");
     var statuses = require_statuses();
     var Stream = require("stream");
     var util4 = require("util");
-    var extname = path40.extname;
-    var join3 = path40.join;
-    var normalize = path40.normalize;
-    var resolve3 = path40.resolve;
-    var sep = path40.sep;
+    var extname = path41.extname;
+    var join3 = path41.join;
+    var normalize = path41.normalize;
+    var resolve3 = path41.resolve;
+    var sep = path41.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module2.exports = send;
-    function send(req, path41, options) {
-      return new SendStream(req, path41, options);
+    function send(req, path42, options) {
+      return new SendStream(req, path42, options);
     }
-    function SendStream(req, path41, options) {
+    function SendStream(req, path42, options) {
       Stream.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path41;
+      this.path = path42;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -23266,7 +23266,7 @@ var require_send = __commonJS({
       this._root = opts.root ? resolve3(opts.root) : null;
     }
     util4.inherits(SendStream, Stream);
-    SendStream.prototype.error = function error74(status, err) {
+    SendStream.prototype.error = function error69(status, err) {
       if (hasListeners(this, "error")) {
         return this.emit("error", createHttpError(status, err));
       }
@@ -23331,15 +23331,15 @@ var require_send = __commonJS({
       var statusCode = this.res.statusCode;
       return statusCode >= 200 && statusCode < 300 || statusCode === 304;
     };
-    SendStream.prototype.onStatError = function onStatError(error74) {
-      switch (error74.code) {
+    SendStream.prototype.onStatError = function onStatError(error69) {
+      switch (error69.code) {
         case "ENAMETOOLONG":
         case "ENOENT":
         case "ENOTDIR":
-          this.error(404, error74);
+          this.error(404, error69);
           break;
         default:
-          this.error(500, error74);
+          this.error(500, error69);
           break;
       }
     };
@@ -23361,10 +23361,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect(path41) {
+    SendStream.prototype.redirect = function redirect(path42) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path41);
+        this.emit("directory", res, path42);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -23384,38 +23384,38 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe3(res) {
       var root2 = this._root;
       this.res = res;
-      var path41 = decode4(this.path);
-      if (path41 === -1) {
+      var path42 = decode4(this.path);
+      if (path42 === -1) {
         this.error(400);
         return res;
       }
-      if (~path41.indexOf("\0")) {
+      if (~path42.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root2 !== null) {
-        if (path41) {
-          path41 = normalize("." + sep + path41);
+        if (path42) {
+          path42 = normalize("." + sep + path42);
         }
-        if (UP_PATH_REGEXP.test(path41)) {
-          debug('malicious path "%s"', path41);
+        if (UP_PATH_REGEXP.test(path42)) {
+          debug('malicious path "%s"', path42);
           this.error(403);
           return res;
         }
-        parts = path41.split(sep);
-        path41 = normalize(join3(root2, path41));
+        parts = path42.split(sep);
+        path42 = normalize(join3(root2, path42));
       } else {
-        if (UP_PATH_REGEXP.test(path41)) {
-          debug('malicious path "%s"', path41);
+        if (UP_PATH_REGEXP.test(path42)) {
+          debug('malicious path "%s"', path42);
           this.error(403);
           return res;
         }
-        parts = normalize(path41).split(sep);
-        path41 = resolve3(path41);
+        parts = normalize(path42).split(sep);
+        path42 = resolve3(path42);
       }
       if (containsDotFile(parts)) {
-        debug('%s dotfile "%s"', this._dotfiles, path41);
+        debug('%s dotfile "%s"', this._dotfiles, path42);
         switch (this._dotfiles) {
           case "allow":
             break;
@@ -23429,13 +23429,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path41);
+        this.sendIndex(path42);
         return res;
       }
-      this.sendFile(path41);
+      this.sendFile(path42);
       return res;
     };
-    SendStream.prototype.send = function send2(path41, stat) {
+    SendStream.prototype.send = function send2(path42, stat) {
       var len = stat.size;
       var options = this.options;
       var opts = {};
@@ -23447,9 +23447,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug('pipe "%s"', path41);
-      this.setHeader(path41, stat);
-      this.type(path41);
+      debug('pipe "%s"', path42);
+      this.setHeader(path42, stat);
+      this.type(path42);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -23498,28 +23498,28 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path41, opts);
+      this.stream(path42, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path41) {
+    SendStream.prototype.sendFile = function sendFile(path42) {
       var i = 0;
       var self2 = this;
-      debug('stat "%s"', path41);
-      fs42.stat(path41, function onstat(err, stat) {
-        var pathEndsWithSep = path41[path41.length - 1] === sep;
-        if (err && err.code === "ENOENT" && !extname(path41) && !pathEndsWithSep) {
+      debug('stat "%s"', path42);
+      fs42.stat(path42, function onstat(err, stat) {
+        var pathEndsWithSep = path42[path42.length - 1] === sep;
+        if (err && err.code === "ENOENT" && !extname(path42) && !pathEndsWithSep) {
           return next(err);
         }
         if (err) return self2.onStatError(err);
-        if (stat.isDirectory()) return self2.redirect(path41);
+        if (stat.isDirectory()) return self2.redirect(path42);
         if (pathEndsWithSep) return self2.error(404);
-        self2.emit("file", path41, stat);
-        self2.send(path41, stat);
+        self2.emit("file", path42, stat);
+        self2.send(path42, stat);
       });
       function next(err) {
         if (self2._extensions.length <= i) {
           return err ? self2.onStatError(err) : self2.error(404);
         }
-        var p6 = path41 + "." + self2._extensions[i++];
+        var p6 = path42 + "." + self2._extensions[i++];
         debug('stat "%s"', p6);
         fs42.stat(p6, function(err2, stat) {
           if (err2) return next(err2);
@@ -23529,7 +23529,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path41) {
+    SendStream.prototype.sendIndex = function sendIndex(path42) {
       var i = -1;
       var self2 = this;
       function next(err) {
@@ -23537,7 +23537,7 @@ var require_send = __commonJS({
           if (err) return self2.onStatError(err);
           return self2.error(404);
         }
-        var p6 = join3(path41, self2._index[i]);
+        var p6 = join3(path42, self2._index[i]);
         debug('stat "%s"', p6);
         fs42.stat(p6, function(err2, stat) {
           if (err2) return next(err2);
@@ -23548,10 +23548,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream4(path41, options) {
+    SendStream.prototype.stream = function stream4(path42, options) {
       var self2 = this;
       var res = this.res;
-      var stream5 = fs42.createReadStream(path41, options);
+      var stream5 = fs42.createReadStream(path42, options);
       this.emit("stream", stream5);
       stream5.pipe(res);
       function cleanup() {
@@ -23566,17 +23566,17 @@ var require_send = __commonJS({
         self2.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path41) {
+    SendStream.prototype.type = function type(path42) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var ext = extname(path41);
+      var ext = extname(path42);
       var type2 = mime.contentType(ext) || "application/octet-stream";
       debug("content-type %s", type2);
       res.setHeader("Content-Type", type2);
     };
-    SendStream.prototype.setHeader = function setHeader(path41, stat) {
+    SendStream.prototype.setHeader = function setHeader(path42, stat) {
       var res = this.res;
-      this.emit("headers", res, path41, stat);
+      this.emit("headers", res, path42, stat);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -23634,9 +23634,9 @@ var require_send = __commonJS({
       }
       return err instanceof Error ? createError(status, err, { expose: false }) : createError(status, err);
     }
-    function decode4(path41) {
+    function decode4(path42) {
       try {
-        return decodeURIComponent(path41);
+        return decodeURIComponent(path42);
       } catch (err) {
         return -1;
       }
@@ -23780,7 +23780,7 @@ var require_response = __commonJS({
     var http4 = require("node:http");
     var onFinished = require_on_finished();
     var mime = require_mime_types();
-    var path40 = require("node:path");
+    var path41 = require("node:path");
     var pathIsAbsolute = require("node:path").isAbsolute;
     var statuses = require_statuses();
     var sign = require_cookie_signature().sign;
@@ -23789,8 +23789,8 @@ var require_response = __commonJS({
     var setCharset = require_utils3().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path40.extname;
-    var resolve3 = path40.resolve;
+    var extname = path41.extname;
+    var resolve3 = path41.resolve;
     var vary = require_vary();
     var { Buffer: Buffer3 } = require("node:buffer");
     var res = Object.create(http4.ServerResponse.prototype);
@@ -23936,26 +23936,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path41, options, callback) {
+    res.sendFile = function sendFile(path42, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path41) {
+      if (!path42) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path41 !== "string") {
+      if (typeof path42 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !pathIsAbsolute(path41)) {
+      if (!opts.root && !pathIsAbsolute(path42)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path41);
+      var pathname = encodeURI(path42);
       opts.etag = this.app.enabled("etag");
       var file3 = send(req, pathname, opts);
       sendfile(res2, file3, opts, function(err) {
@@ -23966,7 +23966,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download2(path41, filename, options, callback) {
+    res.download = function download2(path42, filename, options, callback) {
       var done = callback;
       var name28 = filename;
       var opts = options || null;
@@ -23983,7 +23983,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition(name28 || path41)
+        "Content-Disposition": contentDisposition(name28 || path42)
       };
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
@@ -23996,7 +23996,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve3(path41) : path41;
+      var fullPath = !opts.root ? resolve3(path42) : path42;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -24279,11 +24279,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl2.original(req);
-        var path40 = parseUrl2(req).pathname;
-        if (path40 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path40 = "";
+        var path41 = parseUrl2(req).pathname;
+        if (path41 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path41 = "";
         }
-        var stream4 = send(req, path40, opts);
+        var stream4 = send(req, path41, opts);
         stream4.on("directory", onDirectory);
         if (setHeaders) {
           stream4.on("headers", setHeaders);
@@ -24293,7 +24293,7 @@ var require_serve_static = __commonJS({
             forwardError = true;
           });
         }
-        stream4.on("error", function error74(err) {
+        stream4.on("error", function error69(err) {
           if (forwardError || !(err.statusCode < 500)) {
             next(err);
             return;
@@ -33475,11 +33475,11 @@ var require_mime_types2 = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path40) {
-      if (!path40 || typeof path40 !== "string") {
+    function lookup(path41) {
+      if (!path41 || typeof path41 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path40).toLowerCase().substr(1);
+      var extension2 = extname("x." + path41).toLowerCase().substr(1);
       if (!extension2) {
         return false;
       }
@@ -34261,7 +34261,7 @@ var require_parser_v3 = __commonJS({
       const results = new Array(ary.length);
       let count = 0;
       for (let i = 0; i < ary.length; i++) {
-        each(ary[i], (error74, msg) => {
+        each(ary[i], (error69, msg) => {
           results[i] = msg;
           if (++count === ary.length) {
             done(null, results);
@@ -36373,26 +36373,26 @@ var require_receiver = __commonJS({
         }
         const buf = this.consume(2);
         if ((buf[0] & 48) !== 0) {
-          const error74 = this.createError(
+          const error69 = this.createError(
             RangeError,
             "RSV2 and RSV3 must be clear",
             true,
             1002,
             "WS_ERR_UNEXPECTED_RSV_2_3"
           );
-          cb(error74);
+          cb(error69);
           return;
         }
         const compressed = (buf[0] & 64) === 64;
         if (compressed && !this._extensions[PerMessageDeflate.extensionName]) {
-          const error74 = this.createError(
+          const error69 = this.createError(
             RangeError,
             "RSV1 must be clear",
             true,
             1002,
             "WS_ERR_UNEXPECTED_RSV_1"
           );
-          cb(error74);
+          cb(error69);
           return;
         }
         this._fin = (buf[0] & 128) === 128;
@@ -36400,109 +36400,109 @@ var require_receiver = __commonJS({
         this._payloadLength = buf[1] & 127;
         if (this._opcode === 0) {
           if (compressed) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "RSV1 must be clear",
               true,
               1002,
               "WS_ERR_UNEXPECTED_RSV_1"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           if (!this._fragmented) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "invalid opcode 0",
               true,
               1002,
               "WS_ERR_INVALID_OPCODE"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           this._opcode = this._fragmented;
         } else if (this._opcode === 1 || this._opcode === 2) {
           if (this._fragmented) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               `invalid opcode ${this._opcode}`,
               true,
               1002,
               "WS_ERR_INVALID_OPCODE"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           this._compressed = compressed;
         } else if (this._opcode > 7 && this._opcode < 11) {
           if (!this._fin) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "FIN must be set",
               true,
               1002,
               "WS_ERR_EXPECTED_FIN"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           if (compressed) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "RSV1 must be clear",
               true,
               1002,
               "WS_ERR_UNEXPECTED_RSV_1"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           if (this._payloadLength > 125 || this._opcode === 8 && this._payloadLength === 1) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               `invalid payload length ${this._payloadLength}`,
               true,
               1002,
               "WS_ERR_INVALID_CONTROL_PAYLOAD_LENGTH"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
         } else {
-          const error74 = this.createError(
+          const error69 = this.createError(
             RangeError,
             `invalid opcode ${this._opcode}`,
             true,
             1002,
             "WS_ERR_INVALID_OPCODE"
           );
-          cb(error74);
+          cb(error69);
           return;
         }
         if (!this._fin && !this._fragmented) this._fragmented = this._opcode;
         this._masked = (buf[1] & 128) === 128;
         if (this._isServer) {
           if (!this._masked) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "MASK must be set",
               true,
               1002,
               "WS_ERR_EXPECTED_MASK"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
         } else if (this._masked) {
-          const error74 = this.createError(
+          const error69 = this.createError(
             RangeError,
             "MASK must be clear",
             true,
             1002,
             "WS_ERR_UNEXPECTED_MASK"
           );
-          cb(error74);
+          cb(error69);
           return;
         }
         if (this._payloadLength === 126) this._state = GET_PAYLOAD_LENGTH_16;
@@ -36537,14 +36537,14 @@ var require_receiver = __commonJS({
         const buf = this.consume(8);
         const num = buf.readUInt32BE(0);
         if (num > Math.pow(2, 53 - 32) - 1) {
-          const error74 = this.createError(
+          const error69 = this.createError(
             RangeError,
             "Unsupported WebSocket frame: payload length > 2^53 - 1",
             false,
             1009,
             "WS_ERR_UNSUPPORTED_DATA_PAYLOAD_LENGTH"
           );
-          cb(error74);
+          cb(error69);
           return;
         }
         this._payloadLength = num * Math.pow(2, 32) + buf.readUInt32BE(4);
@@ -36560,14 +36560,14 @@ var require_receiver = __commonJS({
         if (this._payloadLength && this._opcode < 8) {
           this._totalPayloadLength += this._payloadLength;
           if (this._totalPayloadLength > this._maxPayload && this._maxPayload > 0) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               RangeError,
               "Max payload size exceeded",
               false,
               1009,
               "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
         }
@@ -36634,14 +36634,14 @@ var require_receiver = __commonJS({
           if (buf.length) {
             this._messageLength += buf.length;
             if (this._messageLength > this._maxPayload && this._maxPayload > 0) {
-              const error74 = this.createError(
+              const error69 = this.createError(
                 RangeError,
                 "Max payload size exceeded",
                 false,
                 1009,
                 "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH"
               );
-              cb(error74);
+              cb(error69);
               return;
             }
             this._fragments.push(buf);
@@ -36692,14 +36692,14 @@ var require_receiver = __commonJS({
         } else {
           const buf = concat(fragments, messageLength);
           if (!this._skipUTF8Validation && !isValidUTF8(buf)) {
-            const error74 = this.createError(
+            const error69 = this.createError(
               Error,
               "invalid UTF-8 sequence",
               true,
               1007,
               "WS_ERR_INVALID_UTF8"
             );
-            cb(error74);
+            cb(error69);
             return;
           }
           if (this._state === INFLATING || this._allowSynchronousEvents) {
@@ -36731,14 +36731,14 @@ var require_receiver = __commonJS({
           } else {
             const code = data.readUInt16BE(0);
             if (!isValidStatusCode(code)) {
-              const error74 = this.createError(
+              const error69 = this.createError(
                 RangeError,
                 `invalid status code ${code}`,
                 true,
                 1002,
                 "WS_ERR_INVALID_CLOSE_CODE"
               );
-              cb(error74);
+              cb(error69);
               return;
             }
             const buf = new FastBuffer(
@@ -36747,14 +36747,14 @@ var require_receiver = __commonJS({
               data.length - 2
             );
             if (!this._skipUTF8Validation && !isValidUTF8(buf)) {
-              const error74 = this.createError(
+              const error69 = this.createError(
                 Error,
                 "invalid UTF-8 sequence",
                 true,
                 1007,
                 "WS_ERR_INVALID_UTF8"
               );
-              cb(error74);
+              cb(error69);
               return;
             }
             this._loop = false;
@@ -37468,10 +37468,10 @@ var require_event_target = __commonJS({
             callListener(handler, this, event);
           };
         } else if (type === "error") {
-          wrapper = function onError(error74) {
+          wrapper = function onError(error69) {
             const event = new ErrorEvent("error", {
-              error: error74,
-              message: error74.message
+              error: error69,
+              message: error69.message
             });
             event[kTarget] = this;
             callListener(handler, this, event);
@@ -37686,9 +37686,9 @@ var require_websocket2 = __commonJS({
     var EventEmitter3 = require("events");
     var https2 = require("https");
     var http4 = require("http");
-    var net = require("net");
+    var net2 = require("net");
     var tls = require("tls");
-    var { randomBytes, createHash } = require("crypto");
+    var { randomBytes: randomBytes2, createHash } = require("crypto");
     var { Duplex, Readable: Readable2 } = require("stream");
     var { URL: URL2 } = require("url");
     var PerMessageDeflate = require_permessage_deflate();
@@ -38218,7 +38218,7 @@ var require_websocket2 = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key = randomBytes(16).toString("base64");
+      const key = randomBytes2(16).toString("base64");
       const request = isSecure ? https2.request : http4.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -38420,12 +38420,12 @@ var require_websocket2 = __commonJS({
     }
     function netConnect(options) {
       options.path = options.socketPath;
-      return net.connect(options);
+      return net2.connect(options);
     }
     function tlsConnect(options) {
       options.path = void 0;
       if (!options.servername && options.servername !== "") {
-        options.servername = net.isIP(options.host) ? "" : options.host;
+        options.servername = net2.isIP(options.host) ? "" : options.host;
       }
       return tls.connect(options);
     }
@@ -38599,7 +38599,7 @@ var require_stream = __commonJS({
         const data = !isBinary && duplex._readableState.objectMode ? msg.toString() : msg;
         if (!duplex.push(data)) ws.pause();
       });
-      ws.once("error", function error74(err) {
+      ws.once("error", function error69(err) {
         if (duplex.destroyed) return;
         terminateOnDestroy = false;
         duplex.destroy(err);
@@ -38615,7 +38615,7 @@ var require_stream = __commonJS({
           return;
         }
         let called = false;
-        ws.once("error", function error74(err2) {
+        ws.once("error", function error69(err2) {
           called = true;
           callback(err2);
         });
@@ -39484,11 +39484,11 @@ var require_server = __commonJS({
        * @protected
        */
       _computePath(options) {
-        let path40 = (options.path || "/engine.io").replace(/\/$/, "");
+        let path41 = (options.path || "/engine.io").replace(/\/$/, "");
         if (options.addTrailingSlash !== false) {
-          path40 += "/";
+          path41 += "/";
         }
-        return path40;
+        return path41;
       }
       /**
        * Returns a list of available transports for upgrade given a certain transport.
@@ -40004,10 +40004,10 @@ var require_server = __commonJS({
        * @param {Object} options
        */
       attach(server2, options = {}) {
-        const path40 = this._computePath(options);
+        const path41 = this._computePath(options);
         const destroyUpgradeTimeout = options.destroyUpgradeTimeout || 1e3;
         function check3(req) {
-          return path40 === req.url.slice(0, path40.length);
+          return path41 === req.url.slice(0, path41.length);
         }
         const listeners = server2.listeners("request").slice(0);
         server2.removeAllListeners("request");
@@ -40015,7 +40015,7 @@ var require_server = __commonJS({
         server2.on("listening", this.init.bind(this));
         server2.on("request", (req, res) => {
           if (check3(req)) {
-            debug('intercepting request for path "%s"', path40);
+            debug('intercepting request for path "%s"', path41);
             this.handleRequest(req, res);
           } else {
             let i = 0;
@@ -40855,8 +40855,8 @@ var require_userver = __commonJS({
        * @param options
        */
       attach(app2, options = {}) {
-        const path40 = this._computePath(options);
-        app2.any(path40, this.handleRequest.bind(this)).ws(path40, {
+        const path41 = this._computePath(options);
+        app2.any(path41, this.handleRequest.bind(this)).ws(path41, {
           compression: options.compression,
           idleTimeout: options.idleTimeout,
           maxBackpressure: options.maxBackpressure,
@@ -45120,9 +45120,9 @@ var require_uws = __commonJS({
       const { size } = (0, fs_1.statSync)(filepath);
       const readStream2 = (0, fs_1.createReadStream)(filepath);
       const destroyReadStream = () => !readStream2.destroyed && readStream2.destroy();
-      const onError = (error74) => {
+      const onError = (error69) => {
         destroyReadStream();
-        throw error74;
+        throw error69;
       };
       const onDataChunk = (chunk) => {
         const arrayBufferChunk = toArrayBuffer(chunk);
@@ -45282,7 +45282,7 @@ var require_dist4 = __commonJS({
     var zlib_1 = require("zlib");
     var accepts = require_accepts2();
     var stream_1 = require("stream");
-    var path40 = require("path");
+    var path41 = require("path");
     var engine_io_1 = require_engine_io();
     var client_1 = require_client();
     var events_1 = require("events");
@@ -45477,7 +45477,7 @@ var require_dist4 = __commonJS({
             res.writeHeader("cache-control", "public, max-age=0");
             res.writeHeader("content-type", "application/" + (isMap ? "json" : "javascript") + "; charset=utf-8");
             res.writeHeader("etag", expectedEtag);
-            const filepath = path40.join(__dirname, "../client-dist/", filename);
+            const filepath = path41.join(__dirname, "../client-dist/", filename);
             (0, uws_1.serveFile)(res, filepath);
           });
         }
@@ -45559,7 +45559,7 @@ var require_dist4 = __commonJS({
        * @private
        */
       static sendFile(filename, req, res) {
-        const readStream2 = (0, fs_1.createReadStream)(path40.join(__dirname, "../client-dist/", filename));
+        const readStream2 = (0, fs_1.createReadStream)(path41.join(__dirname, "../client-dist/", filename));
         const encoding = accepts(req).encodings(["br", "gzip", "deflate"]);
         const onError = (err) => {
           if (err) {
@@ -46639,7 +46639,7 @@ var require_receiver2 = __commonJS({
         if (this._opcode === 8 && this._state == GET_INFO) return cb();
         if (this._maxBufferedChunks > 0 && this._buffers.length >= this._maxBufferedChunks) {
           return cb(
-            error74(
+            error69(
               RangeError,
               "Too many buffered chunks",
               false,
@@ -46728,7 +46728,7 @@ var require_receiver2 = __commonJS({
         const buf = this.consume(2);
         if ((buf[0] & 48) !== 0) {
           this._loop = false;
-          return error74(
+          return error69(
             RangeError,
             "RSV2 and RSV3 must be clear",
             true,
@@ -46739,7 +46739,7 @@ var require_receiver2 = __commonJS({
         const compressed = (buf[0] & 64) === 64;
         if (compressed && !this._extensions[PerMessageDeflate.extensionName]) {
           this._loop = false;
-          return error74(
+          return error69(
             RangeError,
             "RSV1 must be clear",
             true,
@@ -46753,7 +46753,7 @@ var require_receiver2 = __commonJS({
         if (this._opcode === 0) {
           if (compressed) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "RSV1 must be clear",
               true,
@@ -46763,7 +46763,7 @@ var require_receiver2 = __commonJS({
           }
           if (!this._fragmented) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "invalid opcode 0",
               true,
@@ -46775,7 +46775,7 @@ var require_receiver2 = __commonJS({
         } else if (this._opcode === 1 || this._opcode === 2) {
           if (this._fragmented) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               `invalid opcode ${this._opcode}`,
               true,
@@ -46787,7 +46787,7 @@ var require_receiver2 = __commonJS({
         } else if (this._opcode > 7 && this._opcode < 11) {
           if (!this._fin) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "FIN must be set",
               true,
@@ -46797,7 +46797,7 @@ var require_receiver2 = __commonJS({
           }
           if (compressed) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "RSV1 must be clear",
               true,
@@ -46807,7 +46807,7 @@ var require_receiver2 = __commonJS({
           }
           if (this._payloadLength > 125) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               `invalid payload length ${this._payloadLength}`,
               true,
@@ -46817,7 +46817,7 @@ var require_receiver2 = __commonJS({
           }
         } else {
           this._loop = false;
-          return error74(
+          return error69(
             RangeError,
             `invalid opcode ${this._opcode}`,
             true,
@@ -46830,7 +46830,7 @@ var require_receiver2 = __commonJS({
         if (this._isServer) {
           if (!this._masked) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "MASK must be set",
               true,
@@ -46840,7 +46840,7 @@ var require_receiver2 = __commonJS({
           }
         } else if (this._masked) {
           this._loop = false;
-          return error74(
+          return error69(
             RangeError,
             "MASK must be clear",
             true,
@@ -46881,7 +46881,7 @@ var require_receiver2 = __commonJS({
         const num = buf.readUInt32BE(0);
         if (num > Math.pow(2, 53 - 32) - 1) {
           this._loop = false;
-          return error74(
+          return error69(
             RangeError,
             "Unsupported WebSocket frame: payload length > 2^53 - 1",
             false,
@@ -46903,7 +46903,7 @@ var require_receiver2 = __commonJS({
           this._totalPayloadLength += this._payloadLength;
           if (this._totalPayloadLength > this._maxPayload && this._maxPayload > 0) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "Max payload size exceeded",
               false,
@@ -46954,7 +46954,7 @@ var require_receiver2 = __commonJS({
         if (data.length) {
           if (this._maxFragments > 0 && this._fragments.length >= this._maxFragments) {
             this._loop = false;
-            return error74(
+            return error69(
               RangeError,
               "Too many message fragments",
               false,
@@ -46982,7 +46982,7 @@ var require_receiver2 = __commonJS({
             this._messageLength += buf.length;
             if (this._messageLength > this._maxPayload && this._maxPayload > 0) {
               return cb(
-                error74(
+                error69(
                   RangeError,
                   "Max payload size exceeded",
                   false,
@@ -46993,7 +46993,7 @@ var require_receiver2 = __commonJS({
             }
             if (this._maxFragments > 0 && this._fragments.length >= this._maxFragments) {
               return cb(
-                error74(
+                error69(
                   RangeError,
                   "Too many message fragments",
                   false,
@@ -47037,7 +47037,7 @@ var require_receiver2 = __commonJS({
             const buf = concat(fragments, messageLength);
             if (!isValidUTF8(buf)) {
               this._loop = false;
-              return error74(
+              return error69(
                 Error,
                 "invalid UTF-8 sequence",
                 true,
@@ -47064,7 +47064,7 @@ var require_receiver2 = __commonJS({
             this.emit("conclude", 1005, "");
             this.end();
           } else if (data.length === 1) {
-            return error74(
+            return error69(
               RangeError,
               "invalid payload length 1",
               true,
@@ -47074,7 +47074,7 @@ var require_receiver2 = __commonJS({
           } else {
             const code = data.readUInt16BE(0);
             if (!isValidStatusCode(code)) {
-              return error74(
+              return error69(
                 RangeError,
                 `invalid status code ${code}`,
                 true,
@@ -47084,7 +47084,7 @@ var require_receiver2 = __commonJS({
             }
             const buf = data.slice(2);
             if (!isValidUTF8(buf)) {
-              return error74(
+              return error69(
                 Error,
                 "invalid UTF-8 sequence",
                 true,
@@ -47104,11 +47104,11 @@ var require_receiver2 = __commonJS({
       }
     };
     module2.exports = Receiver;
-    function error74(ErrorCtor, message, prefix, statusCode, errorCode) {
+    function error69(ErrorCtor, message, prefix, statusCode, errorCode) {
       const err = new ErrorCtor(
         prefix ? `Invalid WebSocket frame: ${message}` : message
       );
-      Error.captureStackTrace(err, error74);
+      Error.captureStackTrace(err, error69);
       err.code = errorCode;
       err[kStatusCode] = statusCode;
       return err;
@@ -47120,7 +47120,7 @@ var require_receiver2 = __commonJS({
 var require_sender2 = __commonJS({
   "node_modules/.pnpm/ws@7.5.11/node_modules/ws/lib/sender.js"(exports2, module2) {
     "use strict";
-    var net = require("net");
+    var net2 = require("net");
     var tls = require("tls");
     var { randomFillSync: randomFillSync2 } = require("crypto");
     var PerMessageDeflate = require_permessage_deflate2();
@@ -47544,10 +47544,10 @@ var require_event_target2 = __commonJS({
        * @param {WebSocket} target A reference to the target to which the event was
        *     dispatched
        */
-      constructor(error74, target) {
+      constructor(error69, target) {
         super("error", target);
-        this.message = error74.message;
-        this.error = error74;
+        this.message = error69.message;
+        this.error = error69;
       }
     };
     var EventTarget = {
@@ -47571,8 +47571,8 @@ var require_event_target2 = __commonJS({
         function onClose(code, message) {
           listener.call(this, new CloseEvent(code, message, this));
         }
-        function onError(error74) {
-          listener.call(this, new ErrorEvent(error74, this));
+        function onError(error69) {
+          listener.call(this, new ErrorEvent(error69, this));
         }
         function onOpen() {
           listener.call(this, new OpenEvent(this));
@@ -47911,9 +47911,9 @@ var require_websocket4 = __commonJS({
     var EventEmitter3 = require("events");
     var https2 = require("https");
     var http4 = require("http");
-    var net = require("net");
+    var net2 = require("net");
     var tls = require("tls");
-    var { randomBytes, createHash } = require("crypto");
+    var { randomBytes: randomBytes2, createHash } = require("crypto");
     var { Readable: Readable2 } = require("stream");
     var { URL: URL2 } = require("url");
     var PerMessageDeflate = require_permessage_deflate2();
@@ -48381,7 +48381,7 @@ var require_websocket4 = __commonJS({
       }
       const isSecure = parsedUrl.protocol === "wss:" || parsedUrl.protocol === "https:";
       const defaultPort = isSecure ? 443 : 80;
-      const key = randomBytes(16).toString("base64");
+      const key = randomBytes2(16).toString("base64");
       const get2 = isSecure ? https2.get : http4.get;
       let perMessageDeflate;
       opts.createConnection = isSecure ? tlsConnect : netConnect;
@@ -48563,12 +48563,12 @@ var require_websocket4 = __commonJS({
     }
     function netConnect(options) {
       options.path = options.socketPath;
-      return net.connect(options);
+      return net2.connect(options);
     }
     function tlsConnect(options) {
       options.path = void 0;
       if (!options.servername && options.servername !== "") {
-        options.servername = net.isIP(options.host) ? "" : options.host;
+        options.servername = net2.isIP(options.host) ? "" : options.host;
       }
       return tls.connect(options);
     }
@@ -48733,7 +48733,7 @@ var require_stream2 = __commonJS({
           ws._socket.pause();
         }
       });
-      ws.once("error", function error74(err) {
+      ws.once("error", function error69(err) {
         if (duplex.destroyed) return;
         terminateOnDestroy = false;
         duplex.destroy(err);
@@ -48749,7 +48749,7 @@ var require_stream2 = __commonJS({
           return;
         }
         let called = false;
-        ws.once("error", function error74(err2) {
+        ws.once("error", function error69(err2) {
           called = true;
           callback(err2);
         });
@@ -48807,7 +48807,7 @@ var require_websocket_server2 = __commonJS({
     var EventEmitter3 = require("events");
     var http4 = require("http");
     var https2 = require("https");
-    var net = require("net");
+    var net2 = require("net");
     var tls = require("tls");
     var { createHash } = require("crypto");
     var PerMessageDeflate = require_permessage_deflate2();
@@ -49846,8 +49846,8 @@ var require_node2 = __commonJS({
           break;
         case "PIPE":
         case "TCP":
-          var net = require("net");
-          stream5 = new net.Socket({
+          var net2 = require("net");
+          stream5 = new net2.Socket({
             fd: fd2,
             readable: false,
             writable: true
@@ -49921,11 +49921,11 @@ var require_on_finished2 = __commonJS({
       var eeMsg;
       var eeSocket;
       var finished = false;
-      function onFinish(error74) {
+      function onFinish(error69) {
         eeMsg.cancel();
         eeSocket.cancel();
         finished = true;
-        callback(error74);
+        callback(error69);
       }
       eeMsg = eeSocket = first([[msg, "end", "finish"]], onFinish);
       function onSocket(socket) {
@@ -50329,8 +50329,8 @@ var require_errno = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isEnoentCodeError = void 0;
-    function isEnoentCodeError(error74) {
-      return error74.code === "ENOENT";
+    function isEnoentCodeError(error69) {
+      return error69.code === "ENOENT";
     }
     exports2.isEnoentCodeError = isEnoentCodeError;
   }
@@ -50368,7 +50368,7 @@ var require_path = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.convertPosixPathToPattern = exports2.convertWindowsPathToPattern = exports2.convertPathToPattern = exports2.escapePosixPath = exports2.escapeWindowsPath = exports2.escape = exports2.removeLeadingDotSegment = exports2.makeAbsolute = exports2.unixify = void 0;
     var os = require("os");
-    var path40 = require("path");
+    var path41 = require("path");
     var IS_WINDOWS_PLATFORM = os.platform() === "win32";
     var LEADING_DOT_SEGMENT_CHARACTERS_COUNT = 2;
     var POSIX_UNESCAPED_GLOB_SYMBOLS_RE = /(\\?)([()*?[\]{|}]|^!|[!+@](?=\()|\\(?![!()*+?@[\]{|}]))/g;
@@ -50380,7 +50380,7 @@ var require_path = __commonJS({
     }
     exports2.unixify = unixify;
     function makeAbsolute(cwd, filepath) {
-      return path40.resolve(cwd, filepath);
+      return path41.resolve(cwd, filepath);
     }
     exports2.makeAbsolute = makeAbsolute;
     function removeLeadingDotSegment(entry) {
@@ -51679,7 +51679,7 @@ var require_braces = __commonJS({
 var require_constants4 = __commonJS({
   "node_modules/.pnpm/picomatch@2.3.2/node_modules/picomatch/lib/constants.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var WIN_SLASH = "\\\\/";
     var WIN_NO_SLASH = `[^${WIN_SLASH}]`;
     var DEFAULT_MAX_EXTGLOB_RECURSION = 0;
@@ -51853,7 +51853,7 @@ var require_constants4 = __commonJS({
       /* | */
       CHAR_ZERO_WIDTH_NOBREAK_SPACE: 65279,
       /* \uFEFF */
-      SEP: path40.sep,
+      SEP: path41.sep,
       /**
        * Create EXTGLOB_CHARS
        */
@@ -51880,7 +51880,7 @@ var require_constants4 = __commonJS({
 var require_utils5 = __commonJS({
   "node_modules/.pnpm/picomatch@2.3.2/node_modules/picomatch/lib/utils.js"(exports2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var win32 = process.platform === "win32";
     var {
       REGEX_BACKSLASH,
@@ -51909,7 +51909,7 @@ var require_utils5 = __commonJS({
       if (options && typeof options.windows === "boolean") {
         return options.windows;
       }
-      return win32 === true || path40.sep === "\\";
+      return win32 === true || path41.sep === "\\";
     };
     exports2.escapeLast = (input, char, lastIdx) => {
       const idx = input.lastIndexOf(char, lastIdx);
@@ -53273,7 +53273,7 @@ var require_parse3 = __commonJS({
 var require_picomatch = __commonJS({
   "node_modules/.pnpm/picomatch@2.3.2/node_modules/picomatch/lib/picomatch.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var scan = require_scan();
     var parse4 = require_parse3();
     var utils = require_utils5();
@@ -53358,7 +53358,7 @@ var require_picomatch = __commonJS({
     };
     picomatch.matchBase = (input, glob, options, posix = utils.isWindows(options)) => {
       const regex = glob instanceof RegExp ? glob : picomatch.makeRe(glob, options);
-      return regex.test(path40.basename(input));
+      return regex.test(path41.basename(input));
     };
     picomatch.isMatch = (str, patterns, options) => picomatch(patterns, options)(str);
     picomatch.parse = (pattern, options) => {
@@ -53585,7 +53585,7 @@ var require_pattern = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isAbsolute = exports2.partitionAbsoluteAndRelative = exports2.removeDuplicateSlashes = exports2.matchAny = exports2.convertPatternsToRe = exports2.makeRe = exports2.getPatternParts = exports2.expandBraceExpansion = exports2.expandPatternsWithBraceExpansion = exports2.isAffectDepthOfReadingPattern = exports2.endsWithSlashGlobStar = exports2.hasGlobStar = exports2.getBaseDirectory = exports2.isPatternRelatedToParentDirectory = exports2.getPatternsOutsideCurrentDirectory = exports2.getPatternsInsideCurrentDirectory = exports2.getPositivePatterns = exports2.getNegativePatterns = exports2.isPositivePattern = exports2.isNegativePattern = exports2.convertToNegativePattern = exports2.convertToPositivePattern = exports2.isDynamicPattern = exports2.isStaticPattern = void 0;
-    var path40 = require("path");
+    var path41 = require("path");
     var globParent = require_glob_parent();
     var micromatch = require_micromatch();
     var GLOBSTAR = "**";
@@ -53680,7 +53680,7 @@ var require_pattern = __commonJS({
     }
     exports2.endsWithSlashGlobStar = endsWithSlashGlobStar;
     function isAffectDepthOfReadingPattern(pattern) {
-      const basename2 = path40.basename(pattern);
+      const basename2 = path41.basename(pattern);
       return endsWithSlashGlobStar(pattern) || isStaticPattern(basename2);
     }
     exports2.isAffectDepthOfReadingPattern = isAffectDepthOfReadingPattern;
@@ -53738,7 +53738,7 @@ var require_pattern = __commonJS({
     }
     exports2.partitionAbsoluteAndRelative = partitionAbsoluteAndRelative;
     function isAbsolute(pattern) {
-      return path40.isAbsolute(pattern);
+      return path41.isAbsolute(pattern);
     }
     exports2.isAbsolute = isAbsolute;
   }
@@ -53873,7 +53873,7 @@ var require_stream3 = __commonJS({
     function merge4(streams) {
       const mergedStream = merge22(streams);
       streams.forEach((stream4) => {
-        stream4.once("error", (error74) => mergedStream.emit("error", error74));
+        stream4.once("error", (error69) => mergedStream.emit("error", error69));
       });
       mergedStream.once("close", () => propagateCloseEventToSources(streams));
       mergedStream.once("end", () => propagateCloseEventToSources(streams));
@@ -53915,8 +53915,8 @@ var require_utils6 = __commonJS({
     exports2.errno = errno;
     var fs42 = require_fs();
     exports2.fs = fs42;
-    var path40 = require_path();
-    exports2.path = path40;
+    var path41 = require_path();
+    exports2.path = path41;
     var pattern = require_pattern();
     exports2.pattern = pattern;
     var stream4 = require_stream3();
@@ -54028,8 +54028,8 @@ var require_async = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.read = void 0;
-    function read(path40, settings, callback) {
-      settings.fs.lstat(path40, (lstatError, lstat) => {
+    function read(path41, settings, callback) {
+      settings.fs.lstat(path41, (lstatError, lstat) => {
         if (lstatError !== null) {
           callFailureCallback(callback, lstatError);
           return;
@@ -54038,7 +54038,7 @@ var require_async = __commonJS({
           callSuccessCallback(callback, lstat);
           return;
         }
-        settings.fs.stat(path40, (statError, stat) => {
+        settings.fs.stat(path41, (statError, stat) => {
           if (statError !== null) {
             if (settings.throwErrorOnBrokenSymbolicLink) {
               callFailureCallback(callback, statError);
@@ -54055,8 +54055,8 @@ var require_async = __commonJS({
       });
     }
     exports2.read = read;
-    function callFailureCallback(callback, error74) {
-      callback(error74);
+    function callFailureCallback(callback, error69) {
+      callback(error69);
     }
     function callSuccessCallback(callback, result) {
       callback(null, result);
@@ -54070,22 +54070,22 @@ var require_sync = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.read = void 0;
-    function read(path40, settings) {
-      const lstat = settings.fs.lstatSync(path40);
+    function read(path41, settings) {
+      const lstat = settings.fs.lstatSync(path41);
       if (!lstat.isSymbolicLink() || !settings.followSymbolicLink) {
         return lstat;
       }
       try {
-        const stat = settings.fs.statSync(path40);
+        const stat = settings.fs.statSync(path41);
         if (settings.markSymbolicLink) {
           stat.isSymbolicLink = () => true;
         }
         return stat;
-      } catch (error74) {
+      } catch (error69) {
         if (!settings.throwErrorOnBrokenSymbolicLink) {
           return lstat;
         }
-        throw error74;
+        throw error69;
       }
     }
     exports2.read = read;
@@ -54147,17 +54147,17 @@ var require_out = __commonJS({
     var sync = require_sync();
     var settings_1 = require_settings();
     exports2.Settings = settings_1.default;
-    function stat(path40, optionsOrSettingsOrCallback, callback) {
+    function stat(path41, optionsOrSettingsOrCallback, callback) {
       if (typeof optionsOrSettingsOrCallback === "function") {
-        async.read(path40, getSettings(), optionsOrSettingsOrCallback);
+        async.read(path41, getSettings(), optionsOrSettingsOrCallback);
         return;
       }
-      async.read(path40, getSettings(optionsOrSettingsOrCallback), callback);
+      async.read(path41, getSettings(optionsOrSettingsOrCallback), callback);
     }
     exports2.stat = stat;
-    function statSync2(path40, optionsOrSettings) {
+    function statSync2(path41, optionsOrSettings) {
       const settings = getSettings(optionsOrSettings);
-      return sync.read(path40, settings);
+      return sync.read(path41, settings);
     }
     exports2.statSync = statSync2;
     function getSettings(settingsOrOptions = {}) {
@@ -54375,16 +54375,16 @@ var require_async2 = __commonJS({
           return;
         }
         const tasks = names.map((name28) => {
-          const path40 = common.joinPathSegments(directory, name28, settings.pathSegmentSeparator);
+          const path41 = common.joinPathSegments(directory, name28, settings.pathSegmentSeparator);
           return (done) => {
-            fsStat.stat(path40, settings.fsStatSettings, (error74, stats) => {
-              if (error74 !== null) {
-                done(error74);
+            fsStat.stat(path41, settings.fsStatSettings, (error69, stats) => {
+              if (error69 !== null) {
+                done(error69);
                 return;
               }
               const entry = {
                 name: name28,
-                path: path40,
+                path: path41,
                 dirent: utils.fs.createDirentFromStats(name28, stats)
               };
               if (settings.stats) {
@@ -54404,8 +54404,8 @@ var require_async2 = __commonJS({
       });
     }
     exports2.readdir = readdir;
-    function callFailureCallback(callback, error74) {
-      callback(error74);
+    function callFailureCallback(callback, error69) {
+      callback(error69);
     }
     function callSuccessCallback(callback, result) {
       callback(null, result);
@@ -54442,9 +54442,9 @@ var require_sync2 = __commonJS({
           try {
             const stats = settings.fs.statSync(entry.path);
             entry.dirent = utils.fs.createDirentFromStats(entry.name, stats);
-          } catch (error74) {
+          } catch (error69) {
             if (settings.throwErrorOnBrokenSymbolicLink) {
-              throw error74;
+              throw error69;
             }
           }
         }
@@ -54502,7 +54502,7 @@ var require_settings2 = __commonJS({
   "node_modules/.pnpm/@nodelib+fs.scandir@2.1.5/node_modules/@nodelib/fs.scandir/out/settings.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path40 = require("path");
+    var path41 = require("path");
     var fsStat = require_out();
     var fs42 = require_fs4();
     var Settings = class {
@@ -54510,7 +54510,7 @@ var require_settings2 = __commonJS({
         this._options = _options;
         this.followSymbolicLinks = this._getValue(this._options.followSymbolicLinks, false);
         this.fs = fs42.createFileSystemAdapter(this._options.fs);
-        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path40.sep);
+        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path41.sep);
         this.stats = this._getValue(this._options.stats, false);
         this.throwErrorOnBrokenSymbolicLink = this._getValue(this._options.throwErrorOnBrokenSymbolicLink, true);
         this.fsStatSettings = new fsStat.Settings({
@@ -54537,17 +54537,17 @@ var require_out2 = __commonJS({
     var sync = require_sync2();
     var settings_1 = require_settings2();
     exports2.Settings = settings_1.default;
-    function scandir(path40, optionsOrSettingsOrCallback, callback) {
+    function scandir(path41, optionsOrSettingsOrCallback, callback) {
       if (typeof optionsOrSettingsOrCallback === "function") {
-        async.read(path40, getSettings(), optionsOrSettingsOrCallback);
+        async.read(path41, getSettings(), optionsOrSettingsOrCallback);
         return;
       }
-      async.read(path40, getSettings(optionsOrSettingsOrCallback), callback);
+      async.read(path41, getSettings(optionsOrSettingsOrCallback), callback);
     }
     exports2.scandir = scandir;
-    function scandirSync(path40, optionsOrSettings) {
+    function scandirSync(path41, optionsOrSettings) {
       const settings = getSettings(optionsOrSettings);
-      return sync.read(path40, settings);
+      return sync.read(path41, settings);
     }
     exports2.scandirSync = scandirSync;
     function getSettings(settingsOrOptions = {}) {
@@ -54638,7 +54638,7 @@ var require_queue = __commonJS({
         empty: noop4,
         kill,
         killAndDrain,
-        error: error74,
+        error: error69,
         abort
       };
       return self2;
@@ -54780,7 +54780,7 @@ var require_queue = __commonJS({
         }
         self2.drain = noop4;
       }
-      function error74(handler) {
+      function error69(handler) {
         errorHandler = handler;
       }
     }
@@ -54880,11 +54880,11 @@ var require_common3 = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.joinPathSegments = exports2.replacePathSegmentSeparator = exports2.isAppliedFilter = exports2.isFatalError = void 0;
-    function isFatalError(settings, error74) {
+    function isFatalError(settings, error69) {
       if (settings.errorFilter === null) {
         return true;
       }
-      return !settings.errorFilter(error74);
+      return !settings.errorFilter(error69);
     }
     exports2.isFatalError = isFatalError;
     function isAppliedFilter(filter6, value) {
@@ -54979,16 +54979,16 @@ var require_async3 = __commonJS({
       }
       _pushToQueue(directory, base) {
         const queueItem = { directory, base };
-        this._queue.push(queueItem, (error74) => {
-          if (error74 !== null) {
-            this._handleError(error74);
+        this._queue.push(queueItem, (error69) => {
+          if (error69 !== null) {
+            this._handleError(error69);
           }
         });
       }
       _worker(item, done) {
-        this._scandir(item.directory, this._settings.fsScandirSettings, (error74, entries) => {
-          if (error74 !== null) {
-            done(error74, void 0);
+        this._scandir(item.directory, this._settings.fsScandirSettings, (error69, entries) => {
+          if (error69 !== null) {
+            done(error69, void 0);
             return;
           }
           for (const entry of entries) {
@@ -54997,13 +54997,13 @@ var require_async3 = __commonJS({
           done(null, void 0);
         });
       }
-      _handleError(error74) {
-        if (this._isDestroyed || !common.isFatalError(this._settings, error74)) {
+      _handleError(error69) {
+        if (this._isDestroyed || !common.isFatalError(this._settings, error69)) {
           return;
         }
         this._isFatalError = true;
         this._isDestroyed = true;
-        this._emitter.emit("error", error74);
+        this._emitter.emit("error", error69);
       }
       _handleEntry(entry, base) {
         if (this._isDestroyed || this._isFatalError) {
@@ -55042,8 +55042,8 @@ var require_async4 = __commonJS({
         this._storage = [];
       }
       read(callback) {
-        this._reader.onError((error74) => {
-          callFailureCallback(callback, error74);
+        this._reader.onError((error69) => {
+          callFailureCallback(callback, error69);
         });
         this._reader.onEntry((entry) => {
           this._storage.push(entry);
@@ -55055,8 +55055,8 @@ var require_async4 = __commonJS({
       }
     };
     exports2.default = AsyncProvider;
-    function callFailureCallback(callback, error74) {
-      callback(error74);
+    function callFailureCallback(callback, error69) {
+      callback(error69);
     }
     function callSuccessCallback(callback, entries) {
       callback(null, entries);
@@ -55088,8 +55088,8 @@ var require_stream4 = __commonJS({
         });
       }
       read() {
-        this._reader.onError((error74) => {
-          this._stream.emit("error", error74);
+        this._reader.onError((error69) => {
+          this._stream.emit("error", error69);
         });
         this._reader.onEntry((entry) => {
           this._stream.push(entry);
@@ -55139,15 +55139,15 @@ var require_sync3 = __commonJS({
           for (const entry of entries) {
             this._handleEntry(entry, base);
           }
-        } catch (error74) {
-          this._handleError(error74);
+        } catch (error69) {
+          this._handleError(error69);
         }
       }
-      _handleError(error74) {
-        if (!common.isFatalError(this._settings, error74)) {
+      _handleError(error69) {
+        if (!common.isFatalError(this._settings, error69)) {
           return;
         }
-        throw error74;
+        throw error69;
       }
       _handleEntry(entry, base) {
         const fullpath = entry.path;
@@ -55194,7 +55194,7 @@ var require_settings3 = __commonJS({
   "node_modules/.pnpm/@nodelib+fs.walk@1.2.8/node_modules/@nodelib/fs.walk/out/settings.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path40 = require("path");
+    var path41 = require("path");
     var fsScandir = require_out2();
     var Settings = class {
       constructor(_options = {}) {
@@ -55204,7 +55204,7 @@ var require_settings3 = __commonJS({
         this.deepFilter = this._getValue(this._options.deepFilter, null);
         this.entryFilter = this._getValue(this._options.entryFilter, null);
         this.errorFilter = this._getValue(this._options.errorFilter, null);
-        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path40.sep);
+        this.pathSegmentSeparator = this._getValue(this._options.pathSegmentSeparator, path41.sep);
         this.fsScandirSettings = new fsScandir.Settings({
           followSymbolicLinks: this._options.followSymbolicLinks,
           fs: this._options.fs,
@@ -55266,7 +55266,7 @@ var require_reader2 = __commonJS({
   "node_modules/.pnpm/fast-glob@3.3.3/node_modules/fast-glob/out/readers/reader.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path40 = require("path");
+    var path41 = require("path");
     var fsStat = require_out();
     var utils = require_utils6();
     var Reader = class {
@@ -55279,7 +55279,7 @@ var require_reader2 = __commonJS({
         });
       }
       _getFullEntryPath(filepath) {
-        return path40.resolve(this._settings.cwd, filepath);
+        return path41.resolve(this._settings.cwd, filepath);
       }
       _makeEntry(stats, pattern) {
         const entry = {
@@ -55292,8 +55292,8 @@ var require_reader2 = __commonJS({
         }
         return entry;
       }
-      _isFatalError(error74) {
-        return !utils.errno.isEnoentCodeError(error74) && !this._settings.suppressErrors;
+      _isFatalError(error69) {
+        return !utils.errno.isEnoentCodeError(error69) && !this._settings.suppressErrors;
       }
     };
     exports2.default = Reader;
@@ -55338,17 +55338,17 @@ var require_stream5 = __commonJS({
         return stream4;
       }
       _getEntry(filepath, pattern, options) {
-        return this._getStat(filepath).then((stats) => this._makeEntry(stats, pattern)).catch((error74) => {
-          if (options.errorFilter(error74)) {
+        return this._getStat(filepath).then((stats) => this._makeEntry(stats, pattern)).catch((error69) => {
+          if (options.errorFilter(error69)) {
             return null;
           }
-          throw error74;
+          throw error69;
         });
       }
       _getStat(filepath) {
         return new Promise((resolve3, reject) => {
-          this._stat(filepath, this._fsStatSettings, (error74, stats) => {
-            return error74 === null ? resolve3(stats) : reject(error74);
+          this._stat(filepath, this._fsStatSettings, (error69, stats) => {
+            return error69 === null ? resolve3(stats) : reject(error69);
           });
         });
       }
@@ -55373,11 +55373,11 @@ var require_async5 = __commonJS({
       }
       dynamic(root2, options) {
         return new Promise((resolve3, reject) => {
-          this._walkAsync(root2, options, (error74, entries) => {
-            if (error74 === null) {
+          this._walkAsync(root2, options, (error69, entries) => {
+            if (error69 === null) {
               resolve3(entries);
             } else {
-              reject(error74);
+              reject(error69);
             }
           });
         });
@@ -55648,10 +55648,10 @@ var require_error = __commonJS({
         this._settings = _settings;
       }
       getFilter() {
-        return (error74) => this._isNonFatalError(error74);
+        return (error69) => this._isNonFatalError(error69);
       }
-      _isNonFatalError(error74) {
-        return utils.errno.isEnoentCodeError(error74) || this._settings.suppressErrors;
+      _isNonFatalError(error69) {
+        return utils.errno.isEnoentCodeError(error69) || this._settings.suppressErrors;
       }
     };
     exports2.default = ErrorFilter;
@@ -55695,7 +55695,7 @@ var require_provider = __commonJS({
   "node_modules/.pnpm/fast-glob@3.3.3/node_modules/fast-glob/out/providers/provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var path40 = require("path");
+    var path41 = require("path");
     var deep_1 = require_deep();
     var entry_1 = require_entry();
     var error_1 = require_error();
@@ -55709,7 +55709,7 @@ var require_provider = __commonJS({
         this.entryTransformer = new entry_2.default(this._settings);
       }
       _getRootDirectory(task) {
-        return path40.resolve(this._settings.cwd, task.base);
+        return path41.resolve(this._settings.cwd, task.base);
       }
       _getReaderOptions(task) {
         const basePath = task.base === "." ? "" : task.base;
@@ -55792,7 +55792,7 @@ var require_stream6 = __commonJS({
         const source = this.api(root2, task, options);
         const destination = new stream_1.Readable({ objectMode: true, read: () => {
         } });
-        source.once("error", (error74) => destination.emit("error", error74)).on("data", (entry) => destination.emit("data", options.transform(entry))).once("end", () => destination.emit("end"));
+        source.once("error", (error69) => destination.emit("error", error69)).on("data", (entry) => destination.emit("data", options.transform(entry))).once("end", () => destination.emit("end"));
         destination.once("close", () => source.destroy());
         return destination;
       }
@@ -55840,11 +55840,11 @@ var require_sync5 = __commonJS({
         try {
           const stats = this._getStat(filepath);
           return this._makeEntry(stats, pattern);
-        } catch (error74) {
-          if (options.errorFilter(error74)) {
+        } catch (error69) {
+          if (options.errorFilter(error69)) {
             return null;
           }
-          throw error74;
+          throw error69;
         }
       }
       _getStat(filepath) {
@@ -56129,8 +56129,8 @@ var require_utils8 = __commonJS({
     function reflect(promise3) {
       return promise3.then((value) => {
         return new PromiseInspection_1.PromiseInspection({ value });
-      }).catch((error74) => {
-        return new PromiseInspection_1.PromiseInspection({ error: error74 });
+      }).catch((error69) => {
+        return new PromiseInspection_1.PromiseInspection({ error: error69 });
       });
     }
     exports2.reflect = reflect;
@@ -59195,20 +59195,20 @@ var require_runner = __commonJS({
             this.builder
           );
           return postProcessedResponse;
-        }).catch((error74) => {
-          if (!(error74 instanceof KnexTimeoutError)) {
-            return Promise.reject(error74);
+        }).catch((error69) => {
+          if (!(error69 instanceof KnexTimeoutError)) {
+            return Promise.reject(error69);
           }
           const { timeout: timeout2, sql, bindings } = obj;
           let cancelQuery;
           if (obj.cancelOnTimeout) {
             cancelQuery = this.client.cancelQuery(this.connection);
           } else {
-            this.connection.__knex__disposed = error74;
+            this.connection.__knex__disposed = error69;
             cancelQuery = Promise.resolve();
           }
           return cancelQuery.catch((cancelError) => {
-            this.connection.__knex__disposed = error74;
+            this.connection.__knex__disposed = error69;
             throw Object.assign(cancelError, {
               message: `After query timeout of ${timeout2}ms exceeded, cancelling of query failed.`,
               sql,
@@ -59216,20 +59216,20 @@ var require_runner = __commonJS({
               timeout: timeout2
             });
           }).then(() => {
-            throw Object.assign(error74, {
+            throw Object.assign(error69, {
               message: `Defined query timeout of ${timeout2}ms exceeded when running query.`,
               sql,
               bindings,
               timeout: timeout2
             });
           });
-        }).catch((error74) => {
+        }).catch((error69) => {
           this.builder.emit(
             "query-error",
-            error74,
+            error69,
             Object.assign({ __knexUid, __knexTxId, queryContext }, obj)
           );
-          throw error74;
+          throw error69;
         });
       }
       // In the case of the "schema builder" we call `queryArray`, which runs each
@@ -59295,15 +59295,15 @@ var require_runner = __commonJS({
         let acquiredConnection;
         try {
           acquiredConnection = await this.client.acquireConnection();
-        } catch (error74) {
-          if (!(error74 instanceof KnexTimeoutError)) {
-            return Promise.reject(error74);
+        } catch (error69) {
+          if (!(error69 instanceof KnexTimeoutError)) {
+            return Promise.reject(error69);
           }
           if (this.builder) {
-            error74.sql = this.builder.sql;
-            error74.bindings = this.builder.bindings;
+            error69.sql = this.builder.sql;
+            error69.bindings = this.builder.bindings;
           }
-          throw error74;
+          throw error69;
         }
         try {
           this.connection = acquiredConnection;
@@ -59736,14 +59736,14 @@ var require_browser3 = __commonJS({
         } else {
           exports2.storage.removeItem("debug");
         }
-      } catch (error74) {
+      } catch (error69) {
       }
     }
     function load() {
       let r;
       try {
         r = exports2.storage.getItem("debug");
-      } catch (error74) {
+      } catch (error69) {
       }
       if (!r && typeof process !== "undefined" && "env" in process) {
         r = process.env.DEBUG;
@@ -59753,7 +59753,7 @@ var require_browser3 = __commonJS({
     function localstorage() {
       try {
         return localStorage;
-      } catch (error74) {
+      } catch (error69) {
       }
     }
     module2.exports = require_common4()(exports2);
@@ -59761,8 +59761,8 @@ var require_browser3 = __commonJS({
     formatters.j = function(v) {
       try {
         return JSON.stringify(v);
-      } catch (error74) {
-        return "[UnexpectedJSONParseError]: " + error74.message;
+      } catch (error69) {
+        return "[UnexpectedJSONParseError]: " + error69.message;
       }
     };
   }
@@ -59868,7 +59868,7 @@ var require_node3 = __commonJS({
           221
         ];
       }
-    } catch (error74) {
+    } catch (error69) {
     }
     exports2.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
@@ -60367,11 +60367,11 @@ var require_baseGet = __commonJS({
     "use strict";
     var castPath2 = require_castPath();
     var toKey2 = require_toKey();
-    function baseGet2(object4, path40) {
-      path40 = castPath2(path40, object4);
-      var index = 0, length = path40.length;
+    function baseGet2(object4, path41) {
+      path41 = castPath2(path41, object4);
+      var index = 0, length = path41.length;
       while (object4 != null && index < length) {
-        object4 = object4[toKey2(path40[index++])];
+        object4 = object4[toKey2(path41[index++])];
       }
       return index && index == length ? object4 : void 0;
     }
@@ -60384,8 +60384,8 @@ var require_get2 = __commonJS({
   "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/get.js"(exports2, module2) {
     "use strict";
     var baseGet2 = require_baseGet();
-    function get2(object4, path40, defaultValue) {
-      var result = object4 == null ? void 0 : baseGet2(object4, path40);
+    function get2(object4, path41, defaultValue) {
+      var result = object4 == null ? void 0 : baseGet2(object4, path41);
       return result === void 0 ? defaultValue : result;
     }
     module2.exports = get2;
@@ -60982,23 +60982,23 @@ var require_fs5 = __commonJS({
     var fs42 = require("fs");
     var flatten = require_flatten();
     var os = require("os");
-    var path40 = require("path");
+    var path41 = require("path");
     var { promisify } = require("util");
     var stat = promisify(fs42.stat);
     var readFile3 = promisify(fs42.readFile);
     var writeFile3 = promisify(fs42.writeFile);
     var readdir = promisify(fs42.readdir);
     var mkdir = promisify(fs42.mkdir);
-    function existsSync3(path41) {
+    function existsSync3(path42) {
       try {
-        fs42.accessSync(path41);
+        fs42.accessSync(path42);
         return true;
       } catch (e) {
         return false;
       }
     }
     function createTemp() {
-      return promisify(fs42.mkdtemp)(`${os.tmpdir()}${path40.sep}`);
+      return promisify(fs42.mkdtemp)(`${os.tmpdir()}${path41.sep}`);
     }
     function ensureDirectoryExists(dir) {
       return stat(dir).catch(() => mkdir(dir, { recursive: true }));
@@ -61008,7 +61008,7 @@ var require_fs5 = __commonJS({
       return flatten(
         await Promise.all(
           pathsList.sort().map(async (currentPath) => {
-            const currentFile = path40.resolve(dir, currentPath);
+            const currentFile = path41.resolve(dir, currentPath);
             const statFile = await stat(currentFile);
             if (statFile && statFile.isDirectory()) {
               if (recursive) {
@@ -61494,11 +61494,11 @@ var require_hasPath = __commonJS({
     var isIndex2 = require_isIndex();
     var isLength2 = require_isLength();
     var toKey2 = require_toKey();
-    function hasPath2(object4, path40, hasFunc) {
-      path40 = castPath2(path40, object4);
-      var index = -1, length = path40.length, result = false;
+    function hasPath2(object4, path41, hasFunc) {
+      path41 = castPath2(path41, object4);
+      var index = -1, length = path41.length, result = false;
       while (++index < length) {
-        var key = toKey2(path40[index]);
+        var key = toKey2(path41[index]);
         if (!(result = object4 != null && hasFunc(object4, key))) {
           break;
         }
@@ -61520,8 +61520,8 @@ var require_hasIn = __commonJS({
     "use strict";
     var baseHasIn2 = require_baseHasIn();
     var hasPath2 = require_hasPath();
-    function hasIn2(object4, path40) {
-      return object4 != null && hasPath2(object4, path40, baseHasIn2);
+    function hasIn2(object4, path41) {
+      return object4 != null && hasPath2(object4, path41, baseHasIn2);
     }
     module2.exports = hasIn2;
   }
@@ -61540,13 +61540,13 @@ var require_baseMatchesProperty = __commonJS({
     var toKey2 = require_toKey();
     var COMPARE_PARTIAL_FLAG7 = 1;
     var COMPARE_UNORDERED_FLAG5 = 2;
-    function baseMatchesProperty2(path40, srcValue) {
-      if (isKey2(path40) && isStrictComparable2(srcValue)) {
-        return matchesStrictComparable2(toKey2(path40), srcValue);
+    function baseMatchesProperty2(path41, srcValue) {
+      if (isKey2(path41) && isStrictComparable2(srcValue)) {
+        return matchesStrictComparable2(toKey2(path41), srcValue);
       }
       return function(object4) {
-        var objValue = get2(object4, path40);
-        return objValue === void 0 && objValue === srcValue ? hasIn2(object4, path40) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
+        var objValue = get2(object4, path41);
+        return objValue === void 0 && objValue === srcValue ? hasIn2(object4, path41) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
       };
     }
     module2.exports = baseMatchesProperty2;
@@ -61571,9 +61571,9 @@ var require_basePropertyDeep = __commonJS({
   "node_modules/.pnpm/lodash@4.18.1/node_modules/lodash/_basePropertyDeep.js"(exports2, module2) {
     "use strict";
     var baseGet2 = require_baseGet();
-    function basePropertyDeep2(path40) {
+    function basePropertyDeep2(path41) {
       return function(object4) {
-        return baseGet2(object4, path40);
+        return baseGet2(object4, path41);
       };
     }
     module2.exports = basePropertyDeep2;
@@ -61588,8 +61588,8 @@ var require_property = __commonJS({
     var basePropertyDeep2 = require_basePropertyDeep();
     var isKey2 = require_isKey();
     var toKey2 = require_toKey();
-    function property2(path40) {
-      return isKey2(path40) ? baseProperty2(toKey2(path40)) : basePropertyDeep2(path40);
+    function property2(path41) {
+      return isKey2(path41) ? baseProperty2(toKey2(path41)) : basePropertyDeep2(path41);
     }
     module2.exports = property2;
   }
@@ -61848,10 +61848,10 @@ var require_sortBy = __commonJS({
 var require_is_node_modules = __commonJS({
   "node_modules/.pnpm/get-package-type@0.1.0/node_modules/get-package-type/is-node-modules.cjs"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     function isNodeModules(directory) {
-      let basename2 = path40.basename(directory);
-      if (path40.sep === "\\") {
+      let basename2 = path41.basename(directory);
+      if (path41.sep === "\\") {
         basename2 = basename2.toLowerCase();
       }
       return basename2 === "node_modules";
@@ -61872,7 +61872,7 @@ var require_cache = __commonJS({
 var require_async7 = __commonJS({
   "node_modules/.pnpm/get-package-type@0.1.0/node_modules/get-package-type/async.cjs"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var { promisify } = require("util");
     var readFile3 = promisify(require("fs").readFile);
     var isNodeModules = require_is_node_modules();
@@ -61883,10 +61883,10 @@ var require_async7 = __commonJS({
         return "commonjs";
       }
       try {
-        return JSON.parse(await readFile3(path40.resolve(directory, "package.json"))).type || "commonjs";
+        return JSON.parse(await readFile3(path41.resolve(directory, "package.json"))).type || "commonjs";
       } catch (_2) {
       }
-      const parent = path40.dirname(directory);
+      const parent = path41.dirname(directory);
       if (parent === directory) {
         return "commonjs";
       }
@@ -61907,7 +61907,7 @@ var require_async7 = __commonJS({
       return result;
     }
     function getPackageType(filename) {
-      return getDirectoryType(path40.resolve(path40.dirname(filename)));
+      return getDirectoryType(path41.resolve(path41.dirname(filename)));
     }
     module2.exports = getPackageType;
   }
@@ -61917,7 +61917,7 @@ var require_async7 = __commonJS({
 var require_sync7 = __commonJS({
   "node_modules/.pnpm/get-package-type@0.1.0/node_modules/get-package-type/sync.cjs"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var { readFileSync: readFileSync3 } = require("fs");
     var isNodeModules = require_is_node_modules();
     var resultsCache = require_cache();
@@ -61926,10 +61926,10 @@ var require_sync7 = __commonJS({
         return "commonjs";
       }
       try {
-        return JSON.parse(readFileSync3(path40.resolve(directory, "package.json"))).type || "commonjs";
+        return JSON.parse(readFileSync3(path41.resolve(directory, "package.json"))).type || "commonjs";
       } catch (_2) {
       }
-      const parent = path40.dirname(directory);
+      const parent = path41.dirname(directory);
       if (parent === directory) {
         return "commonjs";
       }
@@ -61944,7 +61944,7 @@ var require_sync7 = __commonJS({
       return result;
     }
     function getPackageTypeSync(filename) {
-      return getDirectoryType(path40.resolve(path40.dirname(filename)));
+      return getDirectoryType(path41.resolve(path41.dirname(filename)));
     }
     module2.exports = getPackageTypeSync;
   }
@@ -61987,7 +61987,7 @@ var require_import_file = __commonJS({
 var require_MigrationsLoader = __commonJS({
   "node_modules/.pnpm/knex@3.2.10_better-sqlite3@12.10.0_sqlite3@6.0.1/node_modules/knex/lib/migrations/common/MigrationsLoader.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var DEFAULT_LOAD_EXTENSIONS = Object.freeze([
       ".co",
       ".coffee",
@@ -62009,8 +62009,8 @@ var require_MigrationsLoader = __commonJS({
         this.loadExtensions = loadExtensions || DEFAULT_LOAD_EXTENSIONS;
       }
       getFile(migrationsInfo) {
-        const absoluteDir = path40.resolve(process.cwd(), migrationsInfo.directory);
-        const _path = path40.join(absoluteDir, migrationsInfo.file);
+        const absoluteDir = path41.resolve(process.cwd(), migrationsInfo.directory);
+        const _path = path41.join(absoluteDir, migrationsInfo.file);
         const importFile = require_import_file();
         return importFile(_path);
       }
@@ -62026,7 +62026,7 @@ var require_MigrationsLoader = __commonJS({
 var require_fs_migrations = __commonJS({
   "node_modules/.pnpm/knex@3.2.10_better-sqlite3@12.10.0_sqlite3@6.0.1/node_modules/knex/lib/migrations/migrate/sources/fs-migrations.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var sortBy = require_sortBy();
     var { readdir } = require_fs5();
     var { AbstractMigrationsLoader } = require_MigrationsLoader();
@@ -62037,7 +62037,7 @@ var require_fs_migrations = __commonJS({
        */
       getMigrations(loadExtensions) {
         const readMigrationsPromises = this.migrationsPaths.map((configDir) => {
-          const absoluteDir = path40.resolve(process.cwd(), configDir);
+          const absoluteDir = path41.resolve(process.cwd(), configDir);
           return readdir(absoluteDir).then((files) => ({
             files,
             configDir,
@@ -62078,7 +62078,7 @@ var require_fs_migrations = __commonJS({
     function filterMigrations(migrationSource, migrations, loadExtensions) {
       return migrations.filter((migration) => {
         const migrationName = migrationSource.getMigrationName(migration);
-        const extension = path40.extname(migrationName);
+        const extension = path41.extname(migrationName);
         return loadExtensions.includes(extension);
       });
     }
@@ -62318,7 +62318,7 @@ var require_logger = __commonJS({
           log: {
             debug,
             warn,
-            error: error74,
+            error: error69,
             deprecate,
             inspectionDepth,
             enableColors
@@ -62328,7 +62328,7 @@ var require_logger = __commonJS({
         this._enableColors = resolveIsEnabledColors(enableColors);
         this._debug = debug;
         this._warn = warn;
-        this._error = error74;
+        this._error = error69;
         this._deprecate = deprecate;
       }
       _log(message, userFn, colorFn) {
@@ -62440,7 +62440,7 @@ var require_timestamp = __commonJS({
 var require_MigrationGenerator = __commonJS({
   "node_modules/.pnpm/knex@3.2.10_better-sqlite3@12.10.0_sqlite3@6.0.1/node_modules/knex/lib/migrations/migrate/MigrationGenerator.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var { writeJsFileUsingTemplate } = require_template2();
     var { getMergedConfig } = require_migrator_configuration_merger();
     var { ensureDirectoryExists } = require_fs5();
@@ -62469,7 +62469,7 @@ var require_MigrationGenerator = __commonJS({
         return Promise.all(promises5);
       }
       _getStubPath() {
-        return this.config.stub || path40.join(__dirname, "stub", this.config.extension + ".stub");
+        return this.config.stub || path41.join(__dirname, "stub", this.config.extension + ".stub");
       }
       _getNewMigrationName(name28) {
         if (name28[0] === "-") name28 = name28.slice(1);
@@ -62479,7 +62479,7 @@ var require_MigrationGenerator = __commonJS({
         const fileName = this._getNewMigrationName(name28);
         const dirs = this._absoluteConfigDirs();
         const dir = dirs.slice(-1)[0];
-        return path40.join(dir, fileName);
+        return path41.join(dir, fileName);
       }
       // Write a new migration to disk, using the config and generated filename,
       // passing any `variables` given in the config to the template.
@@ -62501,7 +62501,7 @@ var require_MigrationGenerator = __commonJS({
               "Failed to resolve config file, knex cannot determine where to generate migrations"
             );
           }
-          return path40.resolve(process.cwd(), directory);
+          return path41.resolve(process.cwd(), directory);
         });
       }
     };
@@ -62817,11 +62817,11 @@ var require_Migrator = __commonJS({
           }
           await this._freeLock(canGetLockInTransaction ? trx : void 0);
           return res;
-        } catch (error74) {
+        } catch (error69) {
           let cleanupReady = Promise.resolve();
-          if (error74 instanceof LockError) {
+          if (error69 instanceof LockError) {
             this.knex.client.logger.warn(
-              `Can't take lock to run migrations: ${error74.message}`
+              `Can't take lock to run migrations: ${error69.message}`
             );
             this.knex.client.logger.warn(
               "If you are sure migrations are not running you can release the lock manually by running 'knex migrate:unlock'"
@@ -62833,7 +62833,7 @@ var require_Migrator = __commonJS({
               );
             }
             this.knex.client.logger.warn(
-              `migration failed with error: ${error74.message}`
+              `migration failed with error: ${error69.message}`
             );
             cleanupReady = this._freeLock(
               canGetLockInTransaction ? trx : void 0
@@ -62843,7 +62843,7 @@ var require_Migrator = __commonJS({
             await cleanupReady;
           } catch (e) {
           }
-          throw error74;
+          throw error69;
         }
       }
       // Validates some migrations by requiring and checking for an `up` and `down`
@@ -63143,13 +63143,13 @@ var require_includes = __commonJS({
 var require_fs_seeds = __commonJS({
   "node_modules/.pnpm/knex@3.2.10_better-sqlite3@12.10.0_sqlite3@6.0.1/node_modules/knex/lib/migrations/seed/sources/fs-seeds.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var flatten = require_flatten();
     var includes = require_includes();
     var { AbstractMigrationsLoader } = require_MigrationsLoader();
     var { getFilepathsInFolder } = require_fs5();
     var filterByLoadExtensions = (extensions) => (value) => {
-      const extension = path40.extname(value);
+      const extension = path41.extname(value);
       return includes(extensions, extension);
     };
     var FsSeeds = class extends AbstractMigrationsLoader {
@@ -63161,7 +63161,7 @@ var require_fs_seeds = __commonJS({
               "Empty value passed as a directory for Seeder, this is not supported."
             );
           }
-          return path40.resolve(process.cwd(), directory);
+          return path41.resolve(process.cwd(), directory);
         });
       }
       async getSeeds(config3) {
@@ -63178,7 +63178,7 @@ var require_fs_seeds = __commonJS({
           files.sort();
         }
         if (specific) {
-          files = files.filter((file3) => path40.basename(file3) === specific);
+          files = files.filter((file3) => path41.basename(file3) === specific);
           if (files.length === 0) {
             throw new Error(
               `Invalid argument provided: the specific seed "${specific}" does not exist.`
@@ -63255,7 +63255,7 @@ var require_seeder_configuration_merger = __commonJS({
 var require_Seeder = __commonJS({
   "node_modules/.pnpm/knex@3.2.10_better-sqlite3@12.10.0_sqlite3@6.0.1/node_modules/knex/lib/migrations/seed/Seeder.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var { ensureDirectoryExists } = require_fs5();
     var { writeJsFileUsingTemplate } = require_template2();
     var { yyyymmddhhmmss } = require_timestamp();
@@ -63306,7 +63306,7 @@ var require_Seeder = __commonJS({
         return filepath;
       }
       _getStubPath() {
-        return this.config.stub || path40.join(__dirname, "stub", this.config.extension + ".stub");
+        return this.config.stub || path41.join(__dirname, "stub", this.config.extension + ".stub");
       }
       _getNewStubFileName(name28) {
         if (name28[0] === "-") name28 = name28.slice(1);
@@ -63321,7 +63321,7 @@ var require_Seeder = __commonJS({
           this.config.logger
         );
         const dir = dirs.slice(-1)[0];
-        return path40.join(dir, fileName);
+        return path41.join(dir, fileName);
       }
       // Write a new seed to disk, using the config and generated filename,
       // passing any `variables` given in the config to the template.
@@ -63349,12 +63349,12 @@ var require_Seeder = __commonJS({
             await seed.seed(knex4);
             log.push(seedPath);
           } catch (originalError) {
-            const error74 = new Error(
+            const error69 = new Error(
               `Error while executing "${seedPath}" seed: ${originalError.message}`
             );
-            error74.original = originalError;
-            error74.stack = error74.stack.split("\n").slice(0, 2).join("\n") + "\n" + originalError.stack;
-            throw error74;
+            error69.original = originalError;
+            error69.stack = error69.stack.split("\n").slice(0, 2).join("\n") + "\n" + originalError.stack;
+            throw error69;
           }
         }
         return [log];
@@ -64255,25 +64255,25 @@ var require_transaction = __commonJS({
         this.isolationLevel = isolationLevel;
         return this;
       }
-      rollback(conn, error74) {
-        return timeout(this.query(conn, "ROLLBACK", 2, error74), 5e3).catch(
+      rollback(conn, error69) {
+        return timeout(this.query(conn, "ROLLBACK", 2, error69), 5e3).catch(
           (err) => {
             if (!(err instanceof KnexTimeoutError)) {
               return Promise.reject(err);
             }
-            this._rejecter(error74);
+            this._rejecter(error69);
           }
         );
       }
-      rollbackTo(conn, error74) {
+      rollbackTo(conn, error69) {
         return timeout(
-          this.query(conn, `ROLLBACK TO SAVEPOINT ${this.txid}`, 2, error74),
+          this.query(conn, `ROLLBACK TO SAVEPOINT ${this.txid}`, 2, error69),
           5e3
         ).catch((err) => {
           if (!(err instanceof KnexTimeoutError)) {
             return Promise.reject(err);
           }
-          this._rejecter(error74);
+          this._rejecter(error69);
         });
       }
       query(conn, sql, status, value) {
@@ -64404,10 +64404,10 @@ var require_transaction = __commonJS({
       };
       if (trx.client.transacting) {
         transactor.commit = (value) => trx.release(connection, value);
-        transactor.rollback = (error74) => trx.rollbackTo(connection, error74);
+        transactor.rollback = (error69) => trx.rollbackTo(connection, error69);
       } else {
         transactor.commit = (value) => trx.commit(connection, value);
-        transactor.rollback = (error74) => trx.rollback(connection, error74);
+        transactor.rollback = (error69) => trx.rollback(connection, error69);
       }
       transactor.isCompleted = () => trx.isCompleted();
       return transactor;
@@ -65296,8 +65296,8 @@ var require_builder_interface_augmenter = __commonJS({
           result = result.catch((err) => {
             err.originalStack = err.stack;
             const firstLine = err.stack.split("\n")[0];
-            const { error: error74, lines } = this._asyncStack;
-            const stackByLines = error74.stack.split("\n");
+            const { error: error69, lines } = this._asyncStack;
+            const stackByLines = error69.stack.split("\n");
             const asyncStack = stackByLines.slice(lines);
             asyncStack.unshift(firstLine);
             err.stack = asyncStack.join("\n");
@@ -66567,11 +66567,11 @@ var require_querybuilder = __commonJS({
       }
       jsonExtract() {
         const column = arguments[0];
-        let path40;
+        let path41;
         let alias;
         let singleValue = true;
         if (arguments.length >= 2) {
-          path40 = arguments[1];
+          path41 = arguments[1];
         }
         if (arguments.length >= 3) {
           alias = arguments[2];
@@ -66584,32 +66584,32 @@ var require_querybuilder = __commonJS({
         }
         return this._json("jsonExtract", {
           column,
-          path: path40,
+          path: path41,
           alias,
           singleValue
           // boolean used only in MSSQL to use function for extract value instead of object/array.
         });
       }
-      jsonSet(column, path40, value, alias) {
+      jsonSet(column, path41, value, alias) {
         return this._json("jsonSet", {
           column,
-          path: path40,
+          path: path41,
           value,
           alias
         });
       }
-      jsonInsert(column, path40, value, alias) {
+      jsonInsert(column, path41, value, alias) {
         return this._json("jsonInsert", {
           column,
-          path: path40,
+          path: path41,
           value,
           alias
         });
       }
-      jsonRemove(column, path40, alias) {
+      jsonRemove(column, path41, alias) {
         return this._json("jsonRemove", {
           column,
-          path: path40,
+          path: path41,
           alias
         });
       }
@@ -66648,12 +66648,12 @@ var require_querybuilder = __commonJS({
       orWhereNotJsonObject(column, value) {
         return this._bool("or").whereNotJsonObject(column, value);
       }
-      whereJsonPath(column, path40, operator, value) {
-        this._whereJsonWrappedValue("whereJsonPath", column, value, operator, path40);
+      whereJsonPath(column, path41, operator, value) {
+        this._whereJsonWrappedValue("whereJsonPath", column, value, operator, path41);
         return this;
       }
-      orWhereJsonPath(column, path40, operator, value) {
-        return this._bool("or").whereJsonPath(column, path40, operator, value);
+      orWhereJsonPath(column, path41, operator, value) {
+        return this._bool("or").whereJsonPath(column, path41, operator, value);
       }
       // Json superset wheres
       whereJsonSupersetOf(column, value) {
@@ -67548,8 +67548,8 @@ var require_has = __commonJS({
     "use strict";
     var baseHas = require_baseHas();
     var hasPath2 = require_hasPath();
-    function has(object4, path40) {
-      return object4 != null && hasPath2(object4, path40, baseHas);
+    function has(object4, path41) {
+      return object4 != null && hasPath2(object4, path41, baseHas);
     }
     module2.exports = has;
   }
@@ -67580,14 +67580,14 @@ var require_baseSet = __commonJS({
     var isIndex2 = require_isIndex();
     var isObject5 = require_isObject();
     var toKey2 = require_toKey();
-    function baseSet(object4, path40, value, customizer) {
+    function baseSet(object4, path41, value, customizer) {
       if (!isObject5(object4)) {
         return object4;
       }
-      path40 = castPath2(path40, object4);
-      var index = -1, length = path40.length, lastIndex = length - 1, nested = object4;
+      path41 = castPath2(path41, object4);
+      var index = -1, length = path41.length, lastIndex = length - 1, nested = object4;
       while (nested != null && ++index < length) {
-        var key = toKey2(path40[index]), newValue = value;
+        var key = toKey2(path41[index]), newValue = value;
         if (key === "__proto__" || key === "constructor" || key === "prototype") {
           return object4;
         }
@@ -67595,7 +67595,7 @@ var require_baseSet = __commonJS({
           var objValue = nested[key];
           newValue = customizer ? customizer(objValue, key, nested) : void 0;
           if (newValue === void 0) {
-            newValue = isObject5(objValue) ? objValue : isIndex2(path40[index + 1]) ? [] : {};
+            newValue = isObject5(objValue) ? objValue : isIndex2(path41[index + 1]) ? [] : {};
           }
         }
         assignValue(nested, key, newValue);
@@ -67617,9 +67617,9 @@ var require_basePickBy = __commonJS({
     function basePickBy(object4, paths, predicate) {
       var index = -1, length = paths.length, result = {};
       while (++index < length) {
-        var path40 = paths[index], value = baseGet2(object4, path40);
-        if (predicate(value, path40)) {
-          baseSet(result, castPath2(path40, object4), value);
+        var path41 = paths[index], value = baseGet2(object4, path41);
+        if (predicate(value, path41)) {
+          baseSet(result, castPath2(path41, object4), value);
         }
       }
       return result;
@@ -67644,8 +67644,8 @@ var require_pickBy = __commonJS({
         return [prop];
       });
       predicate = baseIteratee2(predicate);
-      return basePickBy(object4, props, function(value, path40) {
-        return predicate(value, path40[0]);
+      return basePickBy(object4, props, function(value, path41) {
+        return predicate(value, path41[0]);
       });
     }
     module2.exports = pickBy;
@@ -70909,9 +70909,9 @@ ${e.message}`);
             }
           }
           return connection;
-        } catch (error74) {
-          let convertedError = error74;
-          if (error74 instanceof TimeoutError) {
+        } catch (error69) {
+          let convertedError = error69;
+          if (error69 instanceof TimeoutError) {
             convertedError = new KnexTimeoutError(
               "Knex: Timeout acquiring a connection. The pool is probably full. Are you missing a .transacting(trx) call?"
             );
@@ -71299,11 +71299,11 @@ var require_sqlite_transaction = __commonJS({
               enforceForeignCheck
             );
           } catch (e) {
-            const error74 = new Error(
+            const error69 = new Error(
               `Refusing to create transaction: failed to set \`foreign_keys\` pragma to the required value of ${enforceForeignCheck}`
             );
-            error74.cause = e;
-            throw error74;
+            error69.cause = e;
+            throw error69;
           }
           if (strictForeignKeyPragma && hasOuterTransaction && restoreForeignCheck != null) {
             throw new Error(
@@ -71337,9 +71337,9 @@ var require_sqlite_transaction = __commonJS({
         });
       }
       _logAndDispose(conn, message, cause) {
-        const error74 = new Error(message);
-        error74.cause = cause;
-        conn.__knex__disposed = error74;
+        const error69 = new Error(message);
+        error69.cause = cause;
+        conn.__knex__disposed = error69;
         this.client.logger.warn(
           `Transaction_Sqlite: ${message}:
 ${cause instanceof Error ? cause.message : String(cause)}`
@@ -74766,26 +74766,26 @@ var require_postgres = __commonJS({
         });
       }
       setSchemaSearchPath(connection, searchPath) {
-        let path40 = searchPath || this.searchPath;
-        if (!path40) return Promise.resolve(true);
-        if (!Array.isArray(path40) && !isString2(path40)) {
+        let path41 = searchPath || this.searchPath;
+        if (!path41) return Promise.resolve(true);
+        if (!Array.isArray(path41) && !isString2(path41)) {
           throw new TypeError(
-            `knex: Expected searchPath to be Array/String, got: ${typeof path40}`
+            `knex: Expected searchPath to be Array/String, got: ${typeof path41}`
           );
         }
-        if (isString2(path40)) {
-          if (path40.includes(",")) {
-            const parts = path40.split(",");
+        if (isString2(path41)) {
+          if (path41.includes(",")) {
+            const parts = path41.split(",");
             const arraySyntax = `[${parts.map((searchPath2) => `'${searchPath2}'`).join(", ")}]`;
             this.logger.warn(
-              `Detected comma in searchPath "${path40}".If you are trying to specify multiple schemas, use Array syntax: ${arraySyntax}`
+              `Detected comma in searchPath "${path41}".If you are trying to specify multiple schemas, use Array syntax: ${arraySyntax}`
             );
           }
-          path40 = [path40];
+          path41 = [path41];
         }
-        path40 = path40.map((schemaName) => `"${schemaName.replace(/"/g, '""')}"`).join(",");
+        path41 = path41.map((schemaName) => `"${schemaName.replace(/"/g, '""')}"`).join(",");
         return new Promise(function(resolver, rejecter) {
-          connection.query(`set search_path to ${path40}`, function(err) {
+          connection.query(`set search_path to ${path41}`, function(err) {
             if (err) return rejecter(err);
             resolver(true);
           });
@@ -74813,9 +74813,9 @@ var require_postgres = __commonJS({
           const queryStream = connection.query(
             new PGQueryStream(sql, obj.bindings, options)
           );
-          queryStream.on("error", function(error74) {
-            rejecter(error74);
-            stream4.emit("error", error74);
+          queryStream.on("error", function(error69) {
+            rejecter(error69);
+            stream4.emit("error", error69);
           });
           queryStream.on("end", resolver);
           queryStream.pipe(stream4);
@@ -75339,13 +75339,13 @@ var require_transaction2 = __commonJS({
       release(conn, value) {
         return this._resolver(value);
       }
-      rollback(conn, error74) {
+      rollback(conn, error69) {
         this._completed = true;
         debug("transaction::rollback id=%s", this.txid);
         return new Promise((_resolve, reject) => {
           if (!conn.inTransaction) {
             return reject(
-              error74 || new Error("Transaction rejected with non-error: undefined")
+              error69 || new Error("Transaction rejected with non-error: undefined")
             );
           }
           if (conn.state.name !== "LoggedIn") {
@@ -75365,27 +75365,27 @@ var require_transaction2 = __commonJS({
                 );
               }
               reject(
-                err || error74 || new Error("Transaction rejected with non-error: undefined")
+                err || error69 || new Error("Transaction rejected with non-error: undefined")
               );
             },
             this.outerTx ? this.txid : void 0
           );
         }).catch((err) => {
-          if (!error74 && this.doNotRejectOnRollback) {
+          if (!error69 && this.doNotRejectOnRollback) {
             this._resolver();
             return;
           }
-          if (error74) {
+          if (error69) {
             try {
-              err.originalError = error74;
+              err.originalError = error69;
             } catch (_err) {
             }
           }
           this._rejecter(err);
         });
       }
-      rollbackTo(conn, error74) {
-        return this.rollback(conn, error74).then(
+      rollbackTo(conn, error69) {
+        return this.rollback(conn, error69).then(
           () => void this.trxClient.emit("query", {
             __knexUid: this.trxClient.__knexUid,
             __knexTxId: this.trxClient.__knexTxId,
@@ -77934,9 +77934,9 @@ var require_mysql = __commonJS({
         }
         return this.version;
       }
-      _assumeLatestVersion({ reason, error: error74, skipWarning } = {}) {
+      _assumeLatestVersion({ reason, error: error69, skipWarning } = {}) {
         if (!skipWarning) {
-          const suffix = error74 && error74.message ? ` (${error74.message})` : "";
+          const suffix = error69 && error69.message ? ` (${error69.message})` : "";
           this.logger.warn(`Knex: ${reason}${suffix}. Assuming latest version.`);
         }
         this.version = null;
@@ -78788,9 +78788,9 @@ var require_oracle = __commonJS({
             options
           );
           queryStream.pipe(stream4);
-          queryStream.on("error", function(error74) {
-            rejecter(error74);
-            stream4.emit("error", error74);
+          queryStream.on("error", function(error69) {
+            rejecter(error69);
+            stream4.emit("error", error69);
           });
         });
       }
@@ -80155,7 +80155,7 @@ var require_transaction6 = __commonJS({
         this.trxClient.logger("Redshift does not support savepoints.");
         return Promise.resolve();
       }
-      rollbackTo(conn, error74) {
+      rollbackTo(conn, error69) {
         this.trxClient.logger("Redshift does not support savepoints.");
         return Promise.resolve();
       }
@@ -80922,17 +80922,20 @@ async function getEffectiveVendorConfig(vendorId, userId = getCurrentUserId()) {
   if (!global2) return null;
   if (!userId) return global2;
   const userConfig = await db_default("o_userVendorConfig").where({ userId, vendorId }).first();
-  if (!userConfig) return global2;
-  const inputValues = {
+  const inheritGlobalCredentials = isEletron();
+  if (!userConfig) {
+    return inheritGlobalCredentials ? global2 : { ...global2, inputValues: "{}", enable: 0, userId };
+  }
+  const inputValues = inheritGlobalCredentials ? {
     ...parseJsonObject(global2.inputValues),
     ...parseJsonObject(userConfig.inputValues)
-  };
+  } : parseJsonObject(userConfig.inputValues);
   const models = [...parseJsonArray(global2.models), ...parseJsonArray(userConfig.models)];
   return {
     ...global2,
     inputValues: JSON.stringify(inputValues),
     models: JSON.stringify(models),
-    enable: userConfig.enable ?? global2.enable,
+    enable: inheritGlobalCredentials ? userConfig.enable ?? global2.enable : userConfig.enable ?? 0,
     userId
   };
 }
@@ -80941,19 +80944,22 @@ async function getEffectiveEnabledVendors(userId = getCurrentUserId()) {
   if (!userId) return globalRows.filter((row) => row.enable === 1);
   const userRows = await db_default("o_userVendorConfig").where({ userId }).select("*");
   const userByVendor = new Map(userRows.map((row) => [row.vendorId, row]));
+  const inheritGlobalCredentials = isEletron();
   return globalRows.map((global2) => {
     const userConfig = userByVendor.get(global2.id);
-    if (!userConfig) return global2;
-    const inputValues = {
+    if (!userConfig) {
+      return inheritGlobalCredentials ? global2 : { ...global2, inputValues: "{}", enable: 0, userId };
+    }
+    const inputValues = inheritGlobalCredentials ? {
       ...parseJsonObject(global2.inputValues),
       ...parseJsonObject(userConfig.inputValues)
-    };
+    } : parseJsonObject(userConfig.inputValues);
     const models = [...parseJsonArray(global2.models), ...parseJsonArray(userConfig.models)];
     return {
       ...global2,
       inputValues: JSON.stringify(inputValues),
       models: JSON.stringify(models),
-      enable: userConfig.enable ?? global2.enable,
+      enable: inheritGlobalCredentials ? userConfig.enable ?? global2.enable : userConfig.enable ?? 0,
       userId
     };
   }).filter((row) => row.enable === 1);
@@ -81146,16 +81152,24 @@ var init_userConfig = __esm({
 
 // src/utils/agent/embedding.ts
 async function initEmbedding() {
-  const modelObj = await getUserSettings({
-    modelOnnxFile: '["all-MiniLM-L6-v2","onnx","model_fp16.onnx"]',
-    modelDtype: "fp16"
-  });
+  const modelObj = isEletron() ? await getUserSettings({
+    modelOnnxFile: JSON.stringify(DEFAULT_MODEL_ONNX_FILE),
+    modelDtype: DEFAULT_MODEL_DTYPE
+  }) : {
+    modelOnnxFile: JSON.stringify(DEFAULT_MODEL_ONNX_FILE),
+    modelDtype: DEFAULT_MODEL_DTYPE
+  };
   const currentConfigKey = `${modelObj.modelOnnxFile}:${modelObj.modelDtype}`;
   if (extractor && extractorConfigKey === currentConfigKey) return;
   if (extractor) await disposeEmbedding();
-  let modelOnnxFile = modelObj.modelOnnxFile ? JSON.parse(modelObj.modelOnnxFile) : ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"];
-  let modelDtype = modelObj.modelDtype ?? "fp16";
-  const onnxPath = import_path4.default.join(getPath_default("models"), ...modelOnnxFile);
+  const rawModelOnnxFile = modelObj.modelOnnxFile ? JSON.parse(modelObj.modelOnnxFile) : DEFAULT_MODEL_ONNX_FILE;
+  const modelOnnxFile = Array.isArray(rawModelOnnxFile) ? rawModelOnnxFile.map(String) : DEFAULT_MODEL_ONNX_FILE;
+  const modelDtype = modelObj.modelDtype ?? DEFAULT_MODEL_DTYPE;
+  const modelsRoot = import_path4.default.resolve(getPath_default("models"));
+  const onnxPath = import_path4.default.resolve(modelsRoot, ...modelOnnxFile);
+  if (!modelOnnxFile.length || modelOnnxFile.some((seg) => !seg || seg === "." || seg === ".." || seg.includes("/") || seg.includes("\\")) || !isPathInside(onnxPath, modelsRoot)) {
+    throw new Error("\u65E0\u6548\u7684 Embedding \u6A21\u578B\u8DEF\u5F84");
+  }
   if (!import_fs2.default.existsSync(onnxPath)) {
     throw new Error(`Embedding \u6A21\u578B\u6587\u4EF6\u4E0D\u5B58\u5728: ${onnxPath}`);
   }
@@ -81179,15 +81193,18 @@ async function disposeEmbedding() {
   extractor = null;
   extractorConfigKey = "";
 }
-var import_transformers, import_path4, import_fs2, extractor, extractorConfigKey;
+var import_transformers, import_path4, import_fs2, DEFAULT_MODEL_ONNX_FILE, DEFAULT_MODEL_DTYPE, extractor, extractorConfigKey;
 var init_embedding = __esm({
   "src/utils/agent/embedding.ts"() {
     "use strict";
     import_transformers = require("@huggingface/transformers");
     import_path4 = __toESM(require("path"));
     import_fs2 = __toESM(require("fs"));
+    init_is_path_inside();
     init_getPath();
     init_userConfig();
+    DEFAULT_MODEL_ONNX_FILE = ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"];
+    DEFAULT_MODEL_DTYPE = "fp16";
     extractor = null;
     extractorConfigKey = "";
   }
@@ -81247,6 +81264,7 @@ var init_initDB = __esm({
             table.text("fileUrl");
             table.text("label");
             table.text("prompt");
+            table.integer("userId");
             table.primary(["id"]);
             table.unique(["id"]);
           },
@@ -83017,8 +83035,8 @@ A medium tracking shot follows the woman from behind as she ascends and approach
             table.text("name");
             table.text("intro");
             table.text("workFlow");
+            table.integer("userId");
             table.integer("createTime").notNullable();
-            table.primary(["id"]);
             table.unique(["id"]);
           }
         }
@@ -83636,7 +83654,7 @@ var require_state = __commonJS({
     };
     exports2.Scope = Scope;
     var StateSnapshot = class {
-      constructor(potentialArrowAt, noAnonFunctionType, inDisallowConditionalTypesContext, tokensLength, scopesLength, pos, type, contextualKeyword, start, end, isType, scopeDepth, error74) {
+      constructor(potentialArrowAt, noAnonFunctionType, inDisallowConditionalTypesContext, tokensLength, scopesLength, pos, type, contextualKeyword, start, end, isType, scopeDepth, error69) {
         ;
         this.potentialArrowAt = potentialArrowAt;
         this.noAnonFunctionType = noAnonFunctionType;
@@ -83650,7 +83668,7 @@ var require_state = __commonJS({
         this.end = end;
         this.isType = isType;
         this.scopeDepth = scopeDepth;
-        this.error = error74;
+        this.error = error69;
       }
     };
     exports2.StateSnapshot = StateSnapshot;
@@ -84005,13 +84023,13 @@ var require_base = __commonJS({
       return exports2.nextContextId++;
     }
     exports2.getNextContextId = getNextContextId;
-    function augmentError(error74) {
-      if ("pos" in error74) {
-        const loc = locationForIndex(error74.pos);
-        error74.message += ` (${loc.line}:${loc.column})`;
-        error74.loc = loc;
+    function augmentError(error69) {
+      if ("pos" in error69) {
+        const loc = locationForIndex(error69.pos);
+        error69.message += ` (${loc.line}:${loc.column})`;
+        error69.loc = loc;
       }
-      return error74;
+      return error69;
     }
     exports2.augmentError = augmentError;
     var Loc = class {
@@ -94781,8 +94799,8 @@ var require_JSXTransformer = __commonJS({
         }
         if (this.isAutomaticRuntime) {
           if (this.importProcessor) {
-            for (const [path40, resolvedName] of Object.entries(this.cjsAutomaticModuleNameResolutions)) {
-              prefix += `var ${resolvedName} = require("${path40}");`;
+            for (const [path41, resolvedName] of Object.entries(this.cjsAutomaticModuleNameResolutions)) {
+              prefix += `var ${resolvedName} = require("${path41}");`;
             }
           } else {
             const { createElement: createElementResolution, ...otherResolutions } = this.esmAutomaticImportNameResolutions;
@@ -94975,11 +94993,11 @@ var require_JSXTransformer = __commonJS({
       }
       claimAutoImportedName(funcName, importPathSuffix) {
         if (this.importProcessor) {
-          const path40 = this.jsxImportSource + importPathSuffix;
-          if (!this.cjsAutomaticModuleNameResolutions[path40]) {
-            this.cjsAutomaticModuleNameResolutions[path40] = this.importProcessor.getFreeIdentifierForPath(path40);
+          const path41 = this.jsxImportSource + importPathSuffix;
+          if (!this.cjsAutomaticModuleNameResolutions[path41]) {
+            this.cjsAutomaticModuleNameResolutions[path41] = this.importProcessor.getFreeIdentifierForPath(path41);
           }
-          return `${this.cjsAutomaticModuleNameResolutions[path40]}.${funcName}`;
+          return `${this.cjsAutomaticModuleNameResolutions[path41]}.${funcName}`;
         } else {
           if (!this.esmAutomaticImportNameResolutions[funcName]) {
             this.esmAutomaticImportNameResolutions[funcName] = this.nameManager.claimFreeName(
@@ -95415,7 +95433,7 @@ var require_CJSImportProcessor = __commonJS({
        */
       pruneTypeOnlyImports() {
         this.nonTypeIdentifiers = _getNonTypeIdentifiers.getNonTypeIdentifiers.call(void 0, this.tokens, this.options);
-        for (const [path40, importInfo] of this.importInfoByPath.entries()) {
+        for (const [path41, importInfo] of this.importInfoByPath.entries()) {
           if (importInfo.hasBareImport || importInfo.hasStarExport || importInfo.exportStarNames.length > 0 || importInfo.namedExports.length > 0) {
             continue;
           }
@@ -95425,7 +95443,7 @@ var require_CJSImportProcessor = __commonJS({
             ...importInfo.namedImports.map(({ localName }) => localName)
           ];
           if (names.every((name28) => this.shouldAutomaticallyElideImportedName(name28))) {
-            this.importsToReplace.set(path40, "");
+            this.importsToReplace.set(path41, "");
           }
         }
       }
@@ -95433,7 +95451,7 @@ var require_CJSImportProcessor = __commonJS({
         return this.isTypeScriptTransformEnabled && !this.keepUnusedImports && !this.nonTypeIdentifiers.has(name28);
       }
       generateImportReplacements() {
-        for (const [path40, importInfo] of this.importInfoByPath.entries()) {
+        for (const [path41, importInfo] of this.importInfoByPath.entries()) {
           const {
             defaultNames,
             wildcardNames,
@@ -95443,17 +95461,17 @@ var require_CJSImportProcessor = __commonJS({
             hasStarExport
           } = importInfo;
           if (defaultNames.length === 0 && wildcardNames.length === 0 && namedImports.length === 0 && namedExports.length === 0 && exportStarNames.length === 0 && !hasStarExport) {
-            this.importsToReplace.set(path40, `require('${path40}');`);
+            this.importsToReplace.set(path41, `require('${path41}');`);
             continue;
           }
-          const primaryImportName = this.getFreeIdentifierForPath(path40);
+          const primaryImportName = this.getFreeIdentifierForPath(path41);
           let secondaryImportName;
           if (this.enableLegacyTypeScriptModuleInterop) {
             secondaryImportName = primaryImportName;
           } else {
-            secondaryImportName = wildcardNames.length > 0 ? wildcardNames[0] : this.getFreeIdentifierForPath(path40);
+            secondaryImportName = wildcardNames.length > 0 ? wildcardNames[0] : this.getFreeIdentifierForPath(path41);
           }
-          let requireCode = `var ${primaryImportName} = require('${path40}');`;
+          let requireCode = `var ${primaryImportName} = require('${path41}');`;
           if (wildcardNames.length > 0) {
             for (const wildcardName of wildcardNames) {
               const moduleExpr = this.enableLegacyTypeScriptModuleInterop ? primaryImportName : `${this.helperManager.getHelperName("interopRequireWildcard")}(${primaryImportName})`;
@@ -95481,7 +95499,7 @@ var require_CJSImportProcessor = __commonJS({
               "createStarExport"
             )}(${primaryImportName});`;
           }
-          this.importsToReplace.set(path40, requireCode);
+          this.importsToReplace.set(path41, requireCode);
           for (const defaultName of defaultNames) {
             this.identifierReplacements.set(defaultName, `${secondaryImportName}.default`);
           }
@@ -95490,8 +95508,8 @@ var require_CJSImportProcessor = __commonJS({
           }
         }
       }
-      getFreeIdentifierForPath(path40) {
-        const components = path40.split("/");
+      getFreeIdentifierForPath(path41) {
+        const components = path41.split("/");
         const lastComponent = components[components.length - 1];
         const baseName = lastComponent.replace(/\W/g, "");
         return this.nameManager.claimFreeName(`_${baseName}`);
@@ -95536,8 +95554,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of import statement.");
         }
-        const path40 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path40);
+        const path41 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path41);
         importInfo.defaultNames.push(...defaultNames);
         importInfo.wildcardNames.push(...wildcardNames);
         importInfo.namedImports.push(...namedImports);
@@ -95604,8 +95622,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of import statement.");
         }
-        const path40 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path40);
+        const path41 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path41);
         importInfo.namedExports.push(...namedImports);
       }
       preprocessExportStarAtIndex(index) {
@@ -95620,8 +95638,8 @@ var require_CJSImportProcessor = __commonJS({
         if (!this.tokens.matches1AtIndex(index, _types.TokenType.string)) {
           throw new Error("Expected string token at the end of star export statement.");
         }
-        const path40 = this.tokens.stringValueAtIndex(index);
-        const importInfo = this.getImportInfo(path40);
+        const path41 = this.tokens.stringValueAtIndex(index);
+        const importInfo = this.getImportInfo(path41);
         if (exportedName !== null) {
           importInfo.exportStarNames.push(exportedName);
         } else {
@@ -95661,8 +95679,8 @@ var require_CJSImportProcessor = __commonJS({
        * Get a mutable import info object for this path, creating one if it doesn't
        * exist yet.
        */
-      getImportInfo(path40) {
-        const existingInfo = this.importInfoByPath.get(path40);
+      getImportInfo(path41) {
+        const existingInfo = this.importInfoByPath.get(path41);
         if (existingInfo) {
           return existingInfo;
         }
@@ -95675,7 +95693,7 @@ var require_CJSImportProcessor = __commonJS({
           exportStarNames: [],
           hasStarExport: false
         };
-        this.importInfoByPath.set(path40, newInfo);
+        this.importInfoByPath.set(path41, newInfo);
         return newInfo;
       }
       addExportBinding(localName, exportedName) {
@@ -95978,16 +95996,16 @@ var require_resolve_uri_umd = __commonJS({
       }
       function parseFileUrl(input) {
         const match = fileRegex.exec(input);
-        const path40 = match[2];
-        return makeUrl("file:", "", match[1] || "", "", isAbsolutePath(path40) ? path40 : "/" + path40, match[3] || "", match[4] || "");
+        const path41 = match[2];
+        return makeUrl("file:", "", match[1] || "", "", isAbsolutePath(path41) ? path41 : "/" + path41, match[3] || "", match[4] || "");
       }
-      function makeUrl(scheme, user, host, port, path40, query, hash3) {
+      function makeUrl(scheme, user, host, port, path41, query, hash3) {
         return {
           scheme,
           user,
           host,
           port,
-          path: path40,
+          path: path41,
           query,
           hash: hash3,
           type: 7
@@ -96017,11 +96035,11 @@ var require_resolve_uri_umd = __commonJS({
         url4.type = input ? input.startsWith("?") ? 3 : input.startsWith("#") ? 2 : 4 : 1;
         return url4;
       }
-      function stripPathFilename(path40) {
-        if (path40.endsWith("/.."))
-          return path40;
-        const index = path40.lastIndexOf("/");
-        return path40.slice(0, index + 1);
+      function stripPathFilename(path41) {
+        if (path41.endsWith("/.."))
+          return path41;
+        const index = path41.lastIndexOf("/");
+        return path41.slice(0, index + 1);
       }
       function mergePaths(url4, base) {
         normalizePath(base, base.type);
@@ -96059,14 +96077,14 @@ var require_resolve_uri_umd = __commonJS({
           pieces[pointer++] = piece;
           positive++;
         }
-        let path40 = "";
+        let path41 = "";
         for (let i = 1; i < pointer; i++) {
-          path40 += "/" + pieces[i];
+          path41 += "/" + pieces[i];
         }
-        if (!path40 || addTrailingSlash && !path40.endsWith("/..")) {
-          path40 += "/";
+        if (!path41 || addTrailingSlash && !path41.endsWith("/..")) {
+          path41 += "/";
         }
-        url4.path = path40;
+        url4.path = path41;
       }
       function resolve3(input, base) {
         if (!input && !base)
@@ -96107,13 +96125,13 @@ var require_resolve_uri_umd = __commonJS({
           case 3:
             return queryHash;
           case 4: {
-            const path40 = url4.path.slice(1);
-            if (!path40)
+            const path41 = url4.path.slice(1);
+            if (!path41)
               return queryHash || ".";
-            if (isRelative(base || input) && !isRelative(path40)) {
-              return "./" + path40 + queryHash;
+            if (isRelative(base || input) && !isRelative(path41)) {
+              return "./" + path41 + queryHash;
             }
-            return path40 + queryHash;
+            return path41 + queryHash;
           }
           case 5:
             return url4.path + queryHash;
@@ -96380,10 +96398,10 @@ var require_trace_mapping_umd = __commonJS({
       module3.exports = __toCommonJS2(trace_mapping_exports);
       var import_sourcemap_codec = __toESM2(require_sourcemap_codec());
       var import_resolve_uri = __toESM2(require_resolve_uri());
-      function stripFilename(path40) {
-        if (!path40) return "";
-        const index = path40.lastIndexOf("/");
-        return path40.slice(0, index + 1);
+      function stripFilename(path41) {
+        if (!path41) return "";
+        const index = path41.lastIndexOf("/");
+        return path41.slice(0, index + 1);
       }
       function resolver(mapUrl, sourceRoot) {
         const from = stripFilename(mapUrl);
@@ -97421,9 +97439,9 @@ var require_util2 = __commonJS({
       /** @class */
       (function(_super) {
         __extends(VError2, _super);
-        function VError2(path40, message) {
+        function VError2(path41, message) {
           var _this = _super.call(this, message) || this;
-          _this.path = path40;
+          _this.path = path41;
           Object.setPrototypeOf(_this, VError2.prototype);
           return _this;
         }
@@ -97483,26 +97501,26 @@ var require_util2 = __commonJS({
             (_b27 = this._messages).push.apply(_b27, best._messages);
           }
         };
-        DetailContext2.prototype.getError = function(path40) {
+        DetailContext2.prototype.getError = function(path41) {
           var msgParts = [];
           for (var i = this._propNames.length - 1; i >= 0; i--) {
             var p6 = this._propNames[i];
-            path40 += typeof p6 === "number" ? "[" + p6 + "]" : p6 ? "." + p6 : "";
+            path41 += typeof p6 === "number" ? "[" + p6 + "]" : p6 ? "." + p6 : "";
             var m = this._messages[i];
             if (m) {
-              msgParts.push(path40 + " " + m);
+              msgParts.push(path41 + " " + m);
             }
           }
-          return new VError(path40, msgParts.join("; "));
+          return new VError(path41, msgParts.join("; "));
         };
-        DetailContext2.prototype.getErrorDetail = function(path40) {
+        DetailContext2.prototype.getErrorDetail = function(path41) {
           var details = [];
           for (var i = this._propNames.length - 1; i >= 0; i--) {
             var p6 = this._propNames[i];
-            path40 += typeof p6 === "number" ? "[" + p6 + "]" : p6 ? "." + p6 : "";
+            path41 += typeof p6 === "number" ? "[" + p6 + "]" : p6 ? "." + p6 : "";
             var message = this._messages[i];
             if (message) {
-              details.push({ path: path40, message });
+              details.push({ path: path41, message });
             }
           }
           var detail = null;
@@ -98315,8 +98333,8 @@ var require_dist5 = __commonJS({
           this.checkerPlain = this.ttype.getChecker(suite, false);
           this.checkerStrict = this.ttype.getChecker(suite, true);
         }
-        Checker2.prototype.setReportedPath = function(path40) {
-          this._path = path40;
+        Checker2.prototype.setReportedPath = function(path41) {
+          this._path = path41;
         };
         Checker2.prototype.check = function(value) {
           return this._doCheck(this.checkerPlain, value);
@@ -103749,9 +103767,9 @@ var require_CJSImportTransformer = __commonJS({
         if (shouldElideImport) {
           this.tokens.removeToken();
         } else {
-          const path40 = this.tokens.stringValue();
-          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path40));
-          this.tokens.appendCode(this.importProcessor.claimImportCode(path40));
+          const path41 = this.tokens.stringValue();
+          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path41));
+          this.tokens.appendCode(this.importProcessor.claimImportCode(path41));
         }
         _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         if (this.tokens.matches1(_types.TokenType.semi)) {
@@ -104331,8 +104349,8 @@ var require_CJSImportTransformer = __commonJS({
         }
         if (this.tokens.matchesContextual(_keywords.ContextualKeyword._from)) {
           this.tokens.removeToken();
-          const path40 = this.tokens.stringValue();
-          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path40));
+          const path41 = this.tokens.stringValue();
+          this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path41));
           _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         } else {
           this.tokens.appendCode(exportStatements.join(" "));
@@ -104346,8 +104364,8 @@ var require_CJSImportTransformer = __commonJS({
         while (!this.tokens.matches1(_types.TokenType.string)) {
           this.tokens.removeToken();
         }
-        const path40 = this.tokens.stringValue();
-        this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path40));
+        const path41 = this.tokens.stringValue();
+        this.tokens.replaceTokenTrimmingLeftWhitespace(this.importProcessor.claimImportCode(path41));
         _removeMaybeImportAttributes.removeMaybeImportAttributes.call(void 0, this.tokens);
         if (this.tokens.matches1(_types.TokenType.semi)) {
           this.tokens.removeToken();
@@ -106688,6 +106706,8 @@ var init_fixDB = __esm({
       await addColumn("o_subrouterAccount", "distributorId", "integer");
       await addColumn("o_subrouterAccount", "distributorSlug", "text");
       await addColumn("o_subrouterAccount", "distributorName", "text");
+      await addColumn("o_flowProject", "userId", "integer");
+      await addColumn("o_artStyle", "userId", "integer");
       await utils_default.db("o_vendorConfig").whereIn("id", HIDDEN_BUILT_IN_VENDOR_IDS).delete();
       await utils_default.db("o_userVendorConfig").whereIn("vendorId", HIDDEN_BUILT_IN_VENDOR_IDS).delete();
       const existAudioPrompt = await db_default("o_prompt").where("type", "audioBindPrompt").first();
@@ -109123,11 +109143,11 @@ var init_toKey = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/_baseGet.js
-function baseGet(object4, path40) {
-  path40 = castPath_default(path40, object4);
-  var index = 0, length = path40.length;
+function baseGet(object4, path41) {
+  path41 = castPath_default(path41, object4);
+  var index = 0, length = path41.length;
   while (object4 != null && index < length) {
-    object4 = object4[toKey_default(path40[index++])];
+    object4 = object4[toKey_default(path41[index++])];
   }
   return index && index == length ? object4 : void 0;
 }
@@ -109142,8 +109162,8 @@ var init_baseGet = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/get.js
-function get(object4, path40, defaultValue) {
-  var result = object4 == null ? void 0 : baseGet_default(object4, path40);
+function get(object4, path41, defaultValue) {
+  var result = object4 == null ? void 0 : baseGet_default(object4, path41);
   return result === void 0 ? defaultValue : result;
 }
 var get_default;
@@ -109952,11 +109972,11 @@ var init_baseHasIn = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/_hasPath.js
-function hasPath(object4, path40, hasFunc) {
-  path40 = castPath_default(path40, object4);
-  var index = -1, length = path40.length, result = false;
+function hasPath(object4, path41, hasFunc) {
+  path41 = castPath_default(path41, object4);
+  var index = -1, length = path41.length, result = false;
   while (++index < length) {
-    var key = toKey_default(path40[index]);
+    var key = toKey_default(path41[index]);
     if (!(result = object4 != null && hasFunc(object4, key))) {
       break;
     }
@@ -109983,8 +110003,8 @@ var init_hasPath = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/hasIn.js
-function hasIn(object4, path40) {
-  return object4 != null && hasPath_default(object4, path40, baseHasIn_default);
+function hasIn(object4, path41) {
+  return object4 != null && hasPath_default(object4, path41, baseHasIn_default);
 }
 var hasIn_default;
 var init_hasIn = __esm({
@@ -109997,13 +110017,13 @@ var init_hasIn = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/_baseMatchesProperty.js
-function baseMatchesProperty(path40, srcValue) {
-  if (isKey_default(path40) && isStrictComparable_default(srcValue)) {
-    return matchesStrictComparable_default(toKey_default(path40), srcValue);
+function baseMatchesProperty(path41, srcValue) {
+  if (isKey_default(path41) && isStrictComparable_default(srcValue)) {
+    return matchesStrictComparable_default(toKey_default(path41), srcValue);
   }
   return function(object4) {
-    var objValue = get_default(object4, path40);
-    return objValue === void 0 && objValue === srcValue ? hasIn_default(object4, path40) : baseIsEqual_default(srcValue, objValue, COMPARE_PARTIAL_FLAG6 | COMPARE_UNORDERED_FLAG4);
+    var objValue = get_default(object4, path41);
+    return objValue === void 0 && objValue === srcValue ? hasIn_default(object4, path41) : baseIsEqual_default(srcValue, objValue, COMPARE_PARTIAL_FLAG6 | COMPARE_UNORDERED_FLAG4);
   };
 }
 var COMPARE_PARTIAL_FLAG6, COMPARE_UNORDERED_FLAG4, baseMatchesProperty_default;
@@ -110038,9 +110058,9 @@ var init_baseProperty = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/_basePropertyDeep.js
-function basePropertyDeep(path40) {
+function basePropertyDeep(path41) {
   return function(object4) {
-    return baseGet_default(object4, path40);
+    return baseGet_default(object4, path41);
   };
 }
 var basePropertyDeep_default;
@@ -110053,8 +110073,8 @@ var init_basePropertyDeep = __esm({
 });
 
 // node_modules/.pnpm/lodash-es@4.18.1/node_modules/lodash-es/property.js
-function property(path40) {
-  return isKey_default(path40) ? baseProperty_default(toKey_default(path40)) : basePropertyDeep_default(path40);
+function property(path41) {
+  return isKey_default(path41) ? baseProperty_default(toKey_default(path41)) : basePropertyDeep_default(path41);
 }
 var property_default;
 var init_property = __esm({
@@ -112075,13 +112095,13 @@ var require_ast = __commonJS({
         helperExpression: function helperExpression(node) {
           return node.type === "SubExpression" || (node.type === "MustacheStatement" || node.type === "BlockStatement") && !!(node.params && node.params.length || node.hash);
         },
-        scopedId: function scopedId(path40) {
-          return /^\.|this\b/.test(path40.original);
+        scopedId: function scopedId(path41) {
+          return /^\.|this\b/.test(path41.original);
         },
         // an ID is simple if it only has one part, and that part is not
         // `..` or `this`.
-        simpleId: function simpleId(path40) {
-          return path40.parts.length === 1 && !AST.helpers.scopedId(path40) && !path40.depth;
+        simpleId: function simpleId(path41) {
+          return path41.parts.length === 1 && !AST.helpers.scopedId(path41) && !path41.depth;
         }
       }
     };
@@ -113151,12 +113171,12 @@ var require_helpers4 = __commonJS({
         loc
       };
     }
-    function prepareMustache(path40, params, hash3, open, strip, locInfo) {
+    function prepareMustache(path41, params, hash3, open, strip, locInfo) {
       var escapeFlag = open.charAt(3) || open.charAt(2), escaped = escapeFlag !== "{" && escapeFlag !== "&";
       var decorator = /\*/.test(open);
       return {
         type: decorator ? "Decorator" : "MustacheStatement",
-        path: path40,
+        path: path41,
         params,
         hash: hash3,
         escaped,
@@ -113474,9 +113494,9 @@ var require_compiler3 = __commonJS({
       },
       DecoratorBlock: function DecoratorBlock(decorator) {
         var program = decorator.program && this.compileProgram(decorator.program);
-        var params = this.setupFullMustacheParams(decorator, program, void 0), path40 = decorator.path;
+        var params = this.setupFullMustacheParams(decorator, program, void 0), path41 = decorator.path;
         this.useDecorators = true;
-        this.opcode("registerDecorator", params.length, path40.original);
+        this.opcode("registerDecorator", params.length, path41.original);
       },
       PartialStatement: function PartialStatement(partial3) {
         this.usePartial = true;
@@ -113540,46 +113560,46 @@ var require_compiler3 = __commonJS({
         }
       },
       ambiguousSexpr: function ambiguousSexpr(sexpr, program, inverse) {
-        var path40 = sexpr.path, name28 = path40.parts[0], isBlock = program != null || inverse != null;
-        this.opcode("getContext", path40.depth);
+        var path41 = sexpr.path, name28 = path41.parts[0], isBlock = program != null || inverse != null;
+        this.opcode("getContext", path41.depth);
         this.opcode("pushProgram", program);
         this.opcode("pushProgram", inverse);
-        path40.strict = true;
-        this.accept(path40);
+        path41.strict = true;
+        this.accept(path41);
         this.opcode("invokeAmbiguous", name28, isBlock);
       },
       simpleSexpr: function simpleSexpr(sexpr) {
-        var path40 = sexpr.path;
-        path40.strict = true;
-        this.accept(path40);
+        var path41 = sexpr.path;
+        path41.strict = true;
+        this.accept(path41);
         this.opcode("resolvePossibleLambda");
       },
       helperSexpr: function helperSexpr(sexpr, program, inverse) {
-        var params = this.setupFullMustacheParams(sexpr, program, inverse), path40 = sexpr.path, name28 = path40.parts[0];
+        var params = this.setupFullMustacheParams(sexpr, program, inverse), path41 = sexpr.path, name28 = path41.parts[0];
         if (this.options.knownHelpers[name28]) {
           this.opcode("invokeKnownHelper", params.length, name28);
         } else if (this.options.knownHelpersOnly) {
           throw new _exception2["default"]("You specified knownHelpersOnly, but used the unknown helper " + name28, sexpr);
         } else {
-          path40.strict = true;
-          path40.falsy = true;
-          this.accept(path40);
-          this.opcode("invokeHelper", params.length, path40.original, _ast2["default"].helpers.simpleId(path40));
+          path41.strict = true;
+          path41.falsy = true;
+          this.accept(path41);
+          this.opcode("invokeHelper", params.length, path41.original, _ast2["default"].helpers.simpleId(path41));
         }
       },
-      PathExpression: function PathExpression(path40) {
-        this.addDepth(path40.depth);
-        this.opcode("getContext", path40.depth);
-        var name28 = path40.parts[0], scoped = _ast2["default"].helpers.scopedId(path40), blockParamId = !path40.depth && !scoped && this.blockParamIndex(name28);
+      PathExpression: function PathExpression(path41) {
+        this.addDepth(path41.depth);
+        this.opcode("getContext", path41.depth);
+        var name28 = path41.parts[0], scoped = _ast2["default"].helpers.scopedId(path41), blockParamId = !path41.depth && !scoped && this.blockParamIndex(name28);
         if (blockParamId) {
-          this.opcode("lookupBlockParam", blockParamId, path40.parts);
+          this.opcode("lookupBlockParam", blockParamId, path41.parts);
         } else if (!name28) {
           this.opcode("pushContext");
-        } else if (path40.data) {
+        } else if (path41.data) {
           this.options.data = true;
-          this.opcode("lookupData", path40.depth, path40.parts, path40.strict);
+          this.opcode("lookupData", path41.depth, path41.parts, path41.strict);
         } else {
-          this.opcode("lookupOnContext", path40.parts, path40.falsy, path40.strict, scoped);
+          this.opcode("lookupOnContext", path41.parts, path41.falsy, path41.strict, scoped);
         }
       },
       StringLiteral: function StringLiteral(string5) {
@@ -113932,16 +113952,16 @@ var require_util3 = __commonJS({
     }
     exports2.urlGenerate = urlGenerate;
     function normalize(aPath) {
-      var path40 = aPath;
+      var path41 = aPath;
       var url4 = urlParse(aPath);
       if (url4) {
         if (!url4.path) {
           return aPath;
         }
-        path40 = url4.path;
+        path41 = url4.path;
       }
-      var isAbsolute = exports2.isAbsolute(path40);
-      var parts = path40.split(/\/+/);
+      var isAbsolute = exports2.isAbsolute(path41);
+      var parts = path41.split(/\/+/);
       for (var part, up = 0, i = parts.length - 1; i >= 0; i--) {
         part = parts[i];
         if (part === ".") {
@@ -113958,15 +113978,15 @@ var require_util3 = __commonJS({
           }
         }
       }
-      path40 = parts.join("/");
-      if (path40 === "") {
-        path40 = isAbsolute ? "/" : ".";
+      path41 = parts.join("/");
+      if (path41 === "") {
+        path41 = isAbsolute ? "/" : ".";
       }
       if (url4) {
-        url4.path = path40;
+        url4.path = path41;
         return urlGenerate(url4);
       }
-      return path40;
+      return path41;
     }
     exports2.normalize = normalize;
     function join3(aRoot, aPath) {
@@ -116757,8 +116777,8 @@ var require_printer = __commonJS({
       return this.accept(sexpr.path) + " " + params + hash3;
     };
     PrintVisitor.prototype.PathExpression = function(id) {
-      var path40 = id.parts.join("/");
-      return (id.data ? "@" : "") + "PATH:" + path40;
+      var path41 = id.parts.join("/");
+      return (id.data ? "@" : "") + "PATH:" + path41;
     };
     PrintVisitor.prototype.StringLiteral = function(string5) {
       return '"' + string5.value + '"';
@@ -118164,12 +118184,12 @@ var init_AxiosError = __esm({
     init_AxiosHeaders();
     REDACTED = "[REDACTED ****]";
     AxiosError = class _AxiosError extends Error {
-      static from(error74, code, config3, request, response, customProps) {
-        const axiosError = new _AxiosError(error74.message, code || error74.code, config3, request, response);
-        axiosError.cause = error74;
-        axiosError.name = error74.name;
-        if (error74.status != null && axiosError.status == null) {
-          axiosError.status = error74.status;
+      static from(error69, code, config3, request, response, customProps) {
+        const axiosError = new _AxiosError(error69.message, code || error69.code, config3, request, response);
+        axiosError.cause = error69;
+        axiosError.name = error69.name;
+        if (error69.status != null && axiosError.status == null) {
+          axiosError.status = error69.status;
         }
         customProps && Object.assign(axiosError, customProps);
         return axiosError;
@@ -118575,17 +118595,17 @@ var require_iterate = __commonJS({
     module2.exports = iterate;
     function iterate(list2, iterator2, state, callback) {
       var key = state["keyedList"] ? state["keyedList"][state.index] : state.index;
-      state.jobs[key] = runJob(iterator2, key, list2[key], function(error74, output) {
+      state.jobs[key] = runJob(iterator2, key, list2[key], function(error69, output) {
         if (!(key in state.jobs)) {
           return;
         }
         delete state.jobs[key];
-        if (error74) {
+        if (error69) {
           abort(state);
         } else {
           state.results[key] = output;
         }
-        callback(error74, state.results);
+        callback(error69, state.results);
       });
     }
     function runJob(iterator2, key, item, callback) {
@@ -118652,9 +118672,9 @@ var require_parallel = __commonJS({
     function parallel(list2, iterator2, callback) {
       var state = initState(list2);
       while (state.index < (state["keyedList"] || list2).length) {
-        iterate(list2, iterator2, state, function(error74, result) {
-          if (error74) {
-            callback(error74, result);
+        iterate(list2, iterator2, state, function(error69, result) {
+          if (error69) {
+            callback(error69, result);
             return;
           }
           if (Object.keys(state.jobs).length === 0) {
@@ -118681,9 +118701,9 @@ var require_serialOrdered = __commonJS({
     module2.exports.descending = descending;
     function serialOrdered(list2, iterator2, sortMethod, callback) {
       var state = initState(list2, sortMethod);
-      iterate(list2, iterator2, state, function iteratorHandler(error74, result) {
-        if (error74) {
-          callback(error74, result);
+      iterate(list2, iterator2, state, function iteratorHandler(error69, result) {
+        if (error69) {
+          callback(error69, result);
           return;
         }
         state.index++;
@@ -118790,7 +118810,7 @@ var require_form_data = __commonJS({
     "use strict";
     var CombinedStream = require_combined_stream();
     var util4 = require("util");
-    var path40 = require("path");
+    var path41 = require("path");
     var http4 = require("http");
     var https2 = require("https");
     var parseUrl2 = require("url").parse;
@@ -118918,11 +118938,11 @@ var require_form_data = __commonJS({
     FormData4.prototype._getContentDisposition = function(value, options) {
       var filename;
       if (typeof options.filepath === "string") {
-        filename = path40.normalize(options.filepath).replace(/\\/g, "/");
+        filename = path41.normalize(options.filepath).replace(/\\/g, "/");
       } else if (options.filename || value && (value.name || value.path)) {
-        filename = path40.basename(options.filename || value && (value.name || value.path));
+        filename = path41.basename(options.filename || value && (value.name || value.path));
       } else if (value && value.readable && hasOwn(value, "httpVersion")) {
-        filename = path40.basename(value.client._httpMessage.path || "");
+        filename = path41.basename(value.client._httpMessage.path || "");
       }
       if (filename) {
         return 'filename="' + filename + '"';
@@ -119076,10 +119096,10 @@ var require_form_data = __commonJS({
         this.pipe(request);
         if (cb) {
           var onResponse;
-          var callback = function(error74, responce) {
+          var callback = function(error69, responce) {
             request.removeListener("error", callback);
             request.removeListener("response", onResponse);
-            return cb.call(this, error74, responce);
+            return cb.call(this, error69, responce);
           };
           onResponse = callback.bind(this, null);
           request.on("error", callback);
@@ -119120,9 +119140,9 @@ function isVisitable(thing) {
 function removeBrackets(key) {
   return utils_default2.endsWith(key, "[]") ? key.slice(0, -2) : key;
 }
-function renderKey(path40, key, dots) {
-  if (!path40) return key;
-  return path40.concat(key).map(function each(token, i) {
+function renderKey(path41, key, dots) {
+  if (!path41) return key;
+  return path41.concat(key).map(function each(token, i) {
     token = removeBrackets(token);
     return !dots && i ? "[" + token + "]" : token;
   }).join(dots ? "." : "");
@@ -119173,13 +119193,13 @@ function toFormData(obj, formData, options) {
     }
     return value;
   }
-  function defaultVisitor(value, key, path40) {
+  function defaultVisitor(value, key, path41) {
     let arr = value;
     if (utils_default2.isReactNative(formData) && utils_default2.isReactNativeBlob(value)) {
-      formData.append(renderKey(path40, key, dots), convertValue(value));
+      formData.append(renderKey(path41, key, dots), convertValue(value));
       return false;
     }
-    if (value && !path40 && typeof value === "object") {
+    if (value && !path41 && typeof value === "object") {
       if (utils_default2.endsWith(key, "{}")) {
         key = metaTokens ? key : key.slice(0, -2);
         value = JSON.stringify(value);
@@ -119198,7 +119218,7 @@ function toFormData(obj, formData, options) {
     if (isVisitable(value)) {
       return true;
     }
-    formData.append(renderKey(path40, key, dots), convertValue(value));
+    formData.append(renderKey(path41, key, dots), convertValue(value));
     return false;
   }
   const stack = [];
@@ -119207,7 +119227,7 @@ function toFormData(obj, formData, options) {
     convertValue,
     isVisitable
   });
-  function build(value, path40, depth = 0) {
+  function build(value, path41, depth = 0) {
     if (utils_default2.isUndefined(value)) return;
     if (depth > maxDepth) {
       throw new AxiosError_default(
@@ -119216,13 +119236,13 @@ function toFormData(obj, formData, options) {
       );
     }
     if (stack.indexOf(value) !== -1) {
-      throw Error("Circular reference detected in " + path40.join("."));
+      throw Error("Circular reference detected in " + path41.join("."));
     }
     stack.push(value);
     utils_default2.forEach(value, function each(el, key) {
-      const result = !(utils_default2.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default2.isString(key) ? key.trim() : key, path40, exposedHelpers);
+      const result = !(utils_default2.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default2.isString(key) ? key.trim() : key, path41, exposedHelpers);
       if (result === true) {
-        build(el, path40 ? path40.concat(key) : [key], depth + 1);
+        build(el, path41 ? path41.concat(key) : [key], depth + 1);
       }
     });
     stack.pop();
@@ -119498,7 +119518,7 @@ var init_platform = __esm({
 // node_modules/.pnpm/axios@1.16.1/node_modules/axios/lib/helpers/toURLEncodedForm.js
 function toURLEncodedForm(data, options) {
   return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
-    visitor: function(value, key, path40, helpers) {
+    visitor: function(value, key, path41, helpers) {
       if (platform_default.isNode && utils_default2.isBuffer(value)) {
         this.append(key, value.toString("base64"));
         return false;
@@ -119536,11 +119556,11 @@ function arrayToObject(arr) {
   return obj;
 }
 function formDataToJSON(formData) {
-  function buildPath(path40, value, target, index) {
-    let name28 = path40[index++];
+  function buildPath(path41, value, target, index) {
+    let name28 = path41[index++];
     if (name28 === "__proto__") return true;
     const isNumericKey = Number.isFinite(+name28);
-    const isLast = index >= path40.length;
+    const isLast = index >= path41.length;
     name28 = !name28 && utils_default2.isArray(target) ? target.length : name28;
     if (isLast) {
       if (utils_default2.hasOwnProp(target, name28)) {
@@ -119553,7 +119573,7 @@ function formDataToJSON(formData) {
     if (!utils_default2.hasOwnProp(target, name28) || !utils_default2.isObject(target[name28])) {
       target[name28] = [];
     }
-    const result = buildPath(path40, value, target[name28], index);
+    const result = buildPath(path41, value, target[name28], index);
     if (result && utils_default2.isArray(target[name28])) {
       target[name28] = arrayToObject(target[name28]);
     }
@@ -120354,7 +120374,7 @@ var require_debug2 = __commonJS({
       if (!debug) {
         try {
           debug = require_src()("follow-redirects");
-        } catch (error74) {
+        } catch (error69) {
         }
         if (typeof debug !== "function") {
           debug = function() {
@@ -120388,8 +120408,8 @@ var require_follow_redirects = __commonJS({
     var useNativeURL = false;
     try {
       assert3(new URL2(""));
-    } catch (error74) {
-      useNativeURL = error74.code === "ERR_INVALID_URL";
+    } catch (error69) {
+      useNativeURL = error69.code === "ERR_INVALID_URL";
     }
     var sensitiveHeaders = [
       "Authorization",
@@ -120469,9 +120489,9 @@ var require_follow_redirects = __commonJS({
       this._currentRequest.abort();
       this.emit("abort");
     };
-    RedirectableRequest.prototype.destroy = function(error74) {
-      destroyRequest(this._currentRequest, error74);
-      destroy.call(this, error74);
+    RedirectableRequest.prototype.destroy = function(error69) {
+      destroyRequest(this._currentRequest, error69);
+      destroy.call(this, error69);
       return this;
     };
     RedirectableRequest.prototype.write = function(data, encoding, callback) {
@@ -120641,10 +120661,10 @@ var require_follow_redirects = __commonJS({
         var i = 0;
         var self2 = this;
         var buffers = this._requestBodyBuffers;
-        (function writeNext(error74) {
+        (function writeNext(error69) {
           if (request === self2._currentRequest) {
-            if (error74) {
-              self2.emit("error", error74);
+            if (error69) {
+              self2.emit("error", error69);
             } else if (i < buffers.length) {
               var buffer = buffers[i++];
               if (!request.finished) {
@@ -120843,12 +120863,12 @@ var require_follow_redirects = __commonJS({
       });
       return CustomError;
     }
-    function destroyRequest(request, error74) {
+    function destroyRequest(request, error69) {
       for (var event of events) {
         request.removeListener(event, eventHandlers[event]);
       }
       request.on("error", noop4);
-      request.destroy(error74);
+      request.destroy(error69);
     }
     function isSubdomain(subdomain, domain3) {
       assert3(isString2(subdomain) && isString2(domain3));
@@ -121767,7 +121787,7 @@ var init_http = __esm({
       }
       try {
         return decodeURIComponent(value);
-      } catch (error74) {
+      } catch (error69) {
         return value;
       }
     };
@@ -122162,9 +122182,9 @@ var init_http = __esm({
           auth = urlUsername + ":" + urlPassword;
         }
         auth && headers.delete("authorization");
-        let path40;
+        let path41;
         try {
-          path40 = buildURL(
+          path41 = buildURL(
             parsed.pathname + parsed.search,
             config3.params,
             config3.paramsSerializer
@@ -122182,7 +122202,7 @@ var init_http = __esm({
           false
         );
         const options = Object.assign(/* @__PURE__ */ Object.create(null), {
-          path: path40,
+          path: path41,
           method,
           headers: toByteStringHeaderObject(headers),
           agents: { http: config3.httpAgent, https: config3.httpsAgent },
@@ -122540,14 +122560,14 @@ var init_cookies = __esm({
     cookies_default = platform_default.hasStandardBrowserEnv ? (
       // Standard browser envs support document.cookie
       {
-        write(name28, value, expires, path40, domain3, secure, sameSite) {
+        write(name28, value, expires, path41, domain3, secure, sameSite) {
           if (typeof document === "undefined") return;
           const cookie = [`${name28}=${encodeURIComponent(value)}`];
           if (utils_default2.isNumber(expires)) {
             cookie.push(`expires=${new Date(expires).toUTCString()}`);
           }
-          if (utils_default2.isString(path40)) {
-            cookie.push(`path=${path40}`);
+          if (utils_default2.isString(path41)) {
+            cookie.push(`path=${path41}`);
           }
           if (utils_default2.isString(domain3)) {
             cookie.push(`domain=${domain3}`);
@@ -123769,15 +123789,15 @@ var init_Axios = __esm({
           const onRejected = requestInterceptorChain[i++];
           try {
             newConfig = onFulfilled(newConfig);
-          } catch (error74) {
-            onRejected.call(this, error74);
+          } catch (error69) {
+            onRejected.call(this, error69);
             break;
           }
         }
         try {
           promise3 = dispatchRequest.call(this, newConfig);
-        } catch (error74) {
-          return Promise.reject(error74);
+        } catch (error69) {
+          return Promise.reject(error69);
         }
         i = 0;
         len = responseInterceptorChain.length;
@@ -124123,36 +124143,36 @@ var init_axios2 = __esm({
 });
 
 // src/utils/error.ts
-function normalizeError(error74) {
-  if (isAxiosError2(error74)) {
+function normalizeError(error69) {
+  if (isAxiosError2(error69)) {
     return {
       name: "AxiosError",
-      message: error74.response?.data?.error?.message || error74.response?.data?.message || error74.message,
-      code: error74.code,
-      status: error74.response?.status,
-      stack: error74.stack,
-      responseData: error74.response?.data,
+      message: error69.response?.data?.error?.message || error69.response?.data?.message || error69.message,
+      code: error69.code,
+      status: error69.response?.status,
+      stack: error69.stack,
+      responseData: error69.response?.data,
       meta: {
-        url: error74.config?.url,
-        method: error74.config?.method
+        url: error69.config?.url,
+        method: error69.config?.method
       }
     };
   }
-  if (error74 instanceof Error) {
-    const serialized = serializeError(error74);
+  if (error69 instanceof Error) {
+    const serialized = serializeError(error69);
     return {
       name: serialized.name || "Error",
       message: serialized.message || "\u672A\u77E5\u9519\u8BEF",
       code: serialized.code,
       stack: serialized.stack,
-      cause: error74.cause ? normalizeError(error74.cause) : void 0,
+      cause: error69.cause ? normalizeError(error69.cause) : void 0,
       meta: extractMeta(serialized)
     };
   }
   return {
     name: "UnknownError",
-    message: String(error74),
-    meta: { raw: serializeError(error74) }
+    message: String(error69),
+    meta: { raw: serializeError(error69) }
   };
 }
 function extractMeta(obj) {
@@ -124249,17 +124269,17 @@ var init_cleanNovel = __esm({
 });
 
 // node_modules/.pnpm/@ai-sdk+provider@3.0.10/node_modules/@ai-sdk/provider/dist/index.mjs
-function getErrorMessage(error74) {
-  if (error74 == null) {
+function getErrorMessage(error69) {
+  if (error69 == null) {
     return "unknown error";
   }
-  if (typeof error74 === "string") {
-    return error74;
+  if (typeof error69 === "string") {
+    return error69;
   }
-  if (error74 instanceof Error) {
-    return error74.message;
+  if (error69 instanceof Error) {
+    return error69.message;
   }
-  return JSON.stringify(error74);
+  return JSON.stringify(error69);
 }
 var marker, symbol, _a, _b, AISDKError, name, marker2, symbol2, _a2, _b2, APICallError, name2, marker3, symbol3, _a3, _b3, EmptyResponseBodyError, name3, marker4, symbol4, _a4, _b4, InvalidArgumentError, name4, marker5, symbol5, _a5, _b5, InvalidPromptError, name5, marker6, symbol6, _a6, _b6, InvalidResponseDataError, name6, marker7, symbol7, _a7, _b7, JSONParseError, name7, marker8, symbol8, _a8, _b8, LoadAPIKeyError, name8, marker9, symbol9, _a9, _b9, LoadSettingError, name9, marker10, symbol10, _a10, _b10, NoContentGeneratedError, name10, marker11, symbol11, _a11, _b11, NoSuchModelError, name11, marker12, symbol12, _a12, _b12, TooManyEmbeddingValuesForCallError, name12, marker13, symbol13, _a13, _b13, TypeValidationError, name13, marker14, symbol14, _a14, _b14, UnsupportedFunctionalityError;
 var init_dist3 = __esm({
@@ -124291,12 +124311,12 @@ var init_dist3 = __esm({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _AISDKError.hasMarker(error74, marker);
+      static isInstance(error69) {
+        return _AISDKError.hasMarker(error69, marker);
       }
-      static hasMarker(error74, marker153) {
+      static hasMarker(error69, marker153) {
         const markerSymbol = Symbol.for(marker153);
-        return error74 != null && typeof error74 === "object" && markerSymbol in error74 && typeof error74[markerSymbol] === "boolean" && error74[markerSymbol] === true;
+        return error69 != null && typeof error69 === "object" && markerSymbol in error69 && typeof error69[markerSymbol] === "boolean" && error69[markerSymbol] === true;
       }
     };
     name = "AI_APICallError";
@@ -124328,8 +124348,8 @@ var init_dist3 = __esm({
         this.isRetryable = isRetryable;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker2);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker2);
       }
     };
     name2 = "AI_EmptyResponseBodyError";
@@ -124341,8 +124361,8 @@ var init_dist3 = __esm({
         super({ name: name2, message });
         this[_a3] = true;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker3);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker3);
       }
     };
     name3 = "AI_InvalidArgumentError";
@@ -124358,8 +124378,8 @@ var init_dist3 = __esm({
         this[_a4] = true;
         this.argument = argument;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker4);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker4);
       }
     };
     name4 = "AI_InvalidPromptError";
@@ -124375,8 +124395,8 @@ var init_dist3 = __esm({
         this[_a5] = true;
         this.prompt = prompt;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker5);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker5);
       }
     };
     name5 = "AI_InvalidResponseDataError";
@@ -124391,8 +124411,8 @@ var init_dist3 = __esm({
         this[_a6] = true;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker6);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker6);
       }
     };
     name6 = "AI_JSONParseError";
@@ -124409,8 +124429,8 @@ Error message: ${getErrorMessage(cause)}`,
         this[_a7] = true;
         this.text = text2;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker7);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker7);
       }
     };
     name7 = "AI_LoadAPIKeyError";
@@ -124422,8 +124442,8 @@ Error message: ${getErrorMessage(cause)}`,
         super({ name: name7, message });
         this[_a8] = true;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker8);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker8);
       }
     };
     name8 = "AI_LoadSettingError";
@@ -124435,8 +124455,8 @@ Error message: ${getErrorMessage(cause)}`,
         super({ name: name8, message });
         this[_a9] = true;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker9);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker9);
       }
     };
     name9 = "AI_NoContentGeneratedError";
@@ -124450,8 +124470,8 @@ Error message: ${getErrorMessage(cause)}`,
         super({ name: name9, message });
         this[_a10] = true;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker10);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker10);
       }
     };
     name10 = "AI_NoSuchModelError";
@@ -124469,8 +124489,8 @@ Error message: ${getErrorMessage(cause)}`,
         this.modelId = modelId;
         this.modelType = modelType;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker11);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker11);
       }
     };
     name11 = "AI_TooManyEmbeddingValuesForCallError";
@@ -124488,8 +124508,8 @@ Error message: ${getErrorMessage(cause)}`,
         this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
         this.values = options.values;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker12);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker12);
       }
     };
     name12 = "AI_TypeValidationError";
@@ -124527,8 +124547,8 @@ Error message: ${getErrorMessage(cause)}`,
         this.value = value;
         this.context = context2;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker13);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker13);
       }
       /**
        * Wraps an error into a TypeValidationError.
@@ -124565,8 +124585,8 @@ Error message: ${getErrorMessage(cause)}`,
         this[_a14] = true;
         this.functionality = functionality;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker14);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker14);
       }
     };
   }
@@ -124820,10 +124840,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path40) {
-  if (!path40)
+function getElementAtPath(obj, path41) {
+  if (!path41)
     return obj;
-  return path40.reduce((acc, key) => acc?.[key], obj);
+  return path41.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys2 = Object.keys(promisesObj);
@@ -125151,11 +125171,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path40, issues) {
+function prefixIssues(path41, issues) {
   return issues.map((iss) => {
     var _a31;
     (_a31 = iss).path ?? (_a31.path = []);
-    iss.path.unshift(path40);
+    iss.path.unshift(path41);
     return iss;
   });
 }
@@ -125358,10 +125378,10 @@ var init_util = __esm({
 });
 
 // node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/errors.js
-function flattenError(error74, mapper = (issue3) => issue3.message) {
+function flattenError(error69, mapper = (issue3) => issue3.message) {
   const fieldErrors = {};
   const formErrors = [];
-  for (const sub of error74.issues) {
+  for (const sub of error69.issues) {
     if (sub.path.length > 0) {
       fieldErrors[sub.path[0]] = fieldErrors[sub.path[0]] || [];
       fieldErrors[sub.path[0]].push(mapper(sub));
@@ -125371,18 +125391,18 @@ function flattenError(error74, mapper = (issue3) => issue3.message) {
   }
   return { formErrors, fieldErrors };
 }
-function formatError(error74, mapper = (issue3) => issue3.message) {
+function formatError(error69, mapper = (issue3) => issue3.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error75, path40 = []) => {
-    for (const issue3 of error75.issues) {
+  const processError = (error70, path41 = []) => {
+    for (const issue3 of error70.issues) {
       if (issue3.code === "invalid_union" && issue3.errors.length) {
-        issue3.errors.map((issues) => processError({ issues }, [...path40, ...issue3.path]));
+        issue3.errors.map((issues) => processError({ issues }, [...path41, ...issue3.path]));
       } else if (issue3.code === "invalid_key") {
-        processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+        processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
       } else if (issue3.code === "invalid_element") {
-        processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+        processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
       } else {
-        const fullpath = [...path40, ...issue3.path];
+        const fullpath = [...path41, ...issue3.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue3));
         } else {
@@ -125404,22 +125424,22 @@ function formatError(error74, mapper = (issue3) => issue3.message) {
       }
     }
   };
-  processError(error74);
+  processError(error69);
   return fieldErrors;
 }
-function treeifyError(error74, mapper = (issue3) => issue3.message) {
+function treeifyError(error69, mapper = (issue3) => issue3.message) {
   const result = { errors: [] };
-  const processError = (error75, path40 = []) => {
+  const processError = (error70, path41 = []) => {
     var _a31, _b27;
-    for (const issue3 of error75.issues) {
+    for (const issue3 of error70.issues) {
       if (issue3.code === "invalid_union" && issue3.errors.length) {
-        issue3.errors.map((issues) => processError({ issues }, [...path40, ...issue3.path]));
+        issue3.errors.map((issues) => processError({ issues }, [...path41, ...issue3.path]));
       } else if (issue3.code === "invalid_key") {
-        processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+        processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
       } else if (issue3.code === "invalid_element") {
-        processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+        processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
       } else {
-        const fullpath = [...path40, ...issue3.path];
+        const fullpath = [...path41, ...issue3.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue3));
           continue;
@@ -125446,13 +125466,13 @@ function treeifyError(error74, mapper = (issue3) => issue3.message) {
       }
     }
   };
-  processError(error74);
+  processError(error69);
   return result;
 }
 function toDotPath(_path) {
   const segs = [];
-  const path40 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path40) {
+  const path41 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path41) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -125467,9 +125487,9 @@ function toDotPath(_path) {
   }
   return segs.join("");
 }
-function prettifyError(error74) {
+function prettifyError(error69) {
   const lines = [];
-  const issues = [...error74.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
+  const issues = [...error69.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
   for (const issue3 of issues) {
     lines.push(`\u2716 ${issue3.message}`);
     if (issue3.path?.length)
@@ -138955,13 +138975,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path40 = ref.slice(1).split("/").filter(Boolean);
-  if (path40.length === 0) {
+  const path41 = ref.slice(1).split("/").filter(Boolean);
+  if (path41.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path40[0] === defsKey) {
-    const key = path40[1];
+  if (path41[0] === defsKey) {
+    const key = path41[1];
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -139929,8 +139949,8 @@ var init_ZodError = __esm({
           return issue3.message;
         };
         const fieldErrors = { _errors: [] };
-        const processError = (error74) => {
-          for (const issue3 of error74.issues) {
+        const processError = (error69) => {
+          for (const issue3 of error69.issues) {
             if (issue3.code === "invalid_union") {
               issue3.unionErrors.map(processError);
             } else if (issue3.code === "invalid_return_type") {
@@ -139993,8 +140013,8 @@ var init_ZodError = __esm({
       }
     };
     ZodError2.create = (issues) => {
-      const error74 = new ZodError2(issues);
-      return error74;
+      const error69 = new ZodError2(issues);
+      return error69;
     };
   }
 });
@@ -140150,8 +140170,8 @@ var init_parseUtil = __esm({
     init_errors3();
     init_en2();
     makeIssue = (params) => {
-      const { data, path: path40, errorMaps, issueData } = params;
-      const fullPath = [...path40, ...issueData.path || []];
+      const { data, path: path41, errorMaps, issueData } = params;
+      const fullPath = [...path41, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -140434,11 +140454,11 @@ var init_types = __esm({
     init_parseUtil();
     init_util2();
     ParseInputLazyPath = class {
-      constructor(parent, value, path40, key) {
+      constructor(parent, value, path41, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path40;
+        this._path = path41;
         this._key = key;
       }
       get path() {
@@ -140464,8 +140484,8 @@ var init_types = __esm({
           get error() {
             if (this._error)
               return this._error;
-            const error74 = new ZodError2(ctx.common.issues);
-            this._error = error74;
+            const error69 = new ZodError2(ctx.common.issues);
+            this._error = error69;
             return this._error;
           }
         };
@@ -142962,25 +142982,25 @@ var init_types = __esm({
           });
           return INVALID;
         }
-        function makeArgsIssue(args, error74) {
+        function makeArgsIssue(args, error69) {
           return makeIssue({
             data: args,
             path: ctx.path,
             errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap2(), en_default2].filter((x) => !!x),
             issueData: {
               code: ZodIssueCode2.invalid_arguments,
-              argumentsError: error74
+              argumentsError: error69
             }
           });
         }
-        function makeReturnsIssue(returns, error74) {
+        function makeReturnsIssue(returns, error69) {
           return makeIssue({
             data: returns,
             path: ctx.path,
             errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap2(), en_default2].filter((x) => !!x),
             issueData: {
               code: ZodIssueCode2.invalid_return_type,
-              returnTypeError: error74
+              returnTypeError: error69
             }
           });
         }
@@ -142989,15 +143009,15 @@ var init_types = __esm({
         if (this._def.returns instanceof ZodPromise2) {
           const me = this;
           return OK(async function(...args) {
-            const error74 = new ZodError2([]);
+            const error69 = new ZodError2([]);
             const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
-              error74.addIssue(makeArgsIssue(args, e));
-              throw error74;
+              error69.addIssue(makeArgsIssue(args, e));
+              throw error69;
             });
             const result = await Reflect.apply(fn, this, parsedArgs);
             const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-              error74.addIssue(makeReturnsIssue(result, e));
-              throw error74;
+              error69.addIssue(makeReturnsIssue(result, e));
+              throw error69;
             });
             return parsedReturns;
           });
@@ -143878,8 +143898,8 @@ var init_stream = __esm({
               onEvent: (event) => {
                 controller.enqueue(event);
               },
-              onError(error74) {
-                onError === "terminate" ? controller.error(error74) : typeof onError == "function" && onError(error74);
+              onError(error69) {
+                onError === "terminate" ? controller.error(error69) : typeof onError == "function" && onError(error69);
               },
               onRetry,
               onComment
@@ -144178,49 +144198,49 @@ async function downloadBlob(url4, options) {
     });
     const contentType = (_b27 = response.headers.get("content-type")) != null ? _b27 : void 0;
     return new Blob([data], contentType ? { type: contentType } : void 0);
-  } catch (error74) {
-    if (DownloadError.isInstance(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (DownloadError.isInstance(error69)) {
+      throw error69;
     }
-    throw new DownloadError({ url: url4, cause: error74 });
+    throw new DownloadError({ url: url4, cause: error69 });
   }
 }
-function getErrorMessage2(error74) {
-  if (error74 == null) {
+function getErrorMessage2(error69) {
+  if (error69 == null) {
     return "unknown error";
   }
-  if (typeof error74 === "string") {
-    return error74;
+  if (typeof error69 === "string") {
+    return error69;
   }
-  if (error74 instanceof Error) {
-    return error74.message;
+  if (error69 instanceof Error) {
+    return error69.message;
   }
-  return JSON.stringify(error74);
+  return JSON.stringify(error69);
 }
-function isAbortError(error74) {
-  return (error74 instanceof Error || error74 instanceof DOMException) && (error74.name === "AbortError" || error74.name === "ResponseAborted" || // Next.js
-  error74.name === "TimeoutError");
+function isAbortError(error69) {
+  return (error69 instanceof Error || error69 instanceof DOMException) && (error69.name === "AbortError" || error69.name === "ResponseAborted" || // Next.js
+  error69.name === "TimeoutError");
 }
-function isBunNetworkError(error74) {
-  if (!(error74 instanceof Error)) {
+function isBunNetworkError(error69) {
+  if (!(error69 instanceof Error)) {
     return false;
   }
-  const code = error74.code;
+  const code = error69.code;
   if (typeof code === "string" && BUN_ERROR_CODES.includes(code)) {
     return true;
   }
   return false;
 }
 function handleFetchError({
-  error: error74,
+  error: error69,
   url: url4,
   requestBodyValues
 }) {
-  if (isAbortError(error74)) {
-    return error74;
+  if (isAbortError(error69)) {
+    return error69;
   }
-  if (error74 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES.includes(error74.message.toLowerCase())) {
-    const cause = error74.cause;
+  if (error69 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES.includes(error69.message.toLowerCase())) {
+    const cause = error69.cause;
     if (cause != null) {
       return new APICallError({
         message: `Cannot connect to API: ${cause.message}`,
@@ -144232,16 +144252,16 @@ function handleFetchError({
       });
     }
   }
-  if (isBunNetworkError(error74)) {
+  if (isBunNetworkError(error69)) {
     return new APICallError({
-      message: `Cannot connect to API: ${error74.message}`,
-      cause: error74,
+      message: `Cannot connect to API: ${error69.message}`,
+      cause: error69,
       url: url4,
       requestBodyValues,
       isRetryable: true
     });
   }
-  return error74;
+  return error69;
 }
 function getRuntimeEnvironmentUserAgent(globalThisAny = globalThis) {
   var _a212, _b27, _c;
@@ -145333,10 +145353,10 @@ async function safeValidateTypes({
       error: TypeValidationError.wrap({ value, cause: result.error, context: context2 }),
       rawValue: value
     };
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: TypeValidationError.wrap({ value, cause: error74, context: context2 }),
+      error: TypeValidationError.wrap({ value, cause: error69, context: context2 }),
       rawValue: value
     };
   }
@@ -145351,11 +145371,11 @@ async function parseJSON({
       return value;
     }
     return validateTypes({ value, schema });
-  } catch (error74) {
-    if (JSONParseError.isInstance(error74) || TypeValidationError.isInstance(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (JSONParseError.isInstance(error69) || TypeValidationError.isInstance(error69)) {
+      throw error69;
     }
-    throw new JSONParseError({ text: text2, cause: error74 });
+    throw new JSONParseError({ text: text2, cause: error69 });
   }
 }
 async function safeParseJSON({
@@ -145368,10 +145388,10 @@ async function safeParseJSON({
       return { success: true, value, rawValue: value };
     }
     return await safeValidateTypes({ value, schema });
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: JSONParseError.isInstance(error74) ? error74 : new JSONParseError({ text: text2, cause: error74 }),
+      error: JSONParseError.isInstance(error69) ? error69 : new JSONParseError({ text: text2, cause: error69 }),
       rawValue: void 0
     };
   }
@@ -145556,11 +145576,11 @@ var init_dist5 = __esm({
           (_a212 = this._resolve) == null ? void 0 : _a212.call(this, value);
         }
       }
-      reject(error74) {
+      reject(error69) {
         var _a212;
-        this.status = { type: "rejected", error: error74 };
+        this.status = { type: "rejected", error: error69 };
         if (this._promise) {
-          (_a212 = this._reject) == null ? void 0 : _a212.call(this, error74);
+          (_a212 = this._reject) == null ? void 0 : _a212.call(this, error69);
         }
       }
       isResolved() {
@@ -145591,8 +145611,8 @@ var init_dist5 = __esm({
         this.statusCode = statusCode;
         this.statusText = statusText;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker15);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker15);
       }
     };
     DEFAULT_MAX_DOWNLOAD_SIZE = 2 * 1024 * 1024 * 1024;
@@ -145661,13 +145681,13 @@ var init_dist5 = __esm({
               url: url4,
               requestBodyValues: {}
             });
-          } catch (error74) {
-            if (isAbortError(error74) || APICallError.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError(error69) || APICallError.isInstance(error69)) {
+              throw error69;
             }
             throw new APICallError({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -145682,23 +145702,23 @@ var init_dist5 = __esm({
             url: url4,
             requestBodyValues: {}
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError(error74) || APICallError.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError(error69) || APICallError.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new APICallError({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: {}
           });
         }
-      } catch (error74) {
-        throw handleFetchError({ error: error74, url: url4, requestBodyValues: {} });
+      } catch (error69) {
+        throw handleFetchError({ error: error69, url: url4, requestBodyValues: {} });
       }
     };
     suspectProtoRx = /"(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])"\s*:/;
@@ -146113,13 +146133,13 @@ var init_dist5 = __esm({
               url: url4,
               requestBodyValues: body.values
             });
-          } catch (error74) {
-            if (isAbortError(error74) || APICallError.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError(error69) || APICallError.isInstance(error69)) {
+              throw error69;
             }
             throw new APICallError({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -146134,23 +146154,23 @@ var init_dist5 = __esm({
             url: url4,
             requestBodyValues: body.values
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError(error74) || APICallError.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError(error69) || APICallError.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new APICallError({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: body.values
           });
         }
-      } catch (error74) {
-        throw handleFetchError({ error: error74, url: url4, requestBodyValues: body.values });
+      } catch (error69) {
+        throw handleFetchError({ error: error69, url: url4, requestBodyValues: body.values });
       }
     };
     createJsonErrorResponseHandler = ({
@@ -146262,7 +146282,7 @@ var init_dist5 = __esm({
           responseHeaders,
           value: new Uint8Array(buffer)
         };
-      } catch (error74) {
+      } catch (error69) {
         throw new APICallError({
           message: "Failed to read response as array buffer",
           url: url4,
@@ -146270,7 +146290,7 @@ var init_dist5 = __esm({
           statusCode: response.status,
           responseHeaders,
           responseBody: void 0,
-          cause: error74
+          cause: error69
         });
       }
     };
@@ -147838,37 +147858,37 @@ function createOpenAI(options = {}) {
   );
   const createChatModel = (modelId) => new OpenAIChatLanguageModel(modelId, {
     provider: `${providerName}.chat`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createCompletionModel = (modelId) => new OpenAICompletionLanguageModel(modelId, {
     provider: `${providerName}.completion`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createEmbeddingModel = (modelId) => new OpenAIEmbeddingModel(modelId, {
     provider: `${providerName}.embedding`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createImageModel = (modelId) => new OpenAIImageModel(modelId, {
     provider: `${providerName}.image`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createTranscriptionModel = (modelId) => new OpenAITranscriptionModel(modelId, {
     provider: `${providerName}.transcription`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
   const createSpeechModel = (modelId) => new OpenAISpeechModel(modelId, {
     provider: `${providerName}.speech`,
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch
   });
@@ -147883,7 +147903,7 @@ function createOpenAI(options = {}) {
   const createResponsesModel = (modelId) => {
     return new OpenAIResponsesLanguageModel(modelId, {
       provider: `${providerName}.responses`,
-      url: ({ path: path40 }) => `${baseURL}${path40}`,
+      url: ({ path: path41 }) => `${baseURL}${path41}`,
       headers: getHeaders,
       fetch: options.fetch,
       fileIdPrefixes: ["file-"]
@@ -153353,7 +153373,7 @@ function createDeepSeek(options = {}) {
   const createLanguageModel = (modelId) => {
     return new DeepSeekChatLanguageModel(modelId, {
       provider: `deepseek.chat`,
-      url: ({ path: path40 }) => `${baseURL}${path40}`,
+      url: ({ path: path41 }) => `${baseURL}${path41}`,
       headers: getHeaders,
       fetch: options.fetch
     });
@@ -153485,7 +153505,7 @@ var init_dist7 = __esm({
         this.config = config3;
         this.failedResponseHandler = createJsonErrorResponseHandler({
           errorSchema: deepSeekErrorSchema,
-          errorToMessage: (error74) => error74.error.message
+          errorToMessage: (error69) => error69.error.message
         });
       }
       get provider() {
@@ -153866,17 +153886,17 @@ var init_dist7 = __esm({
 });
 
 // node_modules/.pnpm/@ai-sdk+provider@2.0.3/node_modules/@ai-sdk/provider/dist/index.mjs
-function getErrorMessage3(error74) {
-  if (error74 == null) {
+function getErrorMessage3(error69) {
+  if (error69 == null) {
     return "unknown error";
   }
-  if (typeof error74 === "string") {
-    return error74;
+  if (typeof error69 === "string") {
+    return error69;
   }
-  if (error74 instanceof Error) {
-    return error74.message;
+  if (error69 instanceof Error) {
+    return error69.message;
   }
-  return JSON.stringify(error74);
+  return JSON.stringify(error69);
 }
 var marker16, symbol17, _a18, _b16, AISDKError2, name15, marker22, symbol22, _a22, _b22, APICallError2, name22, marker32, symbol32, _a32, _b32, EmptyResponseBodyError2, name32, marker42, symbol42, _a42, _b42, InvalidArgumentError2, name42, marker52, symbol52, _a52, _b52, InvalidPromptError2, name52, marker62, symbol62, _a62, _b62, InvalidResponseDataError2, name62, marker72, symbol72, _a72, _b72, JSONParseError2, name72, marker82, symbol82, _a82, _b82, LoadAPIKeyError2, name82, marker92, symbol92, _a92, _b92, LoadSettingError2, name92, marker102, symbol102, _a102, _b102, NoContentGeneratedError2, name102, marker112, symbol112, _a112, _b112, NoSuchModelError2, name112, marker122, symbol122, _a122, _b122, TooManyEmbeddingValuesForCallError2, name122, marker132, symbol132, _a132, _b132, TypeValidationError2, name132, marker142, symbol142, _a142, _b142, UnsupportedFunctionalityError2;
 var init_dist8 = __esm({
@@ -153908,12 +153928,12 @@ var init_dist8 = __esm({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _AISDKError2.hasMarker(error74, marker16);
+      static isInstance(error69) {
+        return _AISDKError2.hasMarker(error69, marker16);
       }
-      static hasMarker(error74, marker153) {
+      static hasMarker(error69, marker153) {
         const markerSymbol = Symbol.for(marker153);
-        return error74 != null && typeof error74 === "object" && markerSymbol in error74 && typeof error74[markerSymbol] === "boolean" && error74[markerSymbol] === true;
+        return error69 != null && typeof error69 === "object" && markerSymbol in error69 && typeof error69[markerSymbol] === "boolean" && error69[markerSymbol] === true;
       }
     };
     name15 = "AI_APICallError";
@@ -153945,8 +153965,8 @@ var init_dist8 = __esm({
         this.isRetryable = isRetryable;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker22);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker22);
       }
     };
     name22 = "AI_EmptyResponseBodyError";
@@ -153958,8 +153978,8 @@ var init_dist8 = __esm({
         super({ name: name22, message });
         this[_a32] = true;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker32);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker32);
       }
     };
     name32 = "AI_InvalidArgumentError";
@@ -153975,8 +153995,8 @@ var init_dist8 = __esm({
         this[_a42] = true;
         this.argument = argument;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker42);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker42);
       }
     };
     name42 = "AI_InvalidPromptError";
@@ -153992,8 +154012,8 @@ var init_dist8 = __esm({
         this[_a52] = true;
         this.prompt = prompt;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker52);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker52);
       }
     };
     name52 = "AI_InvalidResponseDataError";
@@ -154008,8 +154028,8 @@ var init_dist8 = __esm({
         this[_a62] = true;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker62);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker62);
       }
     };
     name62 = "AI_JSONParseError";
@@ -154026,8 +154046,8 @@ Error message: ${getErrorMessage3(cause)}`,
         this[_a72] = true;
         this.text = text2;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker72);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker72);
       }
     };
     name72 = "AI_LoadAPIKeyError";
@@ -154039,8 +154059,8 @@ Error message: ${getErrorMessage3(cause)}`,
         super({ name: name72, message });
         this[_a82] = true;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker82);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker82);
       }
     };
     name82 = "AI_LoadSettingError";
@@ -154052,8 +154072,8 @@ Error message: ${getErrorMessage3(cause)}`,
         super({ name: name82, message });
         this[_a92] = true;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker92);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker92);
       }
     };
     name92 = "AI_NoContentGeneratedError";
@@ -154067,8 +154087,8 @@ Error message: ${getErrorMessage3(cause)}`,
         super({ name: name92, message });
         this[_a102] = true;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker102);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker102);
       }
     };
     name102 = "AI_NoSuchModelError";
@@ -154086,8 +154106,8 @@ Error message: ${getErrorMessage3(cause)}`,
         this.modelId = modelId;
         this.modelType = modelType;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker112);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker112);
       }
     };
     name112 = "AI_TooManyEmbeddingValuesForCallError";
@@ -154105,8 +154125,8 @@ Error message: ${getErrorMessage3(cause)}`,
         this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
         this.values = options.values;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker122);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker122);
       }
     };
     name122 = "AI_TypeValidationError";
@@ -154123,8 +154143,8 @@ Error message: ${getErrorMessage3(cause)}`,
         this[_a132] = true;
         this.value = value;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker132);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker132);
       }
       /**
        * Wraps an error into a TypeValidationError.
@@ -154155,8 +154175,8 @@ Error message: ${getErrorMessage3(cause)}`,
         this[_a142] = true;
         this.functionality = functionality;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker142);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker142);
       }
     };
   }
@@ -154182,20 +154202,20 @@ function combineHeaders2(...headers) {
 function extractResponseHeaders2(response) {
   return Object.fromEntries([...response.headers]);
 }
-function isAbortError2(error74) {
-  return (error74 instanceof Error || error74 instanceof DOMException) && (error74.name === "AbortError" || error74.name === "ResponseAborted" || // Next.js
-  error74.name === "TimeoutError");
+function isAbortError2(error69) {
+  return (error69 instanceof Error || error69 instanceof DOMException) && (error69.name === "AbortError" || error69.name === "ResponseAborted" || // Next.js
+  error69.name === "TimeoutError");
 }
 function handleFetchError2({
-  error: error74,
+  error: error69,
   url: url4,
   requestBodyValues
 }) {
-  if (isAbortError2(error74)) {
-    return error74;
+  if (isAbortError2(error69)) {
+    return error69;
   }
-  if (error74 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES2.includes(error74.message.toLowerCase())) {
-    const cause = error74.cause;
+  if (error69 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES2.includes(error69.message.toLowerCase())) {
+    const cause = error69.cause;
     if (cause != null) {
       return new APICallError2({
         message: `Cannot connect to API: ${cause.message}`,
@@ -154207,7 +154227,7 @@ function handleFetchError2({
       });
     }
   }
-  return error74;
+  return error69;
 }
 function getRuntimeEnvironmentUserAgent2(globalThisAny = globalThis) {
   var _a212, _b27, _c;
@@ -154381,10 +154401,10 @@ async function safeValidateTypes2({
       error: TypeValidationError2.wrap({ value, cause: result.error }),
       rawValue: value
     };
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: TypeValidationError2.wrap({ value, cause: error74 }),
+      error: TypeValidationError2.wrap({ value, cause: error69 }),
       rawValue: value
     };
   }
@@ -154399,11 +154419,11 @@ async function parseJSON2({
       return value;
     }
     return validateTypes2({ value, schema });
-  } catch (error74) {
-    if (JSONParseError2.isInstance(error74) || TypeValidationError2.isInstance(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (JSONParseError2.isInstance(error69) || TypeValidationError2.isInstance(error69)) {
+      throw error69;
     }
-    throw new JSONParseError2({ text: text2, cause: error74 });
+    throw new JSONParseError2({ text: text2, cause: error69 });
   }
 }
 async function safeParseJSON2({
@@ -154416,10 +154436,10 @@ async function safeParseJSON2({
       return { success: true, value, rawValue: value };
     }
     return await safeValidateTypes2({ value, schema });
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: JSONParseError2.isInstance(error74) ? error74 : new JSONParseError2({ text: text2, cause: error74 }),
+      error: JSONParseError2.isInstance(error69) ? error69 : new JSONParseError2({ text: text2, cause: error69 }),
       rawValue: void 0
     };
   }
@@ -154489,8 +154509,8 @@ var init_dist10 = __esm({
         this.statusCode = statusCode;
         this.statusText = statusText;
       }
-      static isInstance(error74) {
-        return AISDKError2.hasMarker(error74, marker17);
+      static isInstance(error69) {
+        return AISDKError2.hasMarker(error69, marker17);
       }
     };
     DEFAULT_MAX_DOWNLOAD_SIZE2 = 2 * 1024 * 1024 * 1024;
@@ -154578,13 +154598,13 @@ var init_dist10 = __esm({
               url: url4,
               requestBodyValues: body.values
             });
-          } catch (error74) {
-            if (isAbortError2(error74) || APICallError2.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError2(error69) || APICallError2.isInstance(error69)) {
+              throw error69;
             }
             throw new APICallError2({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -154599,23 +154619,23 @@ var init_dist10 = __esm({
             url: url4,
             requestBodyValues: body.values
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError2(error74) || APICallError2.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError2(error69) || APICallError2.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new APICallError2({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: body.values
           });
         }
-      } catch (error74) {
-        throw handleFetchError2({ error: error74, url: url4, requestBodyValues: body.values });
+      } catch (error69) {
+        throw handleFetchError2({ error: error69, url: url4, requestBodyValues: body.values });
       }
     };
     createJsonErrorResponseHandler2 = ({
@@ -154883,10 +154903,10 @@ function mergeDefs2(...defs) {
 function cloneDef2(schema) {
   return mergeDefs2(schema._zod.def);
 }
-function getElementAtPath2(obj, path40) {
-  if (!path40)
+function getElementAtPath2(obj, path41) {
+  if (!path41)
     return obj;
-  return path40.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
+  return path41.reduce((acc, key) => acc == null ? void 0 : acc[key], obj);
 }
 function promiseAllObject2(promisesObj) {
   const keys2 = Object.keys(promisesObj);
@@ -155199,12 +155219,12 @@ function aborted2(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues2(path40, issues) {
+function prefixIssues2(path41, issues) {
   return issues.map((iss) => {
     var _a47;
     var _a37;
     (_a47 = (_a37 = iss).path) != null ? _a47 : _a37.path = [];
-    iss.path.unshift(path40);
+    iss.path.unshift(path41);
     return iss;
   });
 }
@@ -155364,7 +155384,7 @@ function formatError2(error482, mapper = (issue22) => issue22.message) {
 }
 function treeifyError2(error482, mapper = (issue22) => issue22.message) {
   const result = { errors: [] };
-  const processError = (error492, path40 = []) => {
+  const processError = (error492, path41 = []) => {
     var _a47, _b27, _c, _d;
     var _a37, _b28;
     for (const issue22 of error492.issues) {
@@ -155375,7 +155395,7 @@ function treeifyError2(error482, mapper = (issue22) => issue22.message) {
       } else if (issue22.code === "invalid_element") {
         processError({ issues: issue22.issues }, issue22.path);
       } else {
-        const fullpath = [...path40, ...issue22.path];
+        const fullpath = [...path41, ...issue22.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue22));
           continue;
@@ -155407,8 +155427,8 @@ function treeifyError2(error482, mapper = (issue22) => issue22.message) {
 }
 function toDotPath2(_path) {
   const segs = [];
-  const path40 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path40) {
+  const path41 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path41) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -158028,13 +158048,13 @@ function resolveRef2(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path40 = ref.slice(1).split("/").filter(Boolean);
-  if (path40.length === 0) {
+  const path41 = ref.slice(1).split("/").filter(Boolean);
+  if (path41.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path40[0] === defsKey) {
-    const key = path40[1];
+  if (path41[0] === defsKey) {
+    const key = path41[1];
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -158599,7 +158619,7 @@ function createZhipu(options = {}) {
   });
   const createImageModel = (modelId) => new ZhipuImageModel(modelId, {
     provider: "zhipu.image",
-    url: ({ path: path40 }) => `${baseURL}${path40}`,
+    url: ({ path: path41 }) => `${baseURL}${path41}`,
     headers: getHeaders,
     fetch: options.fetch,
     _internal: {
@@ -169543,12 +169563,12 @@ var require_dist8 = __commonJS({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _AISDKError5.hasMarker(error74, marker29);
+      static isInstance(error69) {
+        return _AISDKError5.hasMarker(error69, marker29);
       }
-      static hasMarker(error74, marker153) {
+      static hasMarker(error69, marker153) {
         const markerSymbol = Symbol.for(marker153);
-        return error74 != null && typeof error74 === "object" && markerSymbol in error74 && typeof error74[markerSymbol] === "boolean" && error74[markerSymbol] === true;
+        return error69 != null && typeof error69 === "object" && markerSymbol in error69 && typeof error69[markerSymbol] === "boolean" && error69[markerSymbol] === true;
       }
     };
     var name28 = "AI_APICallError";
@@ -169582,8 +169602,8 @@ var require_dist8 = __commonJS({
         this.isRetryable = isRetryable;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker210);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker210);
       }
     };
     var name29 = "AI_EmptyResponseBodyError";
@@ -169597,21 +169617,21 @@ var require_dist8 = __commonJS({
         super({ name: name29, message });
         this[_a37] = true;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker37);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker37);
       }
     };
-    function getErrorMessage7(error74) {
-      if (error74 == null) {
+    function getErrorMessage7(error69) {
+      if (error69 == null) {
         return "unknown error";
       }
-      if (typeof error74 === "string") {
-        return error74;
+      if (typeof error69 === "string") {
+        return error69;
       }
-      if (error74 instanceof Error) {
-        return error74.message;
+      if (error69 instanceof Error) {
+        return error69.message;
       }
-      return JSON.stringify(error74);
+      return JSON.stringify(error69);
     }
     var name37 = "AI_InvalidArgumentError";
     var marker47 = `vercel.ai.error.${name37}`;
@@ -169628,8 +169648,8 @@ var require_dist8 = __commonJS({
         this[_a47] = true;
         this.argument = argument;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker47);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker47);
       }
     };
     var name47 = "AI_InvalidPromptError";
@@ -169647,8 +169667,8 @@ var require_dist8 = __commonJS({
         this[_a57] = true;
         this.prompt = prompt;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker57);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker57);
       }
     };
     var name57 = "AI_InvalidResponseDataError";
@@ -169665,8 +169685,8 @@ var require_dist8 = __commonJS({
         this[_a67] = true;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker67);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker67);
       }
     };
     var name67 = "AI_JSONParseError";
@@ -169685,8 +169705,8 @@ Error message: ${getErrorMessage7(cause)}`,
         this[_a77] = true;
         this.text = text2;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker77);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker77);
       }
     };
     var name77 = "AI_LoadAPIKeyError";
@@ -169700,8 +169720,8 @@ Error message: ${getErrorMessage7(cause)}`,
         super({ name: name77, message });
         this[_a87] = true;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker87);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker87);
       }
     };
     var name86 = "AI_LoadSettingError";
@@ -169715,8 +169735,8 @@ Error message: ${getErrorMessage7(cause)}`,
         super({ name: name86, message });
         this[_a96] = true;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker96);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker96);
       }
     };
     var name96 = "AI_NoContentGeneratedError";
@@ -169732,8 +169752,8 @@ Error message: ${getErrorMessage7(cause)}`,
         super({ name: name96, message });
         this[_a106] = true;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker106);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker106);
       }
     };
     var name106 = "AI_NoSuchModelError";
@@ -169753,8 +169773,8 @@ Error message: ${getErrorMessage7(cause)}`,
         this.modelId = modelId;
         this.modelType = modelType;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker116);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker116);
       }
     };
     var name116 = "AI_TooManyEmbeddingValuesForCallError";
@@ -169774,8 +169794,8 @@ Error message: ${getErrorMessage7(cause)}`,
         this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
         this.values = options.values;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker126);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker126);
       }
     };
     var name126 = "AI_TypeValidationError";
@@ -169815,8 +169835,8 @@ Error message: ${getErrorMessage7(cause)}`,
         this.value = value;
         this.context = context2;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker136);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker136);
       }
       /**
        * Wraps an error into a TypeValidationError.
@@ -169855,8 +169875,8 @@ Error message: ${getErrorMessage7(cause)}`,
         this[_a146] = true;
         this.functionality = functionality;
       }
-      static isInstance(error74) {
-        return AISDKError5.hasMarker(error74, marker146);
+      static isInstance(error69) {
+        return AISDKError5.hasMarker(error69, marker146);
       }
     };
     function isJSONValue(value) {
@@ -170133,10 +170153,10 @@ var require_util4 = __commonJS({
     function cloneDef3(schema) {
       return mergeDefs3(schema._zod.def);
     }
-    function getElementAtPath3(obj, path40) {
-      if (!path40)
+    function getElementAtPath3(obj, path41) {
+      if (!path41)
         return obj;
-      return path40.reduce((acc, key) => acc?.[key], obj);
+      return path41.reduce((acc, key) => acc?.[key], obj);
     }
     function promiseAllObject3(promisesObj) {
       const keys2 = Object.keys(promisesObj);
@@ -170546,11 +170566,11 @@ var require_util4 = __commonJS({
       }
       return false;
     }
-    function prefixIssues3(path40, issues) {
+    function prefixIssues3(path41, issues) {
       return issues.map((iss) => {
         var _a31;
         (_a31 = iss).path ?? (_a31.path = []);
-        iss.path.unshift(path40);
+        iss.path.unshift(path41);
         return iss;
       });
     }
@@ -170724,10 +170744,10 @@ var require_errors = __commonJS({
     };
     exports2.$ZodError = (0, core_js_1.$constructor)("$ZodError", initializer4);
     exports2.$ZodRealError = (0, core_js_1.$constructor)("$ZodError", initializer4, { Parent: Error });
-    function flattenError3(error74, mapper = (issue3) => issue3.message) {
+    function flattenError3(error69, mapper = (issue3) => issue3.message) {
       const fieldErrors = {};
       const formErrors = [];
-      for (const sub of error74.issues) {
+      for (const sub of error69.issues) {
         if (sub.path.length > 0) {
           fieldErrors[sub.path[0]] = fieldErrors[sub.path[0]] || [];
           fieldErrors[sub.path[0]].push(mapper(sub));
@@ -170737,18 +170757,18 @@ var require_errors = __commonJS({
       }
       return { formErrors, fieldErrors };
     }
-    function formatError3(error74, mapper = (issue3) => issue3.message) {
+    function formatError3(error69, mapper = (issue3) => issue3.message) {
       const fieldErrors = { _errors: [] };
-      const processError = (error75, path40 = []) => {
-        for (const issue3 of error75.issues) {
+      const processError = (error70, path41 = []) => {
+        for (const issue3 of error70.issues) {
           if (issue3.code === "invalid_union" && issue3.errors.length) {
-            issue3.errors.map((issues) => processError({ issues }, [...path40, ...issue3.path]));
+            issue3.errors.map((issues) => processError({ issues }, [...path41, ...issue3.path]));
           } else if (issue3.code === "invalid_key") {
-            processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+            processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
           } else if (issue3.code === "invalid_element") {
-            processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+            processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
           } else {
-            const fullpath = [...path40, ...issue3.path];
+            const fullpath = [...path41, ...issue3.path];
             if (fullpath.length === 0) {
               fieldErrors._errors.push(mapper(issue3));
             } else {
@@ -170770,22 +170790,22 @@ var require_errors = __commonJS({
           }
         }
       };
-      processError(error74);
+      processError(error69);
       return fieldErrors;
     }
-    function treeifyError3(error74, mapper = (issue3) => issue3.message) {
+    function treeifyError3(error69, mapper = (issue3) => issue3.message) {
       const result = { errors: [] };
-      const processError = (error75, path40 = []) => {
+      const processError = (error70, path41 = []) => {
         var _a31, _b27;
-        for (const issue3 of error75.issues) {
+        for (const issue3 of error70.issues) {
           if (issue3.code === "invalid_union" && issue3.errors.length) {
-            issue3.errors.map((issues) => processError({ issues }, [...path40, ...issue3.path]));
+            issue3.errors.map((issues) => processError({ issues }, [...path41, ...issue3.path]));
           } else if (issue3.code === "invalid_key") {
-            processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+            processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
           } else if (issue3.code === "invalid_element") {
-            processError({ issues: issue3.issues }, [...path40, ...issue3.path]);
+            processError({ issues: issue3.issues }, [...path41, ...issue3.path]);
           } else {
-            const fullpath = [...path40, ...issue3.path];
+            const fullpath = [...path41, ...issue3.path];
             if (fullpath.length === 0) {
               result.errors.push(mapper(issue3));
               continue;
@@ -170812,13 +170832,13 @@ var require_errors = __commonJS({
           }
         }
       };
-      processError(error74);
+      processError(error69);
       return result;
     }
     function toDotPath3(_path) {
       const segs = [];
-      const path40 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-      for (const seg of path40) {
+      const path41 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+      for (const seg of path41) {
         if (typeof seg === "number")
           segs.push(`[${seg}]`);
         else if (typeof seg === "symbol")
@@ -170833,9 +170853,9 @@ var require_errors = __commonJS({
       }
       return segs.join("");
     }
-    function prettifyError3(error74) {
+    function prettifyError3(error69) {
       const lines = [];
-      const issues = [...error74.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
+      const issues = [...error69.issues].sort((a, b) => (a.path ?? []).length - (b.path ?? []).length);
       for (const issue3 of issues) {
         lines.push(`\u2716 ${issue3.message}`);
         if (issue3.path?.length)
@@ -173943,7 +173963,7 @@ var require_ar = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
         file: { unit: "\u0628\u0627\u064A\u062A", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -174045,7 +174065,7 @@ var require_ar = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174086,7 +174106,7 @@ var require_az = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
         file: { unit: "bayt", verb: "olmal\u0131d\u0131r" },
@@ -174187,7 +174207,7 @@ var require_az = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174243,7 +174263,7 @@ var require_be = __commonJS({
       }
       return many;
     }
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: {
           unit: {
@@ -174380,7 +174400,7 @@ var require_be = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174421,7 +174441,7 @@ var require_bg = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
         file: { unit: "\u0431\u0430\u0439\u0442\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -174537,7 +174557,7 @@ var require_bg = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174578,7 +174598,7 @@ var require_ca = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "car\xE0cters", verb: "contenir" },
         file: { unit: "bytes", verb: "contenir" },
@@ -174682,7 +174702,7 @@ var require_ca = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174723,7 +174743,7 @@ var require_cs = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "znak\u016F", verb: "m\xEDt" },
         file: { unit: "bajt\u016F", verb: "m\xEDt" },
@@ -174830,7 +174850,7 @@ var require_cs = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -174871,7 +174891,7 @@ var require_da = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "tegn", verb: "havde" },
         file: { unit: "bytes", verb: "havde" },
@@ -174982,7 +175002,7 @@ var require_da = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175023,7 +175043,7 @@ var require_de = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "Zeichen", verb: "zu haben" },
         file: { unit: "Bytes", verb: "zu haben" },
@@ -175127,7 +175147,7 @@ var require_de = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175168,7 +175188,7 @@ var require_el = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
         file: { unit: "bytes", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -175273,7 +175293,7 @@ var require_el = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175314,7 +175334,7 @@ var require_en = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "characters", verb: "to have" },
         file: { unit: "bytes", verb: "to have" },
@@ -175422,7 +175442,7 @@ var require_en = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175463,7 +175483,7 @@ var require_eo = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "karaktrojn", verb: "havi" },
         file: { unit: "bajtojn", verb: "havi" },
@@ -175568,7 +175588,7 @@ var require_eo = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175609,7 +175629,7 @@ var require_es = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caracteres", verb: "tener" },
         file: { unit: "bytes", verb: "tener" },
@@ -175737,7 +175757,7 @@ var require_es = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175778,7 +175798,7 @@ var require_fa = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
         file: { unit: "\u0628\u0627\u06CC\u062A", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -175888,7 +175908,7 @@ var require_fa = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -175929,7 +175949,7 @@ var require_fi = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "merkki\xE4", subject: "merkkijonon" },
         file: { unit: "tavua", subject: "tiedoston" },
@@ -176037,7 +176057,7 @@ var require_fi = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176078,7 +176098,7 @@ var require_fr = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caract\xE8res", verb: "avoir" },
         file: { unit: "octets", verb: "avoir" },
@@ -176199,7 +176219,7 @@ var require_fr = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176240,7 +176260,7 @@ var require_fr_CA = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caract\xE8res", verb: "avoir" },
         file: { unit: "octets", verb: "avoir" },
@@ -176343,7 +176363,7 @@ var require_fr_CA = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176384,7 +176404,7 @@ var require_he = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const TypeNames = {
         string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
         number: { label: "\u05DE\u05E1\u05E4\u05E8", gender: "m" },
@@ -176574,7 +176594,7 @@ var require_he = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176615,7 +176635,7 @@ var require_hr = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "znakova", verb: "imati" },
         file: { unit: "bajtova", verb: "imati" },
@@ -176733,7 +176753,7 @@ var require_hr = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176774,7 +176794,7 @@ var require_hu = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "karakter", verb: "legyen" },
         file: { unit: "byte", verb: "legyen" },
@@ -176878,7 +176898,7 @@ var require_hu = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -176929,7 +176949,7 @@ var require_hy = __commonJS({
       const lastChar = word[word.length - 1];
       return word + (vowels.includes(lastChar) ? "\u0576" : "\u0568");
     }
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: {
           unit: {
@@ -177062,7 +177082,7 @@ var require_hy = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177103,7 +177123,7 @@ var require_id = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "karakter", verb: "memiliki" },
         file: { unit: "byte", verb: "memiliki" },
@@ -177205,7 +177225,7 @@ var require_id = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177246,7 +177266,7 @@ var require_is2 = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "stafi", verb: "a\xF0 hafa" },
         file: { unit: "b\xE6ti", verb: "a\xF0 hafa" },
@@ -177351,7 +177371,7 @@ var require_is2 = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177392,7 +177412,7 @@ var require_it = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caratteri", verb: "avere" },
         file: { unit: "byte", verb: "avere" },
@@ -177496,7 +177516,7 @@ var require_it = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177537,7 +177557,7 @@ var require_ja = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
         file: { unit: "\u30D0\u30A4\u30C8", verb: "\u3067\u3042\u308B" },
@@ -177640,7 +177660,7 @@ var require_ja = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177681,7 +177701,7 @@ var require_ka = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
         file: { unit: "\u10D1\u10D0\u10D8\u10E2\u10D8", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -177789,7 +177809,7 @@ var require_ka = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177830,7 +177850,7 @@ var require_km = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
         file: { unit: "\u1794\u17C3", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -177936,7 +177956,7 @@ var require_km = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -177994,7 +178014,7 @@ var require_ko = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\uBB38\uC790", verb: "to have" },
         file: { unit: "\uBC14\uC774\uD2B8", verb: "to have" },
@@ -178101,7 +178121,7 @@ var require_ko = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178155,7 +178175,7 @@ var require_lt = __commonJS({
         return "one";
       return "few";
     }
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: {
           unit: {
@@ -178341,7 +178361,7 @@ var require_lt = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178382,7 +178402,7 @@ var require_mk = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
         file: { unit: "\u0431\u0430\u0458\u0442\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -178487,7 +178507,7 @@ var require_mk = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178528,7 +178548,7 @@ var require_ms4 = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "aksara", verb: "mempunyai" },
         file: { unit: "bait", verb: "mempunyai" },
@@ -178631,7 +178651,7 @@ var require_ms4 = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178672,7 +178692,7 @@ var require_nl = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "tekens", verb: "heeft" },
         file: { unit: "bytes", verb: "heeft" },
@@ -178778,7 +178798,7 @@ var require_nl = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178819,7 +178839,7 @@ var require_no = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "tegn", verb: "\xE5 ha" },
         file: { unit: "bytes", verb: "\xE5 ha" },
@@ -178923,7 +178943,7 @@ var require_no = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -178964,7 +178984,7 @@ var require_ota = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
         file: { unit: "bayt", verb: "olmal\u0131d\u0131r" },
@@ -179069,7 +179089,7 @@ var require_ota = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179110,7 +179130,7 @@ var require_ps = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
         file: { unit: "\u0628\u0627\u06CC\u067C\u0633", verb: "\u0648\u0644\u0631\u064A" },
@@ -179220,7 +179240,7 @@ var require_ps = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179261,7 +179281,7 @@ var require_pl = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "znak\xF3w", verb: "mie\u0107" },
         file: { unit: "bajt\xF3w", verb: "mie\u0107" },
@@ -179366,7 +179386,7 @@ var require_pl = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179407,7 +179427,7 @@ var require_pt = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caracteres", verb: "ter" },
         file: { unit: "bytes", verb: "ter" },
@@ -179511,7 +179531,7 @@ var require_pt = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179552,7 +179572,7 @@ var require_ro = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
         file: { unit: "octe\u021Bi", verb: "s\u0103 aib\u0103" },
@@ -179667,7 +179687,7 @@ var require_ro = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179723,7 +179743,7 @@ var require_ru = __commonJS({
       }
       return many;
     }
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: {
           unit: {
@@ -179860,7 +179880,7 @@ var require_ru = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -179901,7 +179921,7 @@ var require_sl = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "znakov", verb: "imeti" },
         file: { unit: "bajtov", verb: "imeti" },
@@ -180006,7 +180026,7 @@ var require_sl = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180047,7 +180067,7 @@ var require_sv = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "tecken", verb: "att ha" },
         file: { unit: "bytes", verb: "att ha" },
@@ -180153,7 +180173,7 @@ var require_sv = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180194,7 +180214,7 @@ var require_ta = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
         file: { unit: "\u0BAA\u0BC8\u0B9F\u0BCD\u0B9F\u0BC1\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -180300,7 +180320,7 @@ var require_ta = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180341,7 +180361,7 @@ var require_th = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
         file: { unit: "\u0E44\u0E1A\u0E15\u0E4C", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -180447,7 +180467,7 @@ var require_th = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180488,7 +180508,7 @@ var require_tr = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "karakter", verb: "olmal\u0131" },
         file: { unit: "bayt", verb: "olmal\u0131" },
@@ -180589,7 +180609,7 @@ var require_tr = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180630,7 +180650,7 @@ var require_uk = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
         file: { unit: "\u0431\u0430\u0439\u0442\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -180734,7 +180754,7 @@ var require_uk = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180792,7 +180812,7 @@ var require_ur = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
         file: { unit: "\u0628\u0627\u0626\u0679\u0633", verb: "\u06C1\u0648\u0646\u0627" },
@@ -180898,7 +180918,7 @@ var require_ur = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -180939,7 +180959,7 @@ var require_uz = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
         file: { unit: "bayt", verb: "bo\u2018lishi kerak" },
@@ -181045,7 +181065,7 @@ var require_uz = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -181086,7 +181106,7 @@ var require_vi = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
         file: { unit: "byte", verb: "c\xF3" },
@@ -181190,7 +181210,7 @@ var require_vi = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -181231,7 +181251,7 @@ var require_zh_CN = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
         file: { unit: "\u5B57\u8282", verb: "\u5305\u542B" },
@@ -181336,7 +181356,7 @@ var require_zh_CN = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -181377,7 +181397,7 @@ var require_zh_TW = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
         file: { unit: "\u4F4D\u5143\u7D44", verb: "\u64C1\u6709" },
@@ -181480,7 +181500,7 @@ var require_zh_TW = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -181521,7 +181541,7 @@ var require_yo = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util4 = __importStar(require_util4());
-    var error74 = () => {
+    var error69 = () => {
       const Sizable = {
         string: { unit: "\xE0mi", verb: "n\xED" },
         file: { unit: "bytes", verb: "n\xED" },
@@ -181624,7 +181644,7 @@ var require_yo = __commonJS({
     };
     function default_1() {
       return {
-        localeError: error74()
+        localeError: error69()
       };
     }
     module2.exports = exports2.default;
@@ -186150,13 +186170,13 @@ var require_from_json_schema = __commonJS({
       if (!ref.startsWith("#")) {
         throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
       }
-      const path40 = ref.slice(1).split("/").filter(Boolean);
-      if (path40.length === 0) {
+      const path41 = ref.slice(1).split("/").filter(Boolean);
+      if (path41.length === 0) {
         return ctx.rootSchema;
       }
       const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-      if (path40[0] === defsKey) {
-        const key = path40[1];
+      if (path41[0] === defsKey) {
+        const key = path41[1];
         if (!key || !ctx.defs[key]) {
           throw new Error(`Reference not found: ${ref}`);
         }
@@ -186988,8 +187008,8 @@ var require_ZodError = __commonJS({
           return issue3.message;
         };
         const fieldErrors = { _errors: [] };
-        const processError = (error74) => {
-          for (const issue3 of error74.issues) {
+        const processError = (error69) => {
+          for (const issue3 of error69.issues) {
             if (issue3.code === "invalid_union") {
               issue3.unionErrors.map(processError);
             } else if (issue3.code === "invalid_return_type") {
@@ -187053,8 +187073,8 @@ var require_ZodError = __commonJS({
     };
     exports2.ZodError = ZodError4;
     ZodError4.create = (issues) => {
-      const error74 = new ZodError4(issues);
-      return error74;
+      const error69 = new ZodError4(issues);
+      return error69;
     };
   }
 });
@@ -187207,8 +187227,8 @@ var require_parseUtil = __commonJS({
     var errors_js_1 = require_errors3();
     var en_js_1 = __importDefault(require_en2());
     var makeIssue2 = (params) => {
-      const { data, path: path40, errorMaps, issueData } = params;
-      const fullPath = [...path40, ...issueData.path || []];
+      const { data, path: path41, errorMaps, issueData } = params;
+      const fullPath = [...path41, ...issueData.path || []];
       const fullIssue = {
         ...issueData,
         path: fullPath
@@ -187362,11 +187382,11 @@ var require_types4 = __commonJS({
     var parseUtil_js_1 = require_parseUtil();
     var util_js_1 = require_util5();
     var ParseInputLazyPath2 = class {
-      constructor(parent, value, path40, key) {
+      constructor(parent, value, path41, key) {
         this._cachedPath = [];
         this.parent = parent;
         this.data = value;
-        this._path = path40;
+        this._path = path41;
         this._key = key;
       }
       get path() {
@@ -187392,8 +187412,8 @@ var require_types4 = __commonJS({
           get error() {
             if (this._error)
               return this._error;
-            const error74 = new ZodError_js_1.ZodError(ctx.common.issues);
-            this._error = error74;
+            const error69 = new ZodError_js_1.ZodError(ctx.common.issues);
+            this._error = error69;
             return this._error;
           }
         };
@@ -190072,25 +190092,25 @@ var require_types4 = __commonJS({
           });
           return parseUtil_js_1.INVALID;
         }
-        function makeArgsIssue(args, error74) {
+        function makeArgsIssue(args, error69) {
           return (0, parseUtil_js_1.makeIssue)({
             data: args,
             path: ctx.path,
             errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, (0, errors_js_1.getErrorMap)(), errors_js_1.defaultErrorMap].filter((x) => !!x),
             issueData: {
               code: ZodError_js_1.ZodIssueCode.invalid_arguments,
-              argumentsError: error74
+              argumentsError: error69
             }
           });
         }
-        function makeReturnsIssue(returns, error74) {
+        function makeReturnsIssue(returns, error69) {
           return (0, parseUtil_js_1.makeIssue)({
             data: returns,
             path: ctx.path,
             errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, (0, errors_js_1.getErrorMap)(), errors_js_1.defaultErrorMap].filter((x) => !!x),
             issueData: {
               code: ZodError_js_1.ZodIssueCode.invalid_return_type,
-              returnTypeError: error74
+              returnTypeError: error69
             }
           });
         }
@@ -190099,15 +190119,15 @@ var require_types4 = __commonJS({
         if (this._def.returns instanceof ZodPromise4) {
           const me = this;
           return (0, parseUtil_js_1.OK)(async function(...args) {
-            const error74 = new ZodError_js_1.ZodError([]);
+            const error69 = new ZodError_js_1.ZodError([]);
             const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
-              error74.addIssue(makeArgsIssue(args, e));
-              throw error74;
+              error69.addIssue(makeArgsIssue(args, e));
+              throw error69;
             });
             const result = await Reflect.apply(fn, this, parsedArgs);
             const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-              error74.addIssue(makeReturnsIssue(result, e));
-              throw error74;
+              error69.addIssue(makeReturnsIssue(result, e));
+              throw error69;
             });
             return parsedReturns;
           });
@@ -191150,8 +191170,8 @@ var require_stream7 = __commonJS({
               onEvent: (event) => {
                 controller.enqueue(event);
               },
-              onError(error74) {
-                onError === "terminate" ? controller.error(error74) : typeof onError == "function" && onError(error74);
+              onError(error69) {
+                onError === "terminate" ? controller.error(error69) : typeof onError == "function" && onError(error69);
               },
               onRetry,
               onComment
@@ -191291,8 +191311,8 @@ var require_dist10 = __commonJS({
             } else {
               controller.enqueue(value);
             }
-          } catch (error74) {
-            controller.error(error74);
+          } catch (error69) {
+            controller.error(error69);
           }
         },
         /**
@@ -191394,11 +191414,11 @@ var require_dist10 = __commonJS({
           (_a212 = this._resolve) == null ? void 0 : _a212.call(this, value);
         }
       }
-      reject(error74) {
+      reject(error69) {
         var _a212;
-        this.status = { type: "rejected", error: error74 };
+        this.status = { type: "rejected", error: error69 };
         if (this._promise) {
-          (_a212 = this._reject) == null ? void 0 : _a212.call(this, error74);
+          (_a212 = this._reject) == null ? void 0 : _a212.call(this, error69);
         }
       }
       isResolved() {
@@ -191476,8 +191496,8 @@ var require_dist10 = __commonJS({
         this.statusCode = statusCode;
         this.statusText = statusText;
       }
-      static isInstance(error74) {
-        return import_provider103.AISDKError.hasMarker(error74, marker29);
+      static isInstance(error69) {
+        return import_provider103.AISDKError.hasMarker(error69, marker29);
       }
     };
     var DEFAULT_MAX_DOWNLOAD_SIZE3 = 2 * 1024 * 1024 * 1024;
@@ -191654,11 +191674,11 @@ var require_dist10 = __commonJS({
         });
         const contentType = (_b28 = response.headers.get("content-type")) != null ? _b28 : void 0;
         return new Blob([data], contentType ? { type: contentType } : void 0);
-      } catch (error74) {
-        if (DownloadError5.isInstance(error74)) {
-          throw error74;
+      } catch (error69) {
+        if (DownloadError5.isInstance(error69)) {
+          throw error69;
         }
-        throw new DownloadError5({ url: url4, cause: error74 });
+        throw new DownloadError5({ url: url4, cause: error69 });
       }
     }
     var import_provider210 = require_dist8();
@@ -191688,23 +191708,23 @@ var require_dist10 = __commonJS({
       return () => `${prefix}${separator}${generator()}`;
     };
     var generateId6 = createIdGenerator5();
-    function getErrorMessage7(error74) {
-      if (error74 == null) {
+    function getErrorMessage7(error69) {
+      if (error69 == null) {
         return "unknown error";
       }
-      if (typeof error74 === "string") {
-        return error74;
+      if (typeof error69 === "string") {
+        return error69;
       }
-      if (error74 instanceof Error) {
-        return error74.message;
+      if (error69 instanceof Error) {
+        return error69.message;
       }
-      return JSON.stringify(error74);
+      return JSON.stringify(error69);
     }
     var import_provider410 = require_dist8();
     var import_provider310 = require_dist8();
-    function isAbortError5(error74) {
-      return (error74 instanceof Error || error74 instanceof DOMException) && (error74.name === "AbortError" || error74.name === "ResponseAborted" || // Next.js
-      error74.name === "TimeoutError");
+    function isAbortError5(error69) {
+      return (error69 instanceof Error || error69 instanceof DOMException) && (error69.name === "AbortError" || error69.name === "ResponseAborted" || // Next.js
+      error69.name === "TimeoutError");
     }
     var FETCH_FAILED_ERROR_MESSAGES5 = ["fetch failed", "failed to fetch"];
     var BUN_ERROR_CODES2 = [
@@ -191716,26 +191736,26 @@ var require_dist10 = __commonJS({
       "ETIMEDOUT",
       "EPIPE"
     ];
-    function isBunNetworkError2(error74) {
-      if (!(error74 instanceof Error)) {
+    function isBunNetworkError2(error69) {
+      if (!(error69 instanceof Error)) {
         return false;
       }
-      const code = error74.code;
+      const code = error69.code;
       if (typeof code === "string" && BUN_ERROR_CODES2.includes(code)) {
         return true;
       }
       return false;
     }
     function handleFetchError5({
-      error: error74,
+      error: error69,
       url: url4,
       requestBodyValues
     }) {
-      if (isAbortError5(error74)) {
-        return error74;
+      if (isAbortError5(error69)) {
+        return error69;
       }
-      if (error74 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES5.includes(error74.message.toLowerCase())) {
-        const cause = error74.cause;
+      if (error69 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES5.includes(error69.message.toLowerCase())) {
+        const cause = error69.cause;
         if (cause != null) {
           return new import_provider310.APICallError({
             message: `Cannot connect to API: ${cause.message}`,
@@ -191747,16 +191767,16 @@ var require_dist10 = __commonJS({
           });
         }
       }
-      if (isBunNetworkError2(error74)) {
+      if (isBunNetworkError2(error69)) {
         return new import_provider310.APICallError({
-          message: `Cannot connect to API: ${error74.message}`,
-          cause: error74,
+          message: `Cannot connect to API: ${error69.message}`,
+          cause: error69,
           url: url4,
           requestBodyValues,
           isRetryable: true
         });
       }
-      return error74;
+      return error69;
     }
     function getRuntimeEnvironmentUserAgent5(globalThisAny = globalThis) {
       var _a212, _b28, _c;
@@ -191833,13 +191853,13 @@ var require_dist10 = __commonJS({
               url: url4,
               requestBodyValues: {}
             });
-          } catch (error74) {
-            if (isAbortError5(error74) || import_provider410.APICallError.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError5(error69) || import_provider410.APICallError.isInstance(error69)) {
+              throw error69;
             }
             throw new import_provider410.APICallError({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -191854,23 +191874,23 @@ var require_dist10 = __commonJS({
             url: url4,
             requestBodyValues: {}
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError5(error74) || import_provider410.APICallError.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError5(error69) || import_provider410.APICallError.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new import_provider410.APICallError({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: {}
           });
         }
-      } catch (error74) {
-        throw handleFetchError5({ error: error74, url: url4, requestBodyValues: {} });
+      } catch (error69) {
+        throw handleFetchError5({ error: error69, url: url4, requestBodyValues: {} });
       }
     };
     var DEFAULT_SCHEMA_PREFIX = "JSON schema:";
@@ -193334,10 +193354,10 @@ var require_dist10 = __commonJS({
           error: import_provider810.TypeValidationError.wrap({ value, cause: result.error, context: context2 }),
           rawValue: value
         };
-      } catch (error74) {
+      } catch (error69) {
         return {
           success: false,
-          error: import_provider810.TypeValidationError.wrap({ value, cause: error74, context: context2 }),
+          error: import_provider810.TypeValidationError.wrap({ value, cause: error69, context: context2 }),
           rawValue: value
         };
       }
@@ -193352,11 +193372,11 @@ var require_dist10 = __commonJS({
           return value;
         }
         return validateTypes5({ value, schema });
-      } catch (error74) {
-        if (import_provider910.JSONParseError.isInstance(error74) || import_provider910.TypeValidationError.isInstance(error74)) {
-          throw error74;
+      } catch (error69) {
+        if (import_provider910.JSONParseError.isInstance(error69) || import_provider910.TypeValidationError.isInstance(error69)) {
+          throw error69;
         }
-        throw new import_provider910.JSONParseError({ text: text2, cause: error74 });
+        throw new import_provider910.JSONParseError({ text: text2, cause: error69 });
       }
     }
     async function safeParseJSON5({
@@ -193369,10 +193389,10 @@ var require_dist10 = __commonJS({
           return { success: true, value, rawValue: value };
         }
         return await safeValidateTypes5({ value, schema });
-      } catch (error74) {
+      } catch (error69) {
         return {
           success: false,
-          error: import_provider910.JSONParseError.isInstance(error74) ? error74 : new import_provider910.JSONParseError({ text: text2, cause: error74 }),
+          error: import_provider910.JSONParseError.isInstance(error69) ? error69 : new import_provider910.JSONParseError({ text: text2, cause: error69 }),
           rawValue: void 0
         };
       }
@@ -193497,13 +193517,13 @@ var require_dist10 = __commonJS({
               url: url4,
               requestBodyValues: body.values
             });
-          } catch (error74) {
-            if (isAbortError5(error74) || import_provider112.APICallError.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError5(error69) || import_provider112.APICallError.isInstance(error69)) {
+              throw error69;
             }
             throw new import_provider112.APICallError({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -193518,23 +193538,23 @@ var require_dist10 = __commonJS({
             url: url4,
             requestBodyValues: body.values
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError5(error74) || import_provider112.APICallError.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError5(error69) || import_provider112.APICallError.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new import_provider112.APICallError({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: body.values
           });
         }
-      } catch (error74) {
-        throw handleFetchError5({ error: error74, url: url4, requestBodyValues: body.values });
+      } catch (error69) {
+        throw handleFetchError5({ error: error69, url: url4, requestBodyValues: body.values });
       }
     };
     function tool3(tool22) {
@@ -193720,7 +193740,7 @@ var require_dist10 = __commonJS({
           responseHeaders,
           value: new Uint8Array(buffer)
         };
-      } catch (error74) {
+      } catch (error69) {
         throw new import_provider122.APICallError({
           message: "Failed to read response as array buffer",
           url: url4,
@@ -193728,7 +193748,7 @@ var require_dist10 = __commonJS({
           statusCode: response.status,
           responseHeaders,
           responseBody: void 0,
-          cause: error74
+          cause: error69
         });
       }
     };
@@ -193864,7 +193884,7 @@ var require_dist11 = __commonJS({
     });
     var qwenFailedResponseHandler = (0, import_provider_utils178.createJsonErrorResponseHandler)({
       errorSchema: qwenErrorDataSchema,
-      errorToMessage: (error74) => error74.message
+      errorToMessage: (error69) => error69.message
     });
     var defaultQwenErrorStructure = {
       errorSchema: qwenErrorDataSchema,
@@ -194810,10 +194830,10 @@ ${accumulatedText}`
       }
       return Object.keys(args).length > 0 ? JSON.stringify(args) : null;
     }
-    function shouldRetryQwenStreamRequest(error74) {
-      const base = error74 instanceof Error ? error74.message : String(error74);
-      const causeMessage = error74 instanceof Error && error74.cause && typeof error74.cause === "object" && "message" in error74.cause ? String(error74.cause.message) : "";
-      const nestedErrorMessage = error74 != null && typeof error74 === "object" && "error" in error74 && error74.error && typeof error74.error === "object" && "message" in error74.error ? String(error74.error.message) : "";
+    function shouldRetryQwenStreamRequest(error69) {
+      const base = error69 instanceof Error ? error69.message : String(error69);
+      const causeMessage = error69 instanceof Error && error69.cause && typeof error69.cause === "object" && "message" in error69.cause ? String(error69.cause.message) : "";
+      const nestedErrorMessage = error69 != null && typeof error69 === "object" && "error" in error69 && error69.error && typeof error69.error === "object" && "message" in error69.error ? String(error69.error.message) : "";
       const normalized = `${base} ${causeMessage} ${nestedErrorMessage}`.toLowerCase();
       const isKnownServerCrash = normalized.includes("list index out of range");
       const isInternalServerError = normalized.includes("internalservererror") || normalized.includes('"code":500') || normalized.includes("status code 500") || normalized.includes("internal server error");
@@ -195545,8 +195565,8 @@ ${user}:`]
       });
       const getCommonModelConfig = (modelType) => ({
         provider: `qwen.${modelType}`,
-        url: ({ path: path40 }) => {
-          const url4 = new URL(`${baseURL}${path40}`);
+        url: ({ path: path41 }) => {
+          const url4 = new URL(`${baseURL}${path41}`);
           if (options.queryParams) {
             url4.search = new URLSearchParams(options.queryParams).toString();
           }
@@ -197765,11 +197785,11 @@ async function pollGoogleInteractionUntilTerminal({
       }
       nextDelayMs = Math.min(nextDelayMs * 2, maxDelayMs);
     }
-  } catch (error74) {
-    if (isAbortError(error74)) {
+  } catch (error69) {
+    if (isAbortError(error69)) {
       await cancelOnServer();
     }
-    throw error74;
+    throw error69;
   }
 }
 function prepareGoogleInteractionsTools({
@@ -197982,14 +198002,14 @@ function streamGoogleInteractionEvents({
             try {
               currentReader = await openReader();
               receivedAnyEventThisAttempt = false;
-            } catch (error74) {
-              if (isAbortError(error74) || effectiveSignal.aborted) {
-                controller.error(error74);
+            } catch (error69) {
+              if (isAbortError(error69) || effectiveSignal.aborted) {
+                controller.error(error69);
                 return;
               }
               attempt++;
               if (attempt >= maxRetries) {
-                controller.error(error74);
+                controller.error(error69);
                 return;
               }
               await delay(retryDelayMs * attempt, {
@@ -198032,15 +198052,15 @@ function streamGoogleInteractionEvents({
               }
             }
             controller.enqueue(value);
-          } catch (error74) {
-            if (isAbortError(error74) || effectiveSignal.aborted) {
-              controller.error(error74);
+          } catch (error69) {
+            if (isAbortError(error69) || effectiveSignal.aborted) {
+              controller.error(error69);
               return;
             }
             currentReader = void 0;
             attempt++;
             if (attempt >= maxRetries) {
-              controller.error(error74);
+              controller.error(error69);
               return;
             }
             await delay(retryDelayMs * attempt, {
@@ -198049,8 +198069,8 @@ function streamGoogleInteractionEvents({
           }
         }
         controller.close();
-      } catch (error74) {
-        controller.error(error74);
+      } catch (error69) {
+        controller.error(error69);
       } finally {
         if (abortSignal != null) {
           abortSignal.removeEventListener("abort", upstreamAbortHandler);
@@ -206663,15 +206683,15 @@ var init_dist13 = __esm({
             result = await firstChunkReader.read();
           }
           if (((_b27 = result.value) == null ? void 0 : _b27.type) === "error") {
-            const error74 = result.value.error;
+            const error69 = result.value.error;
             throw new APICallError({
-              message: error74.message,
+              message: error69.message,
               url: url4,
               requestBodyValues: body,
-              statusCode: error74.type === "overloaded_error" ? 529 : 500,
+              statusCode: error69.type === "overloaded_error" ? 529 : 500,
               responseHeaders,
-              responseBody: JSON.stringify(error74),
-              isRetryable: error74.type === "overloaded_error"
+              responseBody: JSON.stringify(error69),
+              isRetryable: error69.type === "overloaded_error"
             });
           }
         } finally {
@@ -207645,8 +207665,8 @@ function createOpenAICompatible(options) {
   const getHeaders = () => withUserAgentSuffix(headers, `ai-sdk/openai-compatible/${VERSION9}`);
   const getCommonModelConfig = (modelType) => ({
     provider: `${providerName}.${modelType}`,
-    url: ({ path: path40 }) => {
-      const url4 = new URL(`${baseURL}${path40}`);
+    url: ({ path: path41 }) => {
+      const url4 = new URL(`${baseURL}${path41}`);
       if (options.queryParams) {
         url4.search = new URLSearchParams(options.queryParams).toString();
       }
@@ -211994,17 +212014,17 @@ var init_dist15 = __esm({
 });
 
 // node_modules/.pnpm/@ai-sdk+provider@3.0.1/node_modules/@ai-sdk/provider/dist/index.mjs
-function getErrorMessage4(error74) {
-  if (error74 == null) {
+function getErrorMessage4(error69) {
+  if (error69 == null) {
     return "unknown error";
   }
-  if (typeof error74 === "string") {
-    return error74;
+  if (typeof error69 === "string") {
+    return error69;
   }
-  if (error74 instanceof Error) {
-    return error74.message;
+  if (error69 instanceof Error) {
+    return error69.message;
   }
-  return JSON.stringify(error74);
+  return JSON.stringify(error69);
 }
 var marker18, symbol20, _a21, _b18, AISDKError3, name17, marker23, symbol23, _a24, _b23, APICallError3, name23, marker33, symbol33, _a33, _b33, EmptyResponseBodyError3, name33, marker43, symbol43, _a43, _b43, InvalidArgumentError3, name43, marker53, symbol53, _a53, _b53, InvalidPromptError3, name53, marker63, symbol63, _a63, _b63, InvalidResponseDataError3, name63, marker73, symbol73, _a73, _b73, JSONParseError3, name73, marker83, symbol83, _a83, _b83, LoadAPIKeyError3, name83, marker93, symbol93, _a93, _b93, LoadSettingError3, name93, marker103, symbol103, _a103, _b103, NoContentGeneratedError3, name103, marker113, symbol113, _a113, _b113, NoSuchModelError3, name113, marker123, symbol123, _a123, _b123, TooManyEmbeddingValuesForCallError3, name123, marker133, symbol133, _a133, _b133, TypeValidationError3, name133, marker143, symbol143, _a143, _b143, UnsupportedFunctionalityError3;
 var init_dist16 = __esm({
@@ -212036,12 +212056,12 @@ var init_dist16 = __esm({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _AISDKError3.hasMarker(error74, marker18);
+      static isInstance(error69) {
+        return _AISDKError3.hasMarker(error69, marker18);
       }
-      static hasMarker(error74, marker153) {
+      static hasMarker(error69, marker153) {
         const markerSymbol = Symbol.for(marker153);
-        return error74 != null && typeof error74 === "object" && markerSymbol in error74 && typeof error74[markerSymbol] === "boolean" && error74[markerSymbol] === true;
+        return error69 != null && typeof error69 === "object" && markerSymbol in error69 && typeof error69[markerSymbol] === "boolean" && error69[markerSymbol] === true;
       }
     };
     name17 = "AI_APICallError";
@@ -212073,8 +212093,8 @@ var init_dist16 = __esm({
         this.isRetryable = isRetryable;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker23);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker23);
       }
     };
     name23 = "AI_EmptyResponseBodyError";
@@ -212086,8 +212106,8 @@ var init_dist16 = __esm({
         super({ name: name23, message });
         this[_a33] = true;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker33);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker33);
       }
     };
     name33 = "AI_InvalidArgumentError";
@@ -212103,8 +212123,8 @@ var init_dist16 = __esm({
         this[_a43] = true;
         this.argument = argument;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker43);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker43);
       }
     };
     name43 = "AI_InvalidPromptError";
@@ -212120,8 +212140,8 @@ var init_dist16 = __esm({
         this[_a53] = true;
         this.prompt = prompt;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker53);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker53);
       }
     };
     name53 = "AI_InvalidResponseDataError";
@@ -212136,8 +212156,8 @@ var init_dist16 = __esm({
         this[_a63] = true;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker63);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker63);
       }
     };
     name63 = "AI_JSONParseError";
@@ -212154,8 +212174,8 @@ Error message: ${getErrorMessage4(cause)}`,
         this[_a73] = true;
         this.text = text2;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker73);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker73);
       }
     };
     name73 = "AI_LoadAPIKeyError";
@@ -212167,8 +212187,8 @@ Error message: ${getErrorMessage4(cause)}`,
         super({ name: name73, message });
         this[_a83] = true;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker83);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker83);
       }
     };
     name83 = "AI_LoadSettingError";
@@ -212180,8 +212200,8 @@ Error message: ${getErrorMessage4(cause)}`,
         super({ name: name83, message });
         this[_a93] = true;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker93);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker93);
       }
     };
     name93 = "AI_NoContentGeneratedError";
@@ -212195,8 +212215,8 @@ Error message: ${getErrorMessage4(cause)}`,
         super({ name: name93, message });
         this[_a103] = true;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker103);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker103);
       }
     };
     name103 = "AI_NoSuchModelError";
@@ -212214,8 +212234,8 @@ Error message: ${getErrorMessage4(cause)}`,
         this.modelId = modelId;
         this.modelType = modelType;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker113);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker113);
       }
     };
     name113 = "AI_TooManyEmbeddingValuesForCallError";
@@ -212233,8 +212253,8 @@ Error message: ${getErrorMessage4(cause)}`,
         this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
         this.values = options.values;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker123);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker123);
       }
     };
     name123 = "AI_TypeValidationError";
@@ -212251,8 +212271,8 @@ Error message: ${getErrorMessage4(cause)}`,
         this[_a133] = true;
         this.value = value;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker133);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker133);
       }
       /**
        * Wraps an error into a TypeValidationError.
@@ -212283,8 +212303,8 @@ Error message: ${getErrorMessage4(cause)}`,
         this[_a143] = true;
         this.functionality = functionality;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker143);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker143);
       }
     };
   }
@@ -212337,20 +212357,20 @@ function convertUint8ArrayToBase643(array4) {
 function convertToBase642(value) {
   return value instanceof Uint8Array ? convertUint8ArrayToBase643(value) : value;
 }
-function isAbortError3(error74) {
-  return (error74 instanceof Error || error74 instanceof DOMException) && (error74.name === "AbortError" || error74.name === "ResponseAborted" || // Next.js
-  error74.name === "TimeoutError");
+function isAbortError3(error69) {
+  return (error69 instanceof Error || error69 instanceof DOMException) && (error69.name === "AbortError" || error69.name === "ResponseAborted" || // Next.js
+  error69.name === "TimeoutError");
 }
 function handleFetchError3({
-  error: error74,
+  error: error69,
   url: url4,
   requestBodyValues
 }) {
-  if (isAbortError3(error74)) {
-    return error74;
+  if (isAbortError3(error69)) {
+    return error69;
   }
-  if (error74 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES3.includes(error74.message.toLowerCase())) {
-    const cause = error74.cause;
+  if (error69 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES3.includes(error69.message.toLowerCase())) {
+    const cause = error69.cause;
     if (cause != null) {
       return new APICallError3({
         message: `Cannot connect to API: ${cause.message}`,
@@ -212362,7 +212382,7 @@ function handleFetchError3({
       });
     }
   }
-  return error74;
+  return error69;
 }
 function getRuntimeEnvironmentUserAgent3(globalThisAny = globalThis) {
   var _a212, _b27, _c;
@@ -213379,10 +213399,10 @@ async function safeValidateTypes3({
       error: TypeValidationError3.wrap({ value, cause: result.error }),
       rawValue: value
     };
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: TypeValidationError3.wrap({ value, cause: error74 }),
+      error: TypeValidationError3.wrap({ value, cause: error69 }),
       rawValue: value
     };
   }
@@ -213397,11 +213417,11 @@ async function parseJSON3({
       return value;
     }
     return validateTypes3({ value, schema });
-  } catch (error74) {
-    if (JSONParseError3.isInstance(error74) || TypeValidationError3.isInstance(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (JSONParseError3.isInstance(error69) || TypeValidationError3.isInstance(error69)) {
+      throw error69;
     }
-    throw new JSONParseError3({ text: text2, cause: error74 });
+    throw new JSONParseError3({ text: text2, cause: error69 });
   }
 }
 async function safeParseJSON3({
@@ -213414,10 +213434,10 @@ async function safeParseJSON3({
       return { success: true, value, rawValue: value };
     }
     return await safeValidateTypes3({ value, schema });
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: JSONParseError3.isInstance(error74) ? error74 : new JSONParseError3({ text: text2, cause: error74 }),
+      error: JSONParseError3.isInstance(error69) ? error69 : new JSONParseError3({ text: text2, cause: error69 }),
       rawValue: void 0
     };
   }
@@ -213560,8 +213580,8 @@ var init_dist17 = __esm({
         this.statusCode = statusCode;
         this.statusText = statusText;
       }
-      static isInstance(error74) {
-        return AISDKError3.hasMarker(error74, marker19);
+      static isInstance(error69) {
+        return AISDKError3.hasMarker(error69, marker19);
       }
     };
     createIdGenerator3 = ({
@@ -213984,13 +214004,13 @@ var init_dist17 = __esm({
               url: url4,
               requestBodyValues: body.values
             });
-          } catch (error74) {
-            if (isAbortError3(error74) || APICallError3.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError3(error69) || APICallError3.isInstance(error69)) {
+              throw error69;
             }
             throw new APICallError3({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -214005,23 +214025,23 @@ var init_dist17 = __esm({
             url: url4,
             requestBodyValues: body.values
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError3(error74) || APICallError3.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError3(error69) || APICallError3.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new APICallError3({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: body.values
           });
         }
-      } catch (error74) {
-        throw handleFetchError3({ error: error74, url: url4, requestBodyValues: body.values });
+      } catch (error69) {
+        throw handleFetchError3({ error: error69, url: url4, requestBodyValues: body.values });
       }
     };
     createJsonErrorResponseHandler3 = ({
@@ -217852,15 +217872,15 @@ var init_internal = __esm({
             result = await firstChunkReader.read();
           }
           if (((_b27 = result.value) == null ? void 0 : _b27.type) === "error") {
-            const error74 = result.value.error;
+            const error69 = result.value.error;
             throw new APICallError3({
-              message: error74.message,
+              message: error69.message,
               url: url4,
               requestBodyValues: body,
-              statusCode: error74.type === "overloaded_error" ? 529 : 500,
+              statusCode: error69.type === "overloaded_error" ? 529 : 500,
               responseHeaders,
-              responseBody: JSON.stringify(error74),
-              isRetryable: error74.type === "overloaded_error"
+              responseBody: JSON.stringify(error69),
+              isRetryable: error69.type === "overloaded_error"
             });
           }
         } finally {
@@ -218083,17 +218103,17 @@ var init_internal = __esm({
 });
 
 // node_modules/.pnpm/@ai-sdk+provider@3.0.2/node_modules/@ai-sdk/provider/dist/index.mjs
-function getErrorMessage5(error74) {
-  if (error74 == null) {
+function getErrorMessage5(error69) {
+  if (error69 == null) {
     return "unknown error";
   }
-  if (typeof error74 === "string") {
-    return error74;
+  if (typeof error69 === "string") {
+    return error69;
   }
-  if (error74 instanceof Error) {
-    return error74.message;
+  if (error69 instanceof Error) {
+    return error69.message;
   }
-  return JSON.stringify(error74);
+  return JSON.stringify(error69);
 }
 var marker20, symbol24, _a26, _b20, AISDKError4, name19, marker24, symbol25, _a27, _b24, APICallError4, name24, marker34, symbol34, _a34, _b34, EmptyResponseBodyError4, name34, marker44, symbol44, _a44, _b44, InvalidArgumentError4, name44, marker54, symbol54, _a54, _b54, InvalidPromptError4, name54, marker64, symbol64, _a64, _b64, InvalidResponseDataError4, name64, marker74, symbol74, _a74, _b74, JSONParseError4, name74, marker84, symbol84, _a84, _b84, LoadAPIKeyError4, name84, marker94, symbol94, _a94, _b94, LoadSettingError4, name94, marker104, symbol104, _a104, _b104, NoContentGeneratedError4, name104, marker114, symbol114, _a114, _b114, NoSuchModelError4, name114, marker124, symbol124, _a124, _b124, TooManyEmbeddingValuesForCallError4, name124, marker134, symbol134, _a134, _b134, TypeValidationError4, name134, marker144, symbol144, _a144, _b144, UnsupportedFunctionalityError4;
 var init_dist18 = __esm({
@@ -218125,12 +218145,12 @@ var init_dist18 = __esm({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is an AI SDK Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _AISDKError4.hasMarker(error74, marker20);
+      static isInstance(error69) {
+        return _AISDKError4.hasMarker(error69, marker20);
       }
-      static hasMarker(error74, marker153) {
+      static hasMarker(error69, marker153) {
         const markerSymbol = Symbol.for(marker153);
-        return error74 != null && typeof error74 === "object" && markerSymbol in error74 && typeof error74[markerSymbol] === "boolean" && error74[markerSymbol] === true;
+        return error69 != null && typeof error69 === "object" && markerSymbol in error69 && typeof error69[markerSymbol] === "boolean" && error69[markerSymbol] === true;
       }
     };
     name19 = "AI_APICallError";
@@ -218162,8 +218182,8 @@ var init_dist18 = __esm({
         this.isRetryable = isRetryable;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker24);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker24);
       }
     };
     name24 = "AI_EmptyResponseBodyError";
@@ -218175,8 +218195,8 @@ var init_dist18 = __esm({
         super({ name: name24, message });
         this[_a34] = true;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker34);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker34);
       }
     };
     name34 = "AI_InvalidArgumentError";
@@ -218192,8 +218212,8 @@ var init_dist18 = __esm({
         this[_a44] = true;
         this.argument = argument;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker44);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker44);
       }
     };
     name44 = "AI_InvalidPromptError";
@@ -218209,8 +218229,8 @@ var init_dist18 = __esm({
         this[_a54] = true;
         this.prompt = prompt;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker54);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker54);
       }
     };
     name54 = "AI_InvalidResponseDataError";
@@ -218225,8 +218245,8 @@ var init_dist18 = __esm({
         this[_a64] = true;
         this.data = data;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker64);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker64);
       }
     };
     name64 = "AI_JSONParseError";
@@ -218243,8 +218263,8 @@ Error message: ${getErrorMessage5(cause)}`,
         this[_a74] = true;
         this.text = text2;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker74);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker74);
       }
     };
     name74 = "AI_LoadAPIKeyError";
@@ -218256,8 +218276,8 @@ Error message: ${getErrorMessage5(cause)}`,
         super({ name: name74, message });
         this[_a84] = true;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker84);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker84);
       }
     };
     name84 = "AI_LoadSettingError";
@@ -218269,8 +218289,8 @@ Error message: ${getErrorMessage5(cause)}`,
         super({ name: name84, message });
         this[_a94] = true;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker94);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker94);
       }
     };
     name94 = "AI_NoContentGeneratedError";
@@ -218284,8 +218304,8 @@ Error message: ${getErrorMessage5(cause)}`,
         super({ name: name94, message });
         this[_a104] = true;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker104);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker104);
       }
     };
     name104 = "AI_NoSuchModelError";
@@ -218303,8 +218323,8 @@ Error message: ${getErrorMessage5(cause)}`,
         this.modelId = modelId;
         this.modelType = modelType;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker114);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker114);
       }
     };
     name114 = "AI_TooManyEmbeddingValuesForCallError";
@@ -218322,8 +218342,8 @@ Error message: ${getErrorMessage5(cause)}`,
         this.maxEmbeddingsPerCall = options.maxEmbeddingsPerCall;
         this.values = options.values;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker124);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker124);
       }
     };
     name124 = "AI_TypeValidationError";
@@ -218340,8 +218360,8 @@ Error message: ${getErrorMessage5(cause)}`,
         this[_a134] = true;
         this.value = value;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker134);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker134);
       }
       /**
        * Wraps an error into a TypeValidationError.
@@ -218372,8 +218392,8 @@ Error message: ${getErrorMessage5(cause)}`,
         this[_a144] = true;
         this.functionality = functionality;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker144);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker144);
       }
     };
   }
@@ -218402,20 +218422,20 @@ function convertUint8ArrayToBase644(array4) {
 function convertToBase643(value) {
   return value instanceof Uint8Array ? convertUint8ArrayToBase644(value) : value;
 }
-function isAbortError4(error74) {
-  return (error74 instanceof Error || error74 instanceof DOMException) && (error74.name === "AbortError" || error74.name === "ResponseAborted" || // Next.js
-  error74.name === "TimeoutError");
+function isAbortError4(error69) {
+  return (error69 instanceof Error || error69 instanceof DOMException) && (error69.name === "AbortError" || error69.name === "ResponseAborted" || // Next.js
+  error69.name === "TimeoutError");
 }
 function handleFetchError4({
-  error: error74,
+  error: error69,
   url: url4,
   requestBodyValues
 }) {
-  if (isAbortError4(error74)) {
-    return error74;
+  if (isAbortError4(error69)) {
+    return error69;
   }
-  if (error74 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES4.includes(error74.message.toLowerCase())) {
-    const cause = error74.cause;
+  if (error69 instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES4.includes(error69.message.toLowerCase())) {
+    const cause = error69.cause;
     if (cause != null) {
       return new APICallError4({
         message: `Cannot connect to API: ${cause.message}`,
@@ -218427,7 +218447,7 @@ function handleFetchError4({
       });
     }
   }
-  return error74;
+  return error69;
 }
 function getRuntimeEnvironmentUserAgent4(globalThisAny = globalThis) {
   var _a212, _b27, _c;
@@ -219464,10 +219484,10 @@ async function safeValidateTypes4({
       error: TypeValidationError4.wrap({ value, cause: result.error }),
       rawValue: value
     };
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: TypeValidationError4.wrap({ value, cause: error74 }),
+      error: TypeValidationError4.wrap({ value, cause: error69 }),
       rawValue: value
     };
   }
@@ -219482,11 +219502,11 @@ async function parseJSON4({
       return value;
     }
     return validateTypes4({ value, schema });
-  } catch (error74) {
-    if (JSONParseError4.isInstance(error74) || TypeValidationError4.isInstance(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (JSONParseError4.isInstance(error69) || TypeValidationError4.isInstance(error69)) {
+      throw error69;
     }
-    throw new JSONParseError4({ text: text2, cause: error74 });
+    throw new JSONParseError4({ text: text2, cause: error69 });
   }
 }
 async function safeParseJSON4({
@@ -219499,10 +219519,10 @@ async function safeParseJSON4({
       return { success: true, value, rawValue: value };
     }
     return await safeValidateTypes4({ value, schema });
-  } catch (error74) {
+  } catch (error69) {
     return {
       success: false,
-      error: JSONParseError4.isInstance(error74) ? error74 : new JSONParseError4({ text: text2, cause: error74 }),
+      error: JSONParseError4.isInstance(error69) ? error69 : new JSONParseError4({ text: text2, cause: error69 }),
       rawValue: void 0
     };
   }
@@ -219592,8 +219612,8 @@ var init_dist19 = __esm({
         this.statusCode = statusCode;
         this.statusText = statusText;
       }
-      static isInstance(error74) {
-        return AISDKError4.hasMarker(error74, marker21);
+      static isInstance(error69) {
+        return AISDKError4.hasMarker(error69, marker21);
       }
     };
     createIdGenerator4 = ({
@@ -220016,13 +220036,13 @@ var init_dist19 = __esm({
               url: url4,
               requestBodyValues: body.values
             });
-          } catch (error74) {
-            if (isAbortError4(error74) || APICallError4.isInstance(error74)) {
-              throw error74;
+          } catch (error69) {
+            if (isAbortError4(error69) || APICallError4.isInstance(error69)) {
+              throw error69;
             }
             throw new APICallError4({
               message: "Failed to process error response",
-              cause: error74,
+              cause: error69,
               statusCode: response.status,
               url: url4,
               responseHeaders,
@@ -220037,23 +220057,23 @@ var init_dist19 = __esm({
             url: url4,
             requestBodyValues: body.values
           });
-        } catch (error74) {
-          if (error74 instanceof Error) {
-            if (isAbortError4(error74) || APICallError4.isInstance(error74)) {
-              throw error74;
+        } catch (error69) {
+          if (error69 instanceof Error) {
+            if (isAbortError4(error69) || APICallError4.isInstance(error69)) {
+              throw error69;
             }
           }
           throw new APICallError4({
             message: "Failed to process successful response",
-            cause: error74,
+            cause: error69,
             statusCode: response.status,
             url: url4,
             responseHeaders,
             requestBodyValues: body.values
           });
         }
-      } catch (error74) {
-        throw handleFetchError4({ error: error74, url: url4, requestBodyValues: body.values });
+      } catch (error69) {
+        throw handleFetchError4({ error: error69, url: url4, requestBodyValues: body.values });
       }
     };
     createJsonErrorResponseHandler4 = ({
@@ -220462,7 +220482,7 @@ function createMinimax(options = {}) {
   const createLanguageModel = (modelId) => {
     return new MinimaxChatLanguageModel(modelId, {
       provider: `minimax.chat`,
-      url: ({ path: path40 }) => `${baseURL}${path40}`,
+      url: ({ path: path41 }) => `${baseURL}${path41}`,
       headers: getHeaders,
       fetch: options.fetch
     });
@@ -221862,14 +221882,14 @@ var require_decode = __commonJS({
 var require_JsonWebTokenError = __commonJS({
   "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/JsonWebTokenError.js"(exports2, module2) {
     "use strict";
-    var JsonWebTokenError = function(message, error74) {
+    var JsonWebTokenError = function(message, error69) {
       Error.call(this, message);
       if (Error.captureStackTrace) {
         Error.captureStackTrace(this, this.constructor);
       }
       this.name = "JsonWebTokenError";
       this.message = message;
-      if (error74) this.inner = error74;
+      if (error69) this.inner = error69;
     };
     JsonWebTokenError.prototype = Object.create(Error.prototype);
     JsonWebTokenError.prototype.constructor = JsonWebTokenError;
@@ -224767,8 +224787,8 @@ var require_sign2 = __commonJS({
       } else if (isObjectPayload) {
         try {
           validatePayload(payload);
-        } catch (error74) {
-          return failure(error74);
+        } catch (error69) {
+          return failure(error69);
         }
         if (!options.mutatePayload) {
           payload = Object.assign({}, payload);
@@ -224789,14 +224809,14 @@ var require_sign2 = __commonJS({
       }
       try {
         validateOptions(options);
-      } catch (error74) {
-        return failure(error74);
+      } catch (error69) {
+        return failure(error69);
       }
       if (!options.allowInvalidAsymmetricKeyTypes) {
         try {
           validateAsymmetricKey(header.alg, secretOrPrivateKey);
-        } catch (error74) {
-          return failure(error74);
+        } catch (error69) {
+          return failure(error69);
         }
       }
       const timestamp = payload.iat || Math.floor(Date.now() / 1e3);
@@ -225217,19 +225237,19 @@ var require_token_io = __commonJS({
       getUserDataDir: () => getUserDataDir
     });
     module2.exports = __toCommonJS2(token_io_exports);
-    var import_path40 = __toESM2(require("path"));
+    var import_path41 = __toESM2(require("path"));
     var import_fs24 = __toESM2(require("fs"));
     var import_os = __toESM2(require("os"));
     var import_token_error = require_token_error();
     function findRootDir() {
       try {
         let dir = process.cwd();
-        while (dir !== import_path40.default.dirname(dir)) {
-          const pkgPath = import_path40.default.join(dir, ".vercel");
+        while (dir !== import_path41.default.dirname(dir)) {
+          const pkgPath = import_path41.default.join(dir, ".vercel");
           if (import_fs24.default.existsSync(pkgPath)) {
             return dir;
           }
-          dir = import_path40.default.dirname(dir);
+          dir = import_path41.default.dirname(dir);
         }
       } catch (e) {
         throw new import_token_error.VercelOidcTokenError(
@@ -225244,9 +225264,9 @@ var require_token_io = __commonJS({
       }
       switch (import_os.default.platform()) {
         case "darwin":
-          return import_path40.default.join(import_os.default.homedir(), "Library/Application Support");
+          return import_path41.default.join(import_os.default.homedir(), "Library/Application Support");
         case "linux":
-          return import_path40.default.join(import_os.default.homedir(), ".local/share");
+          return import_path41.default.join(import_os.default.homedir(), ".local/share");
         case "win32":
           if (process.env.LOCALAPPDATA) {
             return process.env.LOCALAPPDATA;
@@ -225298,7 +225318,7 @@ var require_auth_config = __commonJS({
     });
     module2.exports = __toCommonJS2(auth_config_exports);
     var fs42 = __toESM2(require("fs"));
-    var path40 = __toESM2(require("path"));
+    var path41 = __toESM2(require("path"));
     var import_token_util = require_token_util();
     function getAuthConfigPath() {
       const dataDir = (0, import_token_util.getVercelDataDir)();
@@ -225307,7 +225327,7 @@ var require_auth_config = __commonJS({
           `Unable to find Vercel CLI data directory. Your platform: ${process.platform}. Supported: darwin, linux, win32.`
         );
       }
-      return path40.join(dataDir, "auth.json");
+      return path41.join(dataDir, "auth.json");
     }
     function readAuthConfig() {
       try {
@@ -225320,13 +225340,13 @@ var require_auth_config = __commonJS({
           return null;
         }
         return JSON.parse(content);
-      } catch (error74) {
+      } catch (error69) {
         return null;
       }
     }
     function writeAuthConfig(config3) {
       const authPath = getAuthConfigPath();
-      const authDir = path40.dirname(authPath);
+      const authDir = path41.dirname(authPath);
       if (!fs42.existsSync(authDir)) {
         fs42.mkdirSync(authDir, { mode: 504, recursive: true });
       }
@@ -225521,7 +225541,7 @@ var require_token_util = __commonJS({
       saveToken: () => saveToken
     });
     module2.exports = __toCommonJS2(token_util_exports);
-    var path40 = __toESM2(require("path"));
+    var path41 = __toESM2(require("path"));
     var fs42 = __toESM2(require("fs"));
     var import_token_error = require_token_error();
     var import_token_io = require_token_io();
@@ -225534,7 +225554,7 @@ var require_token_util = __commonJS({
       if (!dataDir) {
         return null;
       }
-      return path40.join(dataDir, vercelFolder);
+      return path41.join(dataDir, vercelFolder);
     }
     async function getVercelToken2(options) {
       const authConfig = (0, import_auth_config.readAuthConfig)();
@@ -225566,12 +225586,12 @@ var require_token_util = __commonJS({
         }
         (0, import_auth_config.writeAuthConfig)(updatedConfig);
         return updatedConfig.token;
-      } catch (error74) {
+      } catch (error69) {
         (0, import_auth_config.writeAuthConfig)({});
-        if (error74 instanceof import_auth_errors.AccessTokenMissingError || error74 instanceof import_auth_errors.RefreshAccessTokenFailedError) {
-          throw error74;
+        if (error69 instanceof import_auth_errors.AccessTokenMissingError || error69 instanceof import_auth_errors.RefreshAccessTokenFailedError) {
+          throw error69;
         }
-        throw new import_auth_errors.RefreshAccessTokenFailedError(error74);
+        throw new import_auth_errors.RefreshAccessTokenFailedError(error69);
       }
     }
     async function getVercelOidcToken3(authToken, projectId, teamId) {
@@ -225610,7 +225630,7 @@ var require_token_util = __commonJS({
           "Unable to find project root directory. Have you linked your project with `vc link?`"
         );
       }
-      const prjPath = path40.join(dir, ".vercel", "project.json");
+      const prjPath = path41.join(dir, ".vercel", "project.json");
       if (!fs42.existsSync(prjPath)) {
         throw new import_token_error.VercelOidcTokenError(
           "project.json not found, have you linked your project with `vc link?`"
@@ -225631,9 +225651,9 @@ var require_token_util = __commonJS({
           "Unable to find user data directory. Please reach out to Vercel support."
         );
       }
-      const tokenPath = path40.join(dir, "com.vercel.token", `${projectId}.json`);
+      const tokenPath = path41.join(dir, "com.vercel.token", `${projectId}.json`);
       const tokenJson = JSON.stringify(token);
-      fs42.mkdirSync(path40.dirname(tokenPath), { mode: 504, recursive: true });
+      fs42.mkdirSync(path41.dirname(tokenPath), { mode: 504, recursive: true });
       fs42.writeFileSync(tokenPath, tokenJson);
       fs42.chmodSync(tokenPath, 432);
       return;
@@ -225645,7 +225665,7 @@ var require_token_util = __commonJS({
           "Unable to find user data directory. Please reach out to Vercel support."
         );
       }
-      const tokenPath = path40.join(dir, "com.vercel.token", `${projectId}.json`);
+      const tokenPath = path41.join(dir, "com.vercel.token", `${projectId}.json`);
       if (!fs42.existsSync(tokenPath)) {
         return null;
       }
@@ -225769,8 +225789,8 @@ var require_get_vercel_oidc_token = __commonJS({
       let err;
       try {
         token = getVercelOidcTokenSync2();
-      } catch (error74) {
-        err = error74;
+      } catch (error69) {
+        err = error69;
       }
       try {
         const [{ getTokenPayload, isExpired }, { refreshToken }] = await Promise.all([
@@ -225781,16 +225801,16 @@ var require_get_vercel_oidc_token = __commonJS({
           await refreshToken(options);
           token = getVercelOidcTokenSync2();
         }
-      } catch (error74) {
+      } catch (error69) {
         let message = err instanceof Error ? err.message : "";
-        if (error74 instanceof Error) {
+        if (error69 instanceof Error) {
           message = `${message}
-${error74.message}`;
+${error69.message}`;
         }
         if (message) {
           throw new import_token_error.VercelOidcTokenError(message);
         }
-        throw error74;
+        throw error69;
       }
       return token;
     }
@@ -225924,24 +225944,24 @@ async function createGatewayErrorFromResponse({
       });
   }
 }
-function extractApiCallResponse(error74) {
-  if (error74.data !== void 0) {
-    return error74.data;
+function extractApiCallResponse(error69) {
+  if (error69.data !== void 0) {
+    return error69.data;
   }
-  if (error74.responseBody != null) {
+  if (error69.responseBody != null) {
     try {
-      return JSON.parse(error74.responseBody);
+      return JSON.parse(error69.responseBody);
     } catch (e) {
-      return error74.responseBody;
+      return error69.responseBody;
     }
   }
   return {};
 }
-function isTimeoutError(error74) {
-  if (!(error74 instanceof Error)) {
+function isTimeoutError(error69) {
+  if (!(error69 instanceof Error)) {
     return false;
   }
-  const errorCode = error74.code;
+  const errorCode = error69.code;
   if (typeof errorCode === "string") {
     const undiciTimeoutCodes = [
       "UND_ERR_HEADERS_TIMEOUT",
@@ -225952,37 +225972,37 @@ function isTimeoutError(error74) {
   }
   return false;
 }
-async function asGatewayError(error74, authMethod) {
+async function asGatewayError(error69, authMethod) {
   var _a96;
-  if (GatewayError.isInstance(error74)) {
-    return error74;
+  if (GatewayError.isInstance(error69)) {
+    return error69;
   }
-  if (isTimeoutError(error74)) {
+  if (isTimeoutError(error69)) {
     return GatewayTimeoutError.createTimeoutError({
-      originalMessage: error74 instanceof Error ? error74.message : "Unknown error",
-      cause: error74
+      originalMessage: error69 instanceof Error ? error69.message : "Unknown error",
+      cause: error69
     });
   }
-  if (APICallError.isInstance(error74)) {
-    if (error74.cause && isTimeoutError(error74.cause)) {
+  if (APICallError.isInstance(error69)) {
+    if (error69.cause && isTimeoutError(error69.cause)) {
       return GatewayTimeoutError.createTimeoutError({
-        originalMessage: error74.message,
-        cause: error74
+        originalMessage: error69.message,
+        cause: error69
       });
     }
     return await createGatewayErrorFromResponse({
-      response: extractApiCallResponse(error74),
-      statusCode: (_a96 = error74.statusCode) != null ? _a96 : 500,
+      response: extractApiCallResponse(error69),
+      statusCode: (_a96 = error69.statusCode) != null ? _a96 : 500,
       defaultMessage: "Gateway request failed",
-      cause: error74,
+      cause: error69,
       authMethod
     });
   }
   return await createGatewayErrorFromResponse({
     response: {},
     statusCode: 500,
-    defaultMessage: error74 instanceof Error ? `Gateway request failed: ${error74.message}` : "Unknown Gateway error",
-    cause: error74,
+    defaultMessage: error69 instanceof Error ? `Gateway request failed: ${error69.message}` : "Unknown Gateway error",
+    cause: error69,
     authMethod
   });
 }
@@ -226034,12 +226054,12 @@ function createGatewayProvider(options = {}) {
         },
         `ai-sdk/gateway/${VERSION13}`
       );
-    } catch (error74) {
+    } catch (error69) {
       throw GatewayAuthenticationError.createContextualError({
         apiKeyProvided: false,
         oidcTokenProvided: false,
         statusCode: 401,
-        cause: error74
+        cause: error69
       });
     }
   };
@@ -226092,9 +226112,9 @@ function createGatewayProvider(options = {}) {
       }).getAvailableModels().then((metadata) => {
         metadataCache = metadata;
         return metadata;
-      }).catch(async (error74) => {
+      }).catch(async (error69) => {
         throw await asGatewayError(
-          error74,
+          error69,
           await parseAuthMethod(await getHeaders())
         );
       });
@@ -226106,9 +226126,9 @@ function createGatewayProvider(options = {}) {
       baseURL,
       headers: getHeaders,
       fetch: options.fetch
-    }).getCredits().catch(async (error74) => {
+    }).getCredits().catch(async (error69) => {
       throw await asGatewayError(
-        error74,
+        error69,
         await parseAuthMethod(await getHeaders())
       );
     });
@@ -226118,9 +226138,9 @@ function createGatewayProvider(options = {}) {
       baseURL,
       headers: getHeaders,
       fetch: options.fetch
-    }).getSpendReport(params).catch(async (error74) => {
+    }).getSpendReport(params).catch(async (error69) => {
       throw await asGatewayError(
-        error74,
+        error69,
         await parseAuthMethod(await getHeaders())
       );
     });
@@ -226130,9 +226150,9 @@ function createGatewayProvider(options = {}) {
       baseURL,
       headers: getHeaders,
       fetch: options.fetch
-    }).getGenerationInfo(params).catch(async (error74) => {
+    }).getGenerationInfo(params).catch(async (error69) => {
       throw await asGatewayError(
-        error74,
+        error69,
         await parseAuthMethod(await getHeaders())
       );
     });
@@ -226276,11 +226296,11 @@ var init_dist21 = __esm({
        * @param {unknown} error - The error to check.
        * @returns {boolean} True if the error is a Gateway Error, false otherwise.
        */
-      static isInstance(error74) {
-        return _GatewayError.hasMarker(error74);
+      static isInstance(error69) {
+        return _GatewayError.hasMarker(error69);
       }
-      static hasMarker(error74) {
-        return typeof error74 === "object" && error74 !== null && symbol27 in error74 && error74[symbol27] === true;
+      static hasMarker(error69) {
+        return typeof error69 === "object" && error69 !== null && symbol27 in error69 && error69[symbol27] === true;
       }
     };
     name21 = "GatewayAuthenticationError";
@@ -226298,8 +226318,8 @@ var init_dist21 = __esm({
         this.name = name21;
         this.type = "authentication_error";
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol28 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol28 in error69;
       }
       /**
        * Creates a contextual error message when authentication fails
@@ -226358,8 +226378,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.name = name25;
         this.type = "invalid_request_error";
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol35 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol35 in error69;
       }
     };
     name35 = "GatewayRateLimitError";
@@ -226377,8 +226397,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.name = name35;
         this.type = "rate_limit_exceeded";
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol45 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol45 in error69;
       }
     };
     name45 = "GatewayModelNotFoundError";
@@ -226405,8 +226425,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.type = "model_not_found";
         this.modelId = modelId;
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol55 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol55 in error69;
       }
     };
     name55 = "GatewayInternalServerError";
@@ -226424,8 +226444,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.name = name55;
         this.type = "internal_server_error";
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol65 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol65 in error69;
       }
     };
     name65 = "GatewayResponseError";
@@ -226447,8 +226467,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.response = response;
         this.validationError = validationError;
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol75 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol75 in error69;
       }
     };
     gatewayErrorResponseSchema = lazySchema(
@@ -226479,8 +226499,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
         this.name = name75;
         this.type = "timeout_error";
       }
-      static isInstance(error74) {
-        return GatewayError.hasMarker(error74) && symbol85 in error74;
+      static isInstance(error69) {
+        return GatewayError.hasMarker(error69) && symbol85 in error69;
       }
       /**
        * Creates a helpful timeout error message with troubleshooting guidance
@@ -226532,8 +226552,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             fetch: this.config.fetch
           });
           return value;
-        } catch (error74) {
-          throw await asGatewayError(error74);
+        } catch (error69) {
+          throw await asGatewayError(error69);
         }
       }
       async getCredits() {
@@ -226552,8 +226572,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             fetch: this.config.fetch
           });
           return value;
-        } catch (error74) {
-          throw await asGatewayError(error74);
+        } catch (error69) {
+          throw await asGatewayError(error69);
         }
       }
     };
@@ -226648,8 +226668,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             fetch: this.config.fetch
           });
           return value;
-        } catch (error74) {
-          throw await asGatewayError(error74);
+        } catch (error69) {
+          throw await asGatewayError(error69);
         }
       }
     };
@@ -226722,8 +226742,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             fetch: this.config.fetch
           });
           return value;
-        } catch (error74) {
-          throw await asGatewayError(error74);
+        } catch (error69) {
+          throw await asGatewayError(error69);
         }
       }
     };
@@ -226834,8 +226854,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             response: { headers: responseHeaders, body: rawResponse },
             warnings
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       async doStream(options) {
@@ -226889,8 +226909,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             request: { body: args },
             response: { headers: responseHeaders }
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       isFilePart(part) {
@@ -226983,8 +227003,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             response: { headers: responseHeaders, body: rawValue },
             warnings: []
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       getUrl() {
@@ -227083,8 +227103,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
               }
             }
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       getUrl() {
@@ -227255,8 +227275,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
               headers: responseHeaders
             }
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       getUrl() {
@@ -227368,8 +227388,8 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
             response: { headers: responseHeaders, body: rawValue },
             warnings: []
           };
-        } catch (error74) {
-          throw await asGatewayError(error74, await parseAuthMethod(resolvedHeaders));
+        } catch (error69) {
+          throw await asGatewayError(error69, await parseAuthMethod(resolvedHeaders));
         }
       }
       getUrl() {
@@ -228683,7 +228703,7 @@ function splitDataUrl(dataUrl) {
       mediaType: header.split(";")[0].split(":")[1],
       base64Content
     };
-  } catch (error74) {
+  } catch (error69) {
     return {
       mediaType: void 0,
       base64Content: void 0
@@ -228700,7 +228720,7 @@ function convertToLanguageModelV3DataContent(content) {
   if (typeof content === "string") {
     try {
       content = new URL(content);
-    } catch (error74) {
+    } catch (error69) {
     }
   }
   if (content instanceof URL && content.protocol === "data:") {
@@ -229370,9 +229390,9 @@ async function standardizePrompt({
   }
   return { messages, system };
 }
-function wrapGatewayError(error74) {
-  if (!GatewayAuthenticationError.isInstance(error74))
-    return error74;
+function wrapGatewayError(error69) {
+  if (!GatewayAuthenticationError.isInstance(error69))
+    return error69;
   const isProductionEnv = (process == null ? void 0 : process.env.NODE_ENV) === "production";
   const moreInfoURL = "https://ai-sdk.dev/unauthenticated-ai-gateway";
   if (isProductionEnv) {
@@ -229478,27 +229498,27 @@ async function recordSpan({
           span.end();
         }
         return result;
-      } catch (error74) {
+      } catch (error69) {
         try {
-          recordErrorOnSpan(span, error74);
+          recordErrorOnSpan(span, error69);
         } finally {
           span.end();
         }
-        throw error74;
+        throw error69;
       }
     }
   );
 }
-function recordErrorOnSpan(span, error74) {
-  if (error74 instanceof Error) {
+function recordErrorOnSpan(span, error69) {
+  if (error69 instanceof Error) {
     span.recordException({
-      name: error74.name,
-      message: error74.message,
-      stack: error74.stack
+      name: error69.name,
+      message: error69.message,
+      stack: error69.stack
     });
     span.setStatus({
       code: SpanStatusCode.ERROR,
-      message: error74.message
+      message: error69.message
     });
   } else {
     span.setStatus({ code: SpanStatusCode.ERROR });
@@ -229708,10 +229728,10 @@ function mergeObjects(base, overrides) {
   return result;
 }
 function getRetryDelayInMs({
-  error: error74,
+  error: error69,
   exponentialBackoffDelay
 }) {
-  const headers = APICallError.isInstance(error74) ? error74.responseHeaders : APICallError.isInstance(error74.cause) ? error74.cause.responseHeaders : void 0;
+  const headers = APICallError.isInstance(error69) ? error69.responseHeaders : APICallError.isInstance(error69.cause) ? error69.cause.responseHeaders : void 0;
   if (!headers)
     return exponentialBackoffDelay;
   let ms;
@@ -229744,15 +229764,15 @@ async function _retryWithExponentialBackoff(f, {
 }, errors = []) {
   try {
     return await f();
-  } catch (error74) {
-    if (isAbortError(error74)) {
-      throw error74;
+  } catch (error69) {
+    if (isAbortError(error69)) {
+      throw error69;
     }
     if (maxRetries === 0) {
-      throw error74;
+      throw error69;
     }
-    const errorMessage = getErrorMessage2(error74);
-    const newErrors = [...errors, error74];
+    const errorMessage = getErrorMessage2(error69);
+    const newErrors = [...errors, error69];
     const tryNumber = newErrors.length;
     if (tryNumber > maxRetries) {
       throw new RetryError({
@@ -229761,10 +229781,10 @@ async function _retryWithExponentialBackoff(f, {
         errors: newErrors
       });
     }
-    if (error74 instanceof Error && (APICallError.isInstance(error74) && error74.isRetryable === true || GatewayError.isInstance(error74) && error74.isRetryable === true) && tryNumber <= maxRetries) {
+    if (error69 instanceof Error && (APICallError.isInstance(error69) && error69.isRetryable === true || GatewayError.isInstance(error69) && error69.isRetryable === true) && tryNumber <= maxRetries) {
       await delay(
         getRetryDelayInMs({
-          error: error74,
+          error: error69,
           exponentialBackoffDelay: delayInMs
         }),
         { abortSignal }
@@ -229781,7 +229801,7 @@ async function _retryWithExponentialBackoff(f, {
       );
     }
     if (tryNumber === 1) {
-      throw error74;
+      throw error69;
     }
     throw new RetryError({
       message: `Failed after ${tryNumber} attempts with non-retryable error: '${errorMessage}'`,
@@ -229969,24 +229989,24 @@ async function executeToolCall({
             output = part.output;
           }
         }
-      } catch (error74) {
+      } catch (error69) {
         const durationMs2 = now() - startTime;
         await notify({
           event: {
             ...baseCallbackEvent,
             success: false,
-            error: error74,
+            error: error69,
             durationMs: durationMs2
           },
           callbacks: onToolCallFinish
         });
-        recordErrorOnSpan(span, error74);
+        recordErrorOnSpan(span, error69);
         return {
           type: "tool-error",
           toolCallId,
           toolName,
           input,
-          error: error74,
+          error: error69,
           dynamic: tool22.type === "dynamic",
           ...toolCall.providerMetadata != null ? { providerMetadata: toolCall.providerMetadata } : {},
           ...toolCall.toolMetadata != null ? { toolMetadata: toolCall.toolMetadata } : {}
@@ -230407,9 +230427,9 @@ async function parseToolCall({
     }
     try {
       return await doParseToolCall({ toolCall, tools });
-    } catch (error74) {
-      if (repairToolCall == null || !(NoSuchToolError.isInstance(error74) || InvalidToolInputError.isInstance(error74))) {
-        throw error74;
+    } catch (error69) {
+      if (repairToolCall == null || !(NoSuchToolError.isInstance(error69) || InvalidToolInputError.isInstance(error69))) {
+        throw error69;
       }
       let repairedToolCall = null;
       try {
@@ -230422,20 +230442,20 @@ async function parseToolCall({
           },
           system,
           messages,
-          error: error74
+          error: error69
         });
       } catch (repairError) {
         throw new ToolCallRepairError({
           cause: repairError,
-          originalError: error74
+          originalError: error69
         });
       }
       if (repairedToolCall == null) {
-        throw error74;
+        throw error69;
       }
       return await doParseToolCall({ toolCall: repairedToolCall, tools });
     }
-  } catch (error74) {
+  } catch (error69) {
     const parsedInput = await safeParseJSON({ text: toolCall.input });
     const input = parsedInput.success ? parsedInput.value : toolCall.input;
     const tool22 = tools == null ? void 0 : tools[toolCall.toolName];
@@ -230446,7 +230466,7 @@ async function parseToolCall({
       input,
       dynamic: true,
       invalid: true,
-      error: error74,
+      error: error69,
       title: tool22 == null ? void 0 : tool22.title,
       providerExecuted: toolCall.providerExecuted,
       providerMetadata: toolCall.providerMetadata,
@@ -231324,8 +231344,8 @@ async function generateText({
         });
       }
     });
-  } catch (error74) {
-    throw wrapGatewayError(error74);
+  } catch (error69) {
+    throw wrapGatewayError(error69);
   }
 }
 async function executeTools({
@@ -231539,8 +231559,8 @@ function writeToServerResponse({
           });
         }
       }
-    } catch (error74) {
-      throw error74;
+    } catch (error69) {
+      throw error69;
     } finally {
       response.end();
     }
@@ -232248,8 +232268,8 @@ function handleUIMessageStreamFinish({
           structuredClone(state.message)
         ]
       });
-    } catch (error74) {
-      onError(error74);
+    } catch (error69) {
+      onError(error69);
     }
   };
   return processUIMessageStream({
@@ -232369,8 +232389,8 @@ async function consumeStream({
       if (done)
         break;
     }
-  } catch (error74) {
-    onError == null ? void 0 : onError(error74);
+  } catch (error69) {
+    onError == null ? void 0 : onError(error69);
   } finally {
     reader.releaseLock();
   }
@@ -232422,8 +232442,8 @@ function createStitchableStream() {
       } else {
         controller == null ? void 0 : controller.enqueue(value);
       }
-    } catch (error74) {
-      controller == null ? void 0 : controller.error(error74);
+    } catch (error69) {
+      controller == null ? void 0 : controller.error(error69);
       innerStreamReaders.shift();
       terminate();
     }
@@ -232634,18 +232654,18 @@ function runToolsTransformation({
                 }
               }).then((result) => {
                 toolResultsStreamController.enqueue(result);
-              }).catch((error74) => {
+              }).catch((error69) => {
                 toolResultsStreamController.enqueue({
                   type: "error",
-                  error: error74
+                  error: error69
                 });
               }).finally(() => {
                 outstandingToolResults.delete(toolExecutionId);
                 attemptClose();
               });
             }
-          } catch (error74) {
-            toolResultsStreamController.enqueue({ type: "error", error: error74 });
+          } catch (error69) {
+            toolResultsStreamController.enqueue({ type: "error", error: error69 });
           }
           break;
         }
@@ -232741,8 +232761,8 @@ function streamText({
   experimental_download: download2,
   includeRawChunks = false,
   onChunk,
-  onError = ({ error: error74 }) => {
-    console.error(error74);
+  onError = ({ error: error69 }) => {
+    console.error(error69);
   },
   onFinish,
   onAbort,
@@ -233127,8 +233147,8 @@ var init_dist22 = __esm({
         this.parameter = parameter;
         this.value = value;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker27);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker27);
       }
     };
     _a30 = symbol29;
@@ -233148,8 +233168,8 @@ var init_dist22 = __esm({
         this[_a36] = true;
         this.approvalId = approvalId;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker36);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker36);
       }
     };
     _a36 = symbol36;
@@ -233168,8 +233188,8 @@ var init_dist22 = __esm({
         this.toolInput = toolInput;
         this.toolName = toolName;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker46);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker46);
       }
     };
     _a46 = symbol46;
@@ -233189,8 +233209,8 @@ var init_dist22 = __esm({
         this.toolCallId = toolCallId;
         this.approvalId = approvalId;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker56);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker56);
       }
     };
     _a56 = symbol56;
@@ -233208,8 +233228,8 @@ var init_dist22 = __esm({
         this[_a66] = true;
         this.toolCallIds = toolCallIds;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker66);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker66);
       }
     };
     _a66 = symbol66;
@@ -233236,8 +233256,8 @@ var init_dist22 = __esm({
         this.usage = usage;
         this.finishReason = finishReason;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker86);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker86);
       }
     };
     _a86 = symbol86;
@@ -233253,8 +233273,8 @@ var init_dist22 = __esm({
         super({ name: name95, message, cause });
         this[_a95] = true;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker95);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker95);
       }
     };
     _a95 = symbol95;
@@ -233284,8 +233304,8 @@ var init_dist22 = __esm({
         this.toolName = toolName;
         this.availableTools = availableTools;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker135);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker135);
       }
     };
     _a135 = symbol135;
@@ -233302,8 +233322,8 @@ var init_dist22 = __esm({
         this[_a145] = true;
         this.originalError = originalError;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker145);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker145);
       }
     };
     _a145 = symbol145;
@@ -233332,8 +233352,8 @@ var init_dist22 = __esm({
         this.chunkType = chunkType;
         this.chunkId = chunkId;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker152);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker152);
       }
     };
     _a152 = symbol152;
@@ -233353,8 +233373,8 @@ var init_dist22 = __esm({
         this[_a172] = true;
         this.role = role;
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker172);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker172);
       }
     };
     _a172 = symbol172;
@@ -233377,8 +233397,8 @@ var init_dist22 = __esm({
         this.errors = errors;
         this.lastError = errors[errors.length - 1];
       }
-      static isInstance(error74) {
-        return AISDKError.hasMarker(error74, marker192);
+      static isInstance(error69) {
+        return AISDKError.hasMarker(error69, marker192);
       }
     };
     _a192 = symbol192;
@@ -233535,11 +233555,11 @@ var init_dist22 = __esm({
           data,
           mediaType: (_a212 = response.headers.get("content-type")) != null ? _a212 : void 0
         };
-      } catch (error74) {
-        if (DownloadError.isInstance(error74)) {
-          throw error74;
+      } catch (error69) {
+        if (DownloadError.isInstance(error69)) {
+          throw error69;
         }
-        throw new DownloadError({ url: urlText, cause: error74 });
+        throw new DownloadError({ url: urlText, cause: error69 });
       }
     };
     createDefaultDownloadFunction = (download2 = download) => (requestedDownloads) => Promise.all(
@@ -234744,13 +234764,13 @@ var init_dist22 = __esm({
             var _a212, _b27, _c, _d, _e, _f, _g;
             try {
               if (recordedSteps.length === 0) {
-                const error74 = (abortSignal == null ? void 0 : abortSignal.aborted) ? abortSignal.reason : new NoOutputGeneratedError({
+                const error69 = (abortSignal == null ? void 0 : abortSignal.aborted) ? abortSignal.reason : new NoOutputGeneratedError({
                   message: "No output generated. Check the stream for errors."
                 });
-                self2._finishReason.reject(error74);
-                self2._rawFinishReason.reject(error74);
-                self2._totalUsage.reject(error74);
-                self2._steps.reject(error74);
+                self2._finishReason.reject(error69);
+                self2._rawFinishReason.reject(error69);
+                self2._totalUsage.reject(error69);
+                self2._steps.reject(error69);
                 return;
               }
               const finishReason = recordedFinishReason != null ? recordedFinishReason : "other";
@@ -234825,8 +234845,8 @@ var init_dist22 = __esm({
                   }
                 })
               );
-            } catch (error74) {
-              controller.error(error74);
+            } catch (error69) {
+              controller.error(error69);
             } finally {
               rootSpan.end();
             }
@@ -234863,11 +234883,11 @@ var init_dist22 = __esm({
                 return;
               }
               controller.enqueue(value);
-            } catch (error74) {
-              if (isAbortError(error74) && (abortSignal == null ? void 0 : abortSignal.aborted)) {
+            } catch (error69) {
+              if (isAbortError(error69) && (abortSignal == null ? void 0 : abortSignal.aborted)) {
                 abort();
               } else {
-                controller.error(error74);
+                controller.error(error69);
               }
             }
           },
@@ -235451,7 +235471,7 @@ var init_dist22 = __esm({
                               }
                             })
                           );
-                        } catch (error74) {
+                        } catch (error69) {
                         }
                         controller.enqueue({
                           type: "finish-step",
@@ -235487,7 +235507,7 @@ var init_dist22 = __esm({
                               }
                             })
                           );
-                        } catch (error74) {
+                        } catch (error69) {
                         } finally {
                           doStreamSpan.end();
                         }
@@ -235544,10 +235564,10 @@ var init_dist22 = __esm({
                               responseMessages,
                               usage: combinedUsage
                             });
-                          } catch (error74) {
+                          } catch (error69) {
                             controller.enqueue({
                               type: "error",
-                              error: error74
+                              error: error69
                             });
                             self2.closeStream();
                           }
@@ -235575,11 +235595,11 @@ var init_dist22 = __esm({
               usage: createNullLanguageModelUsage()
             });
           }
-        }).catch((error74) => {
+        }).catch((error69) => {
           self2.addStream(
             new ReadableStream({
               start(controller) {
-                controller.enqueue({ type: "error", error: error74 });
+                controller.enqueue({ type: "error", error: error69 });
                 controller.close();
               }
             })
@@ -235701,8 +235721,8 @@ var init_dist22 = __esm({
             stream: this.fullStream,
             onError: options == null ? void 0 : options.onError
           });
-        } catch (error74) {
-          (_a212 = options == null ? void 0 : options.onError) == null ? void 0 : _a212.call(options, error74);
+        } catch (error69) {
+          (_a212 = options == null ? void 0 : options.onError) == null ? void 0 : _a212.call(options, error69);
         }
       }
       get experimental_partialOutputStream() {
@@ -236652,17 +236672,17 @@ var init_dist23 = __esm({
               raw_response: result.response?.body ? JSON.stringify(result.response.body) : null
             });
             return result;
-          } catch (error74) {
+          } catch (error69) {
             const durationMs = Date.now() - startTime;
             await updateStepResult(stepId, {
               duration_ms: durationMs,
               output: null,
               usage: null,
-              error: error74 instanceof Error ? error74.message : String(error74),
+              error: error69 instanceof Error ? error69.message : String(error69),
               raw_request: null,
               raw_response: null
             });
-            throw error74;
+            throw error69;
           }
         },
         wrapStream: async ({ doStream, params, model }) => {
@@ -236799,19 +236819,19 @@ var init_dist23 = __esm({
               response,
               ...rest
             };
-          } catch (error74) {
+          } catch (error69) {
             activeSteps.delete(stepId);
             const durationMs = Date.now() - startTime;
             await updateStepResult(stepId, {
               duration_ms: durationMs,
               output: null,
               usage: null,
-              error: error74 instanceof Error ? error74.message : String(error74),
+              error: error69 instanceof Error ? error69.message : String(error69),
               raw_request: null,
               raw_response: null,
               raw_chunks: null
             });
-            throw error74;
+            throw error69;
           }
         }
       };
@@ -236836,6 +236856,9 @@ function writeCode(id, tsCode) {
   import_fs5.default.writeFileSync(import_path8.default.join(rootDir, `${id}.ts`), tsCode);
 }
 function getCode(id) {
+  if (!isEletron()) {
+    return id === INTERNAL_ROUTER_VENDOR_ID ? subrouterVendorCode() : bundledVendorCode[`${id}.ts`] ?? "";
+  }
   const rootDir = utils_default.getPath("vendor");
   const targetFile = import_path8.default.join(rootDir, `${id}.ts`);
   if (!import_fs5.default.existsSync(targetFile)) return "";
@@ -236861,7 +236884,7 @@ function getVendor(id) {
   const vendorData2 = utils_default.vm(jsCode);
   return vendorData2.vendor;
 }
-var import_sucrase2, import_fs5, import_path8;
+var import_sucrase2, import_fs5, import_path8, bundledVendorCode;
 var init_vendor2 = __esm({
   "src/utils/vendor.ts"() {
     "use strict";
@@ -236870,6 +236893,29 @@ var init_vendor2 = __esm({
     import_path8 = __toESM(require("path"));
     init_utils3();
     init_userConfig();
+    init_getPath();
+    init_subrouter();
+    init_vendorVisibility();
+    init_vendor();
+    bundledVendorCode = vendor_default;
+  }
+});
+
+// src/utils/sessionSigning.ts
+async function getSessionSigningKey() {
+  if (!isEletron()) return hostedSecret;
+  const setting = await db_default("o_setting").where("key", "tokenKey").select("value").first();
+  return setting?.value || void 0;
+}
+var import_node_crypto3, configuredSecret, hostedSecret;
+var init_sessionSigning = __esm({
+  "src/utils/sessionSigning.ts"() {
+    "use strict";
+    import_node_crypto3 = require("node:crypto");
+    init_db();
+    init_getPath();
+    configuredSecret = process.env.TOONFLOW_SESSION_SECRET;
+    hostedSecret = configuredSecret && configuredSecret.length >= 32 ? configuredSecret : (0, import_node_crypto3.randomBytes)(32).toString("hex");
   }
 });
 
@@ -236884,6 +236930,7 @@ __export(subrouter_exports, {
   loginWithDefaultSubrouterProviders: () => loginWithDefaultSubrouterProviders,
   refreshStoredModels: () => refreshStoredModels,
   selectSubrouterModel: () => selectSubrouterModel,
+  subrouterVendorCode: () => subrouterVendorCode,
   toPublicSubrouterAccount: () => toPublicSubrouterAccount
 });
 function toPublicSubrouterAccount(account) {
@@ -236962,6 +237009,7 @@ function getErrorMessage6(err) {
 function getAxios(baseUrl, headers = {}, timeout = 3e4) {
   return axios_default.create({
     baseURL: apiBase(baseUrl),
+    maxRedirects: isEletron() ? void 0 : 0,
     timeout,
     headers,
     validateStatus: (status) => status >= 200 && status < 300
@@ -237022,12 +237070,20 @@ function getEnvLoginProviders() {
   providers.push({ provider: "subrouterai", baseUrl: process.env.TOONFLOW_SUBROUTERAI_BASE_URL || process.env.SUBROUTERAI_BASE_URL });
   return normalizeLoginProviders(providers);
 }
+function configuredSubrouterLoginProviders() {
+  return normalizeLoginProviders([
+    ...subrouterAIOnly(getEnvLoginProviders()),
+    { provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL }
+  ]);
+}
 async function getDefaultSubrouterLoginProviders() {
-  const providers = [...subrouterAIOnly(getEnvLoginProviders())];
+  if (!isEletron()) return configuredSubrouterLoginProviders();
   const setting = await db_default("o_setting").where("key", SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY).first();
-  providers.push(...subrouterAIOnly(parseLoginProviders(setting?.value)));
-  providers.push({ provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL });
-  return normalizeLoginProviders(providers);
+  return normalizeLoginProviders([
+    ...subrouterAIOnly(getEnvLoginProviders()),
+    ...subrouterAIOnly(parseLoginProviders(setting?.value)),
+    { provider: "subrouterai", baseUrl: INTERNAL_SUBROUTER_BASE_URL }
+  ]);
 }
 function extractItems(data) {
   const candidates = [
@@ -237219,10 +237275,8 @@ async function fetchSubrouterAIModels(account) {
 }
 async function fetchGatewayModels(baseUrl, apiKey) {
   if (!apiKey) return [];
-  const res = await axios_default.get(`${gatewayBase(baseUrl)}/models`, {
-    timeout: 3e4,
-    headers: { Authorization: bearer(apiKey) }
-  });
+  const client = getAxios(baseUrl, { Authorization: bearer(apiKey) });
+  const res = await client.get(`${gatewayBase(baseUrl)}/models`);
   return normalizeModels(extractItems(res.data).map((item) => ({ id: item.id || item.model || item.name, category: item.category || item.type })));
 }
 async function fetchSub2APIModels(account) {
@@ -237379,6 +237433,12 @@ const isMediaPayload = (value: string): boolean => {
 };
 const mediaToBase64 = async (value: string): Promise<string> =>
   value.startsWith("http://") || value.startsWith("https://") ? await urlToBase64(value) : value;
+const downloadMedia = async (value: string): Promise<string> => {
+  if (!value.startsWith("http://") && !value.startsWith("https://")) return value;
+  const base = baseUrls().find((candidate) => value.startsWith(candidate + "/"));
+  if (base) return await requestBinary(value.slice(base.length));
+  return await urlToBase64(value);
+};
 const describeRequestError = (err: any): string => {
   const status = err?.response?.status;
   const code = err?.code || err?.cause?.code;
@@ -237508,10 +237568,11 @@ const pickError = (data: any): string | undefined =>
   data?.output?.error?.message ||
   data?.output?.error;
 
-const openAIVideoSeconds = (duration: unknown): string => {
+const openAIVideoSeconds = (duration: unknown, modelName: string): string => {
   const requested = Number(duration);
   const safe = Number.isFinite(requested) ? requested : 4;
-  return String([4, 8, 12].reduce((best, item) => Math.abs(item - safe) < Math.abs(best - safe) ? item : best, 4));
+  const allowed = /grok/i.test(modelName) ? [6, 10, 15] : [4, 8, 12];
+  return String(allowed.reduce((best, item) => Math.abs(item - safe) < Math.abs(best - safe) ? item : best, allowed[0]));
 };
 
 const openAIVideoSize = (resolution: unknown, aspectRatio: unknown): string => {
@@ -237530,8 +237591,9 @@ const imageRequest = async (config: ImageConfig, model: ImageModel): Promise<str
   const body: any = {
     model: model.modelName,
     prompt: config.prompt,
-    response_format: "url",
+    n: 1,
     size: config.size === "1K" ? "1024x1024" : config.size === "2K" ? "2048x2048" : "4096x4096",
+    response_format: "b64_json",
   };
   const refs = (config.referenceList || []).map((r) => r.base64).filter(Boolean);
   if (refs.length > 0) body.image = refs.length === 1 ? refs[0] : refs;
@@ -237549,7 +237611,7 @@ const videoRequest = async (config: VideoConfig, model: VideoModel): Promise<str
   const body: any = {
     model: model.modelName,
     prompt: config.prompt,
-    seconds: openAIVideoSeconds(config.duration),
+    seconds: openAIVideoSeconds(config.duration, model.modelName),
     size: openAIVideoSize(config.resolution, config.aspectRatio),
   };
   if (imageRefs.length > 0) body.input_reference = { image_url: imageRefs[0] };
@@ -237566,7 +237628,7 @@ const videoRequest = async (config: VideoConfig, model: VideoModel): Promise<str
     endpoint: "/videos",
     keys: data && typeof data === "object" ? Object.keys(data).slice(0, 20) : typeof data,
   });
-  if (!taskId && direct) return await mediaToBase64(direct);
+  if (!taskId && direct) return await downloadMedia(direct);
   if (!taskId) throw new Error("\u89C6\u9891\u4EFB\u52A1\u521B\u5EFA\u5931\u8D25\uFF1A\u672A\u8FD4\u56DE\u4EFB\u52A1 ID");
   const res = await pollTask(async () => {
     const queryData = await requestJson("/videos/" + taskId, "GET").catch((err: any) => {
@@ -237595,7 +237657,7 @@ const videoRequest = async (config: VideoConfig, model: VideoModel): Promise<str
   }, 10000, 1800000);
   if (res.error) throw new Error(res.error);
   if (!res.data) throw new Error("\u89C6\u9891\u751F\u6210\u5931\u8D25\uFF1A\u672A\u8FD4\u56DE\u89C6\u9891\u5730\u5740");
-  return await mediaToBase64(res.data);
+  return await downloadMedia(res.data);
 };
 
 const ttsRequest = async (config: TTSConfig, model: TTSModel): Promise<string> => "";
@@ -237613,8 +237675,9 @@ async function ensureSubrouterVendor() {
   if (!existing) {
     await db_default("o_vendorConfig").insert({ id: SUBROUTER_VENDOR_ID, inputValues: "{}", models: "[]", enable: 0 });
   }
+  if (!isEletron()) return;
   const code = getCode(SUBROUTER_VENDOR_ID);
-  const isAutoSubrouterVendor = !code || code.includes("\u6A21\u578B\u670D\u52A1") || code.includes("\u6A21\u578B\u670D\u52A1");
+  const isAutoSubrouterVendor = !code || code.includes('author: "ToonFlow"');
   const versionMatch = code.match(/version:\s*["']([^"']+)["']/);
   const currentVersion = versionMatch ? Number.parseFloat(versionMatch[1]) : 0;
   if (isAutoSubrouterVendor && (!code || !Number.isFinite(currentVersion) || currentVersion < Number.parseFloat(SUBROUTER_VENDOR_VERSION))) {
@@ -237657,7 +237720,14 @@ async function getStoredSubrouterAccount(userId, provider, baseUrl) {
 }
 async function authenticateSubrouter(options) {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
-  return options.provider === "subrouterai" ? await loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs) : await loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
+  if (isEletron()) {
+    return options.provider === "subrouterai" ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs) : loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
+  }
+  const trusted = configuredSubrouterLoginProviders().find((source) => source.provider === options.provider && apiBase(source.baseUrl) === apiBase(baseUrl));
+  if (!trusted) throw new Error("\u6258\u7BA1\u7248\u4EC5\u652F\u6301\u5E73\u53F0\u914D\u7F6E\u7684\u6A21\u578B\u8D26\u53F7\u767B\u5F55");
+  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs);
+  if (!/^[1-9]\d*$/.test(login.externalUserId ?? "")) throw new Error("\u6A21\u578B\u8D26\u53F7\u767B\u5F55\u672A\u8FD4\u56DE\u6709\u6548\u7684\u7528\u6237 ID");
+  return login;
 }
 async function prepareSubrouterLogin(login, fallbackUsername, fallbackPassword) {
   await ensureSubrouterVendor();
@@ -237677,9 +237747,9 @@ async function prepareSubrouterLogin(login, fallbackUsername, fallbackPassword) 
     enable: 1
   });
   const defaultTextModel = await autoSelectDefaultTextAgentModels(localUser.id, models);
-  const tokenData = await db_default("o_setting").where("key", "tokenKey").first();
-  if (!tokenData?.value) throw new Error("\u672A\u627E\u5230 ToonFlow tokenKey");
-  const token = signToken({ id: localUser.id, name: localUser.name }, "180Days", tokenData.value);
+  const tokenKey = await getSessionSigningKey();
+  if (!tokenKey) throw new Error("\u672A\u627E\u5230 ToonFlow tokenKey");
+  const token = signToken({ id: localUser.id, name: localUser.name }, "180Days", tokenKey);
   return {
     token: `Bearer ${token}`,
     toonflowUser: localUser,
@@ -237715,7 +237785,7 @@ async function ensureLocalUser(name28, fallbackPassword) {
   if (existing?.id) return { id: existing.id, name: existing.name || name28 };
   const max = await db_default("o_user").max("id as maxId").first();
   const id = Math.max(Number(max?.maxId || 0) + 1, Date.now());
-  await db_default("o_user").insert({ id, name: name28, password: fallbackPassword });
+  await db_default("o_user").insert({ id, name: name28, password: isEletron() ? fallbackPassword : null });
   return { id, name: name28 };
 }
 async function refreshStoredModels(userId, provider, baseUrl) {
@@ -237778,9 +237848,11 @@ var init_subrouter = __esm({
     import_jsonwebtoken2 = __toESM(require_jsonwebtoken());
     init_db();
     init_vendor2();
+    init_getPath();
+    init_sessionSigning();
     init_userConfig();
     SUBROUTER_VENDOR_ID = "subrouter";
-    SUBROUTER_VENDOR_VERSION = "1.7";
+    SUBROUTER_VENDOR_VERSION = "2.0";
     AUTO_KEY_PREFIX = "toonflow-auto";
     INTERNAL_SUBROUTER_BASE_URL = "http://subrouter.railway.internal:8080";
     SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY = "subrouterLoginProviders";
@@ -237975,7 +238047,7 @@ async function normalizeMediaResult(value, mediaType) {
   return result.startsWith("http") ? await urlToBase642(result) : result;
 }
 function referenceList2imageBase642(id, input) {
-  const version3 = utils_default.vendor.getVendor(id).version;
+  const version3 = utils_default.vendor.getVendor(toInternalVendorId(id)).version;
   if (!version3 || isNaN(parseFloat(version3)) || parseFloat(version3) < 2) {
     input.imageBase64 = input.referenceList.map((item) => item.base64);
     return input;
@@ -238061,21 +238133,21 @@ var init_ai = __esm({
       }
       async run(input, taskRecord2) {
         const modelName = await resolveModelName(this.key);
-        const exec2 = async (mn) => {
+        const exec = async (mn) => {
           const fn = await getVendorTemplateFn("imageRequest", mn);
           await referenceList2imageBase642(mn.split(/:(.+)/)[0], input);
           this.result = await normalizeMediaResult(await fn(input), "\u56FE\u7247");
           return this;
         };
         if (taskRecord2) {
-          await withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec2);
+          await withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec);
           return this;
         }
-        await exec2(modelName);
+        await exec(modelName);
         return this;
       }
-      async save(path40) {
-        await utils_default.oss.writeFile(path40, this.result);
+      async save(path41) {
+        await utils_default.oss.writeFile(path41, this.result);
         return this;
       }
     };
@@ -238088,24 +238160,24 @@ var init_ai = __esm({
       async run(input, taskRecord2) {
         const modelName = await resolveModelName(this.key);
         try {
-          const exec2 = async (mn) => {
+          const exec = async (mn) => {
             const fn = await getVendorTemplateFn("videoRequest", mn);
             await referenceList2imageBase642(mn.split(/:(.+)/)[0], input);
             this.result = await normalizeMediaResult(await fn(input), "\u89C6\u9891");
           };
           if (taskRecord2) {
-            await withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec2);
+            await withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec);
             return this;
           }
-          await exec2(modelName);
+          await exec(modelName);
           return this;
         } catch (e) {
           throw e;
         }
       }
-      async save(path40) {
+      async save(path41) {
         console.log("%c Line:327 \u{1F370}", "background:#42b983");
-        await utils_default.oss.writeFile(path40, this.result);
+        await utils_default.oss.writeFile(path41, this.result);
         console.log("%c Line:328 \u{1F347}", "background:#7f2b82");
         return this;
       }
@@ -238118,7 +238190,7 @@ var init_ai = __esm({
       }
       async run(input, taskRecord2) {
         const modelName = await resolveModelName(this.key);
-        const exec2 = async (mn) => {
+        const exec = async (mn) => {
           try {
             const fn = await getVendorTemplateFn("ttsRequest", mn);
             await referenceList2imageBase642(mn.split(/:(.+)/)[0], input);
@@ -238128,12 +238200,12 @@ var init_ai = __esm({
           }
         };
         if (taskRecord2) {
-          return withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec2);
+          return withTaskRecord(this.key, taskRecord2.taskClass, taskRecord2.describe, taskRecord2.relatedObjects, taskRecord2.projectId, exec);
         }
-        return await exec2(modelName);
+        return await exec(modelName);
       }
-      async save(path40) {
-        await utils_default.oss.writeFile(path40, this.result);
+      async save(path41) {
+        await utils_default.oss.writeFile(path41, this.result);
         return this;
       }
     };
@@ -239690,11 +239762,11 @@ var require_lodash8 = __commonJS({
             return isFunction4(object4[key]);
           });
         }
-        function baseGet2(object4, path40) {
-          path40 = castPath2(path40, object4);
-          var index = 0, length = path40.length;
+        function baseGet2(object4, path41) {
+          path41 = castPath2(path41, object4);
+          var index = 0, length = path41.length;
           while (object4 != null && index < length) {
-            object4 = object4[toKey2(path40[index++])];
+            object4 = object4[toKey2(path41[index++])];
           }
           return index && index == length ? object4 : undefined2;
         }
@@ -239758,10 +239830,10 @@ var require_lodash8 = __commonJS({
           });
           return accumulator;
         }
-        function baseInvoke(object4, path40, args) {
-          path40 = castPath2(path40, object4);
-          object4 = parent(object4, path40);
-          var func = object4 == null ? object4 : object4[toKey2(last(path40))];
+        function baseInvoke(object4, path41, args) {
+          path41 = castPath2(path41, object4);
+          object4 = parent(object4, path41);
+          var func = object4 == null ? object4 : object4[toKey2(last(path41))];
           return func == null ? undefined2 : apply(func, object4, args);
         }
         function baseIsArguments2(value) {
@@ -239917,13 +239989,13 @@ var require_lodash8 = __commonJS({
             return object4 === source || baseIsMatch2(object4, source, matchData);
           };
         }
-        function baseMatchesProperty2(path40, srcValue) {
-          if (isKey2(path40) && isStrictComparable2(srcValue)) {
-            return matchesStrictComparable2(toKey2(path40), srcValue);
+        function baseMatchesProperty2(path41, srcValue) {
+          if (isKey2(path41) && isStrictComparable2(srcValue)) {
+            return matchesStrictComparable2(toKey2(path41), srcValue);
           }
           return function(object4) {
-            var objValue = get2(object4, path40);
-            return objValue === undefined2 && objValue === srcValue ? hasIn2(object4, path40) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
+            var objValue = get2(object4, path41);
+            return objValue === undefined2 && objValue === srcValue ? hasIn2(object4, path41) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG7 | COMPARE_UNORDERED_FLAG5);
           };
         }
         function baseMerge(object4, source, srcIndex, customizer, stack) {
@@ -240020,23 +240092,23 @@ var require_lodash8 = __commonJS({
           });
         }
         function basePick(object4, paths) {
-          return basePickBy(object4, paths, function(value, path40) {
-            return hasIn2(object4, path40);
+          return basePickBy(object4, paths, function(value, path41) {
+            return hasIn2(object4, path41);
           });
         }
         function basePickBy(object4, paths, predicate) {
           var index = -1, length = paths.length, result2 = {};
           while (++index < length) {
-            var path40 = paths[index], value = baseGet2(object4, path40);
-            if (predicate(value, path40)) {
-              baseSet(result2, castPath2(path40, object4), value);
+            var path41 = paths[index], value = baseGet2(object4, path41);
+            if (predicate(value, path41)) {
+              baseSet(result2, castPath2(path41, object4), value);
             }
           }
           return result2;
         }
-        function basePropertyDeep2(path40) {
+        function basePropertyDeep2(path41) {
           return function(object4) {
-            return baseGet2(object4, path40);
+            return baseGet2(object4, path41);
           };
         }
         function basePullAll(array4, values2, iteratee2, comparator) {
@@ -240110,14 +240182,14 @@ var require_lodash8 = __commonJS({
           var array4 = values(collection);
           return shuffleSelf(array4, baseClamp(n, 0, array4.length));
         }
-        function baseSet(object4, path40, value, customizer) {
+        function baseSet(object4, path41, value, customizer) {
           if (!isObject5(object4)) {
             return object4;
           }
-          path40 = castPath2(path40, object4);
-          var index = -1, length = path40.length, lastIndex = length - 1, nested = object4;
+          path41 = castPath2(path41, object4);
+          var index = -1, length = path41.length, lastIndex = length - 1, nested = object4;
           while (nested != null && ++index < length) {
-            var key = toKey2(path40[index]), newValue = value;
+            var key = toKey2(path41[index]), newValue = value;
             if (key === "__proto__" || key === "constructor" || key === "prototype") {
               return object4;
             }
@@ -240125,7 +240197,7 @@ var require_lodash8 = __commonJS({
               var objValue = nested[key];
               newValue = customizer ? customizer(objValue, key, nested) : undefined2;
               if (newValue === undefined2) {
-                newValue = isObject5(objValue) ? objValue : isIndex2(path40[index + 1]) ? [] : {};
+                newValue = isObject5(objValue) ? objValue : isIndex2(path41[index + 1]) ? [] : {};
               }
             }
             assignValue(nested, key, newValue);
@@ -240291,14 +240363,14 @@ var require_lodash8 = __commonJS({
             }
           return result2;
         }
-        function baseUnset(object4, path40) {
-          path40 = castPath2(path40, object4);
-          var index = -1, length = path40.length;
+        function baseUnset(object4, path41) {
+          path41 = castPath2(path41, object4);
+          var index = -1, length = path41.length;
           if (!length) {
             return true;
           }
           while (++index < length) {
-            var key = toKey2(path40[index]);
+            var key = toKey2(path41[index]);
             if (key === "__proto__" && !hasOwnProperty11.call(object4, "__proto__")) {
               return false;
             }
@@ -240306,11 +240378,11 @@ var require_lodash8 = __commonJS({
               return false;
             }
           }
-          var obj = parent(object4, path40);
-          return obj == null || delete obj[toKey2(last(path40))];
+          var obj = parent(object4, path41);
+          return obj == null || delete obj[toKey2(last(path41))];
         }
-        function baseUpdate(object4, path40, updater, customizer) {
-          return baseSet(object4, path40, updater(baseGet2(object4, path40)), customizer);
+        function baseUpdate(object4, path41, updater, customizer) {
+          return baseSet(object4, path41, updater(baseGet2(object4, path41)), customizer);
         }
         function baseWhile(array4, predicate, isDrop, fromRight) {
           var length = array4.length, index = fromRight ? length : -1;
@@ -241193,11 +241265,11 @@ var require_lodash8 = __commonJS({
           var match = source.match(reWrapDetails);
           return match ? match[1].split(reSplitDetails) : [];
         }
-        function hasPath2(object4, path40, hasFunc) {
-          path40 = castPath2(path40, object4);
-          var index = -1, length = path40.length, result2 = false;
+        function hasPath2(object4, path41, hasFunc) {
+          path41 = castPath2(path41, object4);
+          var index = -1, length = path41.length, result2 = false;
           while (++index < length) {
-            var key = toKey2(path40[index]);
+            var key = toKey2(path41[index]);
             if (!(result2 = object4 != null && hasFunc(object4, key))) {
               break;
             }
@@ -241399,8 +241471,8 @@ var require_lodash8 = __commonJS({
             return apply(func, this, otherArgs);
           };
         }
-        function parent(object4, path40) {
-          return path40.length < 2 ? object4 : baseGet2(object4, baseSlice(path40, 0, -1));
+        function parent(object4, path41) {
+          return path41.length < 2 ? object4 : baseGet2(object4, baseSlice(path41, 0, -1));
         }
         function reorder(array4, indexes) {
           var arrLength = array4.length, length = nativeMin(indexes.length, arrLength), oldArray = copyArray(array4);
@@ -242035,10 +242107,10 @@ var require_lodash8 = __commonJS({
           }
           return isString2(collection) ? fromIndex <= length && collection.indexOf(value, fromIndex) > -1 : !!length && baseIndexOf2(collection, value, fromIndex) > -1;
         }
-        var invokeMap = baseRest(function(collection, path40, args) {
-          var index = -1, isFunc = typeof path40 == "function", result2 = isArrayLike2(collection) ? Array2(collection.length) : [];
+        var invokeMap = baseRest(function(collection, path41, args) {
+          var index = -1, isFunc = typeof path41 == "function", result2 = isArrayLike2(collection) ? Array2(collection.length) : [];
           baseEach(collection, function(value) {
-            result2[++index] = isFunc ? apply(path40, value, args) : baseInvoke(value, path40, args);
+            result2[++index] = isFunc ? apply(path41, value, args) : baseInvoke(value, path41, args);
           });
           return result2;
         });
@@ -242690,15 +242762,15 @@ var require_lodash8 = __commonJS({
         function functionsIn(object4) {
           return object4 == null ? [] : baseFunctions(object4, keysIn(object4));
         }
-        function get2(object4, path40, defaultValue) {
-          var result2 = object4 == null ? undefined2 : baseGet2(object4, path40);
+        function get2(object4, path41, defaultValue) {
+          var result2 = object4 == null ? undefined2 : baseGet2(object4, path41);
           return result2 === undefined2 ? defaultValue : result2;
         }
-        function has(object4, path40) {
-          return object4 != null && hasPath2(object4, path40, baseHas);
+        function has(object4, path41) {
+          return object4 != null && hasPath2(object4, path41, baseHas);
         }
-        function hasIn2(object4, path40) {
-          return object4 != null && hasPath2(object4, path40, baseHasIn2);
+        function hasIn2(object4, path41) {
+          return object4 != null && hasPath2(object4, path41, baseHasIn2);
         }
         var invert = createInverter(function(result2, value, key) {
           if (value != null && typeof value.toString != "function") {
@@ -242751,10 +242823,10 @@ var require_lodash8 = __commonJS({
             return result2;
           }
           var isDeep = false;
-          paths = arrayMap2(paths, function(path40) {
-            path40 = castPath2(path40, object4);
-            isDeep || (isDeep = path40.length > 1);
-            return path40;
+          paths = arrayMap2(paths, function(path41) {
+            path41 = castPath2(path41, object4);
+            isDeep || (isDeep = path41.length > 1);
+            return path41;
           });
           copyObject(object4, getAllKeysIn(object4), result2);
           if (isDeep) {
@@ -242780,19 +242852,19 @@ var require_lodash8 = __commonJS({
             return [prop];
           });
           predicate = getIteratee(predicate);
-          return basePickBy(object4, props, function(value, path40) {
-            return predicate(value, path40[0]);
+          return basePickBy(object4, props, function(value, path41) {
+            return predicate(value, path41[0]);
           });
         }
-        function result(object4, path40, defaultValue) {
-          path40 = castPath2(path40, object4);
-          var index = -1, length = path40.length;
+        function result(object4, path41, defaultValue) {
+          path41 = castPath2(path41, object4);
+          var index = -1, length = path41.length;
           if (!length) {
             length = 1;
             object4 = undefined2;
           }
           while (++index < length) {
-            var value = object4 == null ? undefined2 : object4[toKey2(path40[index])];
+            var value = object4 == null ? undefined2 : object4[toKey2(path41[index])];
             if (value === undefined2) {
               index = length;
               value = defaultValue;
@@ -242801,12 +242873,12 @@ var require_lodash8 = __commonJS({
           }
           return object4;
         }
-        function set3(object4, path40, value) {
-          return object4 == null ? object4 : baseSet(object4, path40, value);
+        function set3(object4, path41, value) {
+          return object4 == null ? object4 : baseSet(object4, path41, value);
         }
-        function setWith(object4, path40, value, customizer) {
+        function setWith(object4, path41, value, customizer) {
           customizer = typeof customizer == "function" ? customizer : undefined2;
-          return object4 == null ? object4 : baseSet(object4, path40, value, customizer);
+          return object4 == null ? object4 : baseSet(object4, path41, value, customizer);
         }
         var toPairs = createToPairs(keys2);
         var toPairsIn = createToPairs(keysIn);
@@ -242828,15 +242900,15 @@ var require_lodash8 = __commonJS({
           });
           return accumulator;
         }
-        function unset(object4, path40) {
-          return object4 == null ? true : baseUnset(object4, path40);
+        function unset(object4, path41) {
+          return object4 == null ? true : baseUnset(object4, path41);
         }
-        function update(object4, path40, updater) {
-          return object4 == null ? object4 : baseUpdate(object4, path40, castFunction(updater));
+        function update(object4, path41, updater) {
+          return object4 == null ? object4 : baseUpdate(object4, path41, castFunction(updater));
         }
-        function updateWith(object4, path40, updater, customizer) {
+        function updateWith(object4, path41, updater, customizer) {
           customizer = typeof customizer == "function" ? customizer : undefined2;
-          return object4 == null ? object4 : baseUpdate(object4, path40, castFunction(updater), customizer);
+          return object4 == null ? object4 : baseUpdate(object4, path41, castFunction(updater), customizer);
         }
         function values(object4) {
           return object4 == null ? [] : baseValues(object4, keys2(object4));
@@ -243222,17 +243294,17 @@ var require_lodash8 = __commonJS({
         function matches(source) {
           return baseMatches2(baseClone(source, CLONE_DEEP_FLAG));
         }
-        function matchesProperty(path40, srcValue) {
-          return baseMatchesProperty2(path40, baseClone(srcValue, CLONE_DEEP_FLAG));
+        function matchesProperty(path41, srcValue) {
+          return baseMatchesProperty2(path41, baseClone(srcValue, CLONE_DEEP_FLAG));
         }
-        var method = baseRest(function(path40, args) {
+        var method = baseRest(function(path41, args) {
           return function(object4) {
-            return baseInvoke(object4, path40, args);
+            return baseInvoke(object4, path41, args);
           };
         });
         var methodOf = baseRest(function(object4, args) {
-          return function(path40) {
-            return baseInvoke(object4, path40, args);
+          return function(path41) {
+            return baseInvoke(object4, path41, args);
           };
         });
         function mixin(object4, source, options) {
@@ -243279,12 +243351,12 @@ var require_lodash8 = __commonJS({
         var over = createOver(arrayMap2);
         var overEvery = createOver(arrayEvery);
         var overSome = createOver(arraySome2);
-        function property2(path40) {
-          return isKey2(path40) ? baseProperty2(toKey2(path40)) : basePropertyDeep2(path40);
+        function property2(path41) {
+          return isKey2(path41) ? baseProperty2(toKey2(path41)) : basePropertyDeep2(path41);
         }
         function propertyOf(object4) {
-          return function(path40) {
-            return object4 == null ? undefined2 : baseGet2(object4, path40);
+          return function(path41) {
+            return object4 == null ? undefined2 : baseGet2(object4, path41);
           };
         }
         var range = createRange();
@@ -243737,12 +243809,12 @@ var require_lodash8 = __commonJS({
         LazyWrapper.prototype.findLast = function(predicate) {
           return this.reverse().find(predicate);
         };
-        LazyWrapper.prototype.invokeMap = baseRest(function(path40, args) {
-          if (typeof path40 == "function") {
+        LazyWrapper.prototype.invokeMap = baseRest(function(path41, args) {
+          if (typeof path41 == "function") {
             return new LazyWrapper(this);
           }
           return this.map(function(value) {
-            return baseInvoke(value, path40, args);
+            return baseInvoke(value, path41, args);
           });
         });
         LazyWrapper.prototype.reject = function(predicate) {
@@ -244047,6 +244119,7 @@ var init_addArtStyle = __esm({
     init_dist_node();
     init_responseFormat();
     init_middleware();
+    init_requestContext();
     router3 = import_express3.default.Router();
     addArtStyle_default = router3.post(
       "/",
@@ -244057,6 +244130,7 @@ var init_addArtStyle = __esm({
       }),
       async (req, res) => {
         const { name: name28, fileUrl, prompt } = req.body;
+        const userId = getCurrentUserId();
         const imagePath = `/artStyle/${v4_default()}.jpg`;
         const matches = fileUrl.match(/^data:image\/\w+;base64,(.+)$/);
         const realBase64 = matches ? matches[1] : fileUrl;
@@ -244065,7 +244139,8 @@ var init_addArtStyle = __esm({
           name: name28,
           fileUrl: imagePath,
           label: name28,
-          prompt
+          prompt,
+          userId: userId ?? null
         });
         res.status(200).send(success3("\u827A\u672F\u98CE\u683C\u6DFB\u52A0\u6210\u529F"));
       }
@@ -244084,6 +244159,8 @@ var init_editArtStyle = __esm({
     init_dist_node();
     init_responseFormat();
     init_middleware();
+    init_getPath();
+    init_requestContext();
     router4 = import_express4.default.Router();
     editArtStyle_default = router4.post(
       "/",
@@ -244095,6 +244172,12 @@ var init_editArtStyle = __esm({
       }),
       async (req, res) => {
         const { id, name: name28, fileUrl, prompt } = req.body;
+        const userId = getCurrentUserId();
+        const existing = await utils_default.db("o_artStyle").where("id", id).first();
+        if (!existing) return res.status(404).send(error53("\u827A\u672F\u98CE\u683C\u4E0D\u5B58\u5728"));
+        if (!isEletron() && (!userId || existing.userId == null || Number(existing.userId) !== userId)) {
+          return res.status(403).send(error53("\u65E0\u6743\u4FEE\u6539\u8BE5\u827A\u672F\u98CE\u683C"));
+        }
         const imagePath = `/artStyle/${v4_default()}.jpg`;
         const matches = fileUrl.match(/^data:image\/\w+;base64,(.+)$/);
         const realBase64 = matches ? matches[1] : fileUrl;
@@ -244162,9 +244245,16 @@ var init_getArtStyle = __esm({
     import_express6 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
+    init_getPath();
+    init_requestContext();
     router6 = import_express6.default.Router();
     getArtStyle_default = router6.post("/", async (req, res) => {
-      const list2 = await utils_default.db("o_artStyle").select("*");
+      const userId = getCurrentUserId();
+      const query = utils_default.db("o_artStyle").select("*");
+      if (!isEletron() && userId) {
+        query.whereNull("userId").orWhere("userId", userId);
+      }
+      const list2 = await query;
       const data = await Promise.all(
         list2.map(async (item) => {
           const fileUrl = await utils_default.oss.getSmallImageUrl(item.fileUrl);
@@ -245463,9 +245553,9 @@ var init_generateAssets = __esm({
           model: model.split(/:(.+)/)[1],
           resolution
         });
-        const path40 = await utils_default.oss.getSmallImageUrl(imagePath);
+        const path41 = await utils_default.oss.getSmallImageUrl(imagePath);
         await utils_default.db("o_assets").where("id", id).update({ imageId });
-        return res.status(200).send(success3({ path: path40, assetsId: id }));
+        return res.status(200).send(success3({ path: path41, assetsId: id }));
       } catch (e) {
         await utils_default.db("o_image").where("id", imageId).update({ state: "\u751F\u6210\u5931\u8D25", errorReason: utils_default.error(e).message });
         return res.status(400).send(error53(utils_default.error(e).message || "\u56FE\u7247\u751F\u6210\u5931\u8D25"));
@@ -245798,6 +245888,7 @@ var init_addFlowProject = __esm({
     init_zod();
     init_responseFormat();
     init_middleware();
+    init_requestContext();
     router32 = import_express32.default.Router();
     addFlowProject_default = router32.post(
       "/",
@@ -245806,13 +245897,16 @@ var init_addFlowProject = __esm({
       }),
       async (req, res) => {
         const { name: name28, intro } = req.body;
+        const userId = getCurrentUserId();
+        const id = Date.now();
         await utils_default.db("o_flowProject").insert({
-          id: Date.now(),
+          id,
           name: name28,
           intro,
-          createTime: Date.now()
+          createTime: id,
+          userId: userId ?? null
         });
-        res.status(200).send(success3({ message: "\u65B0\u589E\u9879\u76EE\u6210\u529F" }));
+        res.status(200).send(success3({ id, message: "\u65B0\u589E\u9879\u76EE\u6210\u529F" }));
       }
     );
   }
@@ -245828,6 +245922,8 @@ var init_delProject = __esm({
     init_zod();
     init_responseFormat();
     init_middleware();
+    init_getPath();
+    init_requestContext();
     router33 = import_express33.default.Router();
     delProject_default = router33.post(
       "/",
@@ -245836,6 +245932,12 @@ var init_delProject = __esm({
       }),
       async (req, res) => {
         const { id } = req.body;
+        const userId = getCurrentUserId();
+        const existing = await utils_default.db("o_flowProject").where("id", id).first();
+        if (!existing) return res.status(404).send(error53("\u9879\u76EE\u4E0D\u5B58\u5728"));
+        if (!isEletron() && (!userId || Number(existing.userId) !== userId)) {
+          return res.status(403).send(error53("\u65E0\u6743\u8BBF\u95EE\u8BE5\u9879\u76EE"));
+        }
         await utils_default.db("o_flowProject").where("id", id).delete();
         res.status(200).send(success3({ message: "\u5220\u9664\u9879\u76EE\u6210\u529F" }));
       }
@@ -245851,9 +245953,16 @@ var init_getFlowProject = __esm({
     import_express34 = __toESM(require_express2());
     init_utils3();
     init_responseFormat();
+    init_getPath();
+    init_requestContext();
     router34 = import_express34.default.Router();
     getFlowProject_default = router34.post("/", async (req, res) => {
-      const data = await utils_default.db("o_flowProject").select("id", "createTime", "intro", "name");
+      const userId = getCurrentUserId();
+      const query = utils_default.db("o_flowProject").select("id", "createTime", "intro", "name");
+      if (!isEletron() || userId) {
+        query.where("userId", userId ?? -1);
+      }
+      const data = await query;
       res.status(200).send(success3(data));
     });
   }
@@ -245869,6 +245978,8 @@ var init_updateFlowProject = __esm({
     init_zod();
     init_responseFormat();
     init_middleware();
+    init_getPath();
+    init_requestContext();
     router35 = import_express35.default.Router();
     updateFlowProject_default = router35.post(
       "/",
@@ -245879,6 +245990,12 @@ var init_updateFlowProject = __esm({
       }),
       async (req, res) => {
         const { id, name: name28, intro } = req.body;
+        const userId = getCurrentUserId();
+        const existing = await utils_default.db("o_flowProject").where("id", id).first();
+        if (!existing) return res.status(404).send(error53("\u9879\u76EE\u4E0D\u5B58\u5728"));
+        if (!isEletron() && (!userId || Number(existing.userId) !== userId)) {
+          return res.status(403).send(error53("\u65E0\u6743\u8BBF\u95EE\u8BE5\u9879\u76EE"));
+        }
         await utils_default.db("o_flowProject").where("id", id).update({
           name: name28,
           intro
@@ -246008,6 +246125,8 @@ var init_getWorkFlow = __esm({
     init_utils3();
     init_responseFormat();
     init_middleware();
+    init_getPath();
+    init_requestContext();
     init_zod();
     router39 = import_express39.default.Router();
     getWorkFlow_default = router39.post(
@@ -246017,9 +246136,14 @@ var init_getWorkFlow = __esm({
       }),
       async (req, res) => {
         const { id } = req.body;
+        const userId = getCurrentUserId();
         const flowData = await utils_default.db("o_flowProject").where("id", id).select("*").first();
-        if (!flowData || !flowData?.workFlow) return res.status(200).send();
-        const workFlow = JSON.parse(flowData?.workFlow);
+        if (!flowData) return res.status(404).send(error53("\u9879\u76EE\u4E0D\u5B58\u5728"));
+        if (!isEletron() && (!userId || Number(flowData.userId) !== userId)) {
+          return res.status(403).send(error53("\u65E0\u6743\u8BBF\u95EE\u8BE5\u9879\u76EE"));
+        }
+        if (!flowData.workFlow) return res.status(200).send();
+        const workFlow = JSON.parse(flowData.workFlow);
         res.status(200).send(success3(workFlow));
       }
     );
@@ -246035,6 +246159,8 @@ var init_updateWorkFlow = __esm({
     init_utils3();
     init_responseFormat();
     init_middleware();
+    init_getPath();
+    init_requestContext();
     init_zod();
     router40 = import_express40.default.Router();
     updateWorkFlow_default = router40.post(
@@ -246045,6 +246171,12 @@ var init_updateWorkFlow = __esm({
       }),
       async (req, res) => {
         const { id, data } = req.body;
+        const userId = getCurrentUserId();
+        const existing = await utils_default.db("o_flowProject").where("id", id).first();
+        if (!existing) return res.status(404).send(error53("\u9879\u76EE\u4E0D\u5B58\u5728"));
+        if (!isEletron() && (!userId || Number(existing.userId) !== userId)) {
+          return res.status(403).send(error53("\u65E0\u6743\u8BBF\u95EE\u8BE5\u9879\u76EE"));
+        }
         await utils_default.db("o_flowProject").where("id", id).update({
           workFlow: JSON.stringify(data)
         });
@@ -246125,6 +246257,8 @@ var init_login = __esm({
     init_responseFormat();
     init_middleware();
     init_zod();
+    init_getPath();
+    init_sessionSigning();
     init_subrouter();
     router42 = import_express42.default.Router();
     login_default = router42.post(
@@ -246161,17 +246295,17 @@ var init_login = __esm({
             return res.status(400).send(error53(formatSubrouterError(err)));
           }
         }
-        const data = await utils_default.db("o_user").where("name", "=", username).first();
-        if (data && data.password == password && data.name == username) {
-          const tokenData = await utils_default.db("o_setting").where("key", "tokenKey").first();
-          if (!tokenData) return res.status(400).send(error53("\u672A\u627E\u5230tokenKey"));
+        const data = isEletron() ? await utils_default.db("o_user").where("name", "=", username).first() : void 0;
+        if (data && data.password === password && data.name === username) {
+          const tokenKey = await getSessionSigningKey();
+          if (!tokenKey) return res.status(400).send(error53("\u672A\u627E\u5230tokenKey"));
           const token = setToken(
             {
               id: data.id,
               name: data.name
             },
             "180Days",
-            tokenData?.value
+            tokenKey
           );
           return res.status(200).send(success3({ token: "Bearer " + token, name: data.name, id: data.id }, "\u767B\u5F55\u6210\u529F"));
         }
@@ -247056,7 +247190,7 @@ var init_updateNovel = __esm({
         reel: external_exports.string(),
         chapter: external_exports.string(),
         chapterData: external_exports.string(),
-        event: external_exports.string()
+        event: external_exports.string().nullable()
       }),
       async (req, res) => {
         const { id, index, reel, chapter, chapterData, event } = req.body;
@@ -252840,18 +252974,18 @@ var init_file = __esm({
         data: external_exports.string().optional()
       }),
       async (req, res) => {
-        const { type, path: path40, data } = req.body;
+        const { type, path: path41, data } = req.body;
         try {
           if (type === "get") {
-            const fileData = await utils_default.oss.getFile(path40);
+            const fileData = await utils_default.oss.getFile(path41);
             return res.status(200).send(success3({ data: fileData.toString("base64") }));
           } else if (type === "write") {
             if (!data) return res.status(400).send(error53("\u5199\u5165\u5185\u5BB9\u4E0D\u80FD\u4E3A\u7A7A"));
             const buf = /^data:[^;]+;base64,/.test(data) ? Buffer.from(data.replace(/^data:[^;]+;base64,/, ""), "base64") : Buffer.from(data, "utf8");
-            await utils_default.oss.writeFile(path40, buf);
+            await utils_default.oss.writeFile(path41, buf);
             return res.status(200).send(success3(null, "\u5199\u5165\u6210\u529F"));
           } else if (type === "delete") {
-            await utils_default.oss.deleteFile(path40);
+            await utils_default.oss.deleteFile(path41);
             return res.status(200).send(success3(null, "\u5220\u9664\u6210\u529F"));
           }
         } catch (e) {
@@ -253749,8 +253883,8 @@ var init_saveFlowData = __esm({
                 });
               })
             );
-          } catch (error74) {
-            console.error("\u66F4\u65B0\u5206\u955C\u6392\u5E8F\u5931\u8D25", error74);
+          } catch (error69) {
+            console.error("\u66F4\u65B0\u5206\u955C\u6392\u5E8F\u5931\u8D25", error69);
           }
         }
         if (!sqlData) {
@@ -254725,10 +254859,10 @@ async function runVideoTask(input) {
     );
     await aiVideo.save(videoPath);
     await utils_default.db("o_video").where("id", videoId).update({ state: "\u751F\u6210\u6210\u529F" });
-  } catch (error74) {
+  } catch (error69) {
     await utils_default.db("o_video").where("id", videoId).update({
       state: "\u751F\u6210\u5931\u8D25",
-      errorReason: utils_default.error(error74).message
+      errorReason: utils_default.error(error69).message
     });
   }
 }
@@ -254976,10 +255110,10 @@ async function runVideoGenerationTask(input) {
     );
     await aiVideo.save(videoPath);
     await utils_default.db("o_video").where("id", videoId).update({ state: "\u751F\u6210\u6210\u529F" });
-  } catch (error74) {
+  } catch (error69) {
     await utils_default.db("o_video").where("id", videoId).update({
       state: "\u751F\u6210\u5931\u8D25",
-      errorReason: utils_default.error(error74).message
+      errorReason: utils_default.error(error69).message
     });
   }
 }
@@ -255992,7 +256126,7 @@ var init_delProject2 = __esm({
         try {
           await utils_default.oss.deleteDirectory(`${id}/`);
           console.log(`\u9879\u76EE ${id} \u7684OSS\u6587\u4EF6\u5939\u5220\u9664\u6210\u529F`);
-        } catch (error74) {
+        } catch (error69) {
           console.log(`\u9879\u76EE ${id} \u6CA1\u6709\u5BF9\u5E94\u7684OSS\u6587\u4EF6\u5939\uFF0C\u8DF3\u8FC7\u5220\u9664`);
         }
         res.status(200).send(success3({ message: "\u5220\u9664\u9879\u76EE\u6210\u529F" }));
@@ -256651,24 +256785,24 @@ var require_utils13 = __commonJS({
   "node_modules/.pnpm/compressing@2.1.1/node_modules/compressing/lib/utils.js"(exports2) {
     "use strict";
     var fs42 = require("fs");
-    var path40 = require("path");
+    var path41 = require("path");
     var { pipeline: pump } = require("stream");
     function isPathWithinParent(childPath, parentPath) {
-      const normalizedChild = path40.resolve(childPath);
-      const normalizedParent = path40.resolve(parentPath);
-      const parentWithSep = normalizedParent.endsWith(path40.sep) ? normalizedParent : normalizedParent + path40.sep;
+      const normalizedChild = path41.resolve(childPath);
+      const normalizedParent = path41.resolve(parentPath);
+      const parentWithSep = normalizedParent.endsWith(path41.sep) ? normalizedParent : normalizedParent + path41.sep;
       return normalizedChild === normalizedParent || normalizedChild.startsWith(parentWithSep);
     }
     async function isRealPathSafe(targetPath, parentDir, realParentDir) {
       function isWithinParent(p6) {
         return isPathWithinParent(p6, parentDir) || isPathWithinParent(p6, realParentDir);
       }
-      const relative = path40.relative(parentDir, targetPath);
-      const segments = relative.split(path40.sep);
+      const relative = path41.relative(parentDir, targetPath);
+      const segments = relative.split(path41.sep);
       let current = parentDir;
       for (const segment of segments) {
         if (!segment || segment === ".") continue;
-        current = path40.join(current, segment);
+        current = path41.join(current, segment);
         try {
           const stat = await fs42.promises.lstat(current);
           if (stat.isSymbolicLink()) {
@@ -256678,7 +256812,7 @@ var require_utils13 = __commonJS({
             } catch (e) {
               if (e.code === "ENOENT") {
                 const linkTarget = await fs42.promises.readlink(current);
-                const absTarget = path40.resolve(path40.dirname(current), linkTarget);
+                const absTarget = path41.resolve(path41.dirname(current), linkTarget);
                 return isWithinParent(absTarget);
               }
               return false;
@@ -256754,21 +256888,21 @@ var require_utils13 = __commonJS({
         opts = opts || {};
         opts.source = source;
         if (!source) {
-          const error74 = new Error("Type is not supported, must be a file path, file buffer, or a readable stream");
-          error74.name = "IlligalSourceError";
-          throw error74;
+          const error69 = new Error("Type is not supported, must be a file path, file buffer, or a readable stream");
+          error69.name = "IlligalSourceError";
+          throw error69;
         }
         if (destType(destDir) !== "path") {
-          const error74 = new Error("uncompress destination must be a directory");
-          error74.name = "IlligalDestError";
-          throw error74;
+          const error69 = new Error("uncompress destination must be a directory");
+          error69.name = "IlligalDestError";
+          throw error69;
         }
         const strip = opts.strip ? Number(opts.strip) : 0;
         delete opts.strip;
         return new Promise((resolve3, reject) => {
           fs42.mkdir(destDir, { recursive: true }, (err) => {
             if (err) return reject(err);
-            const resolvedDestDir = path40.resolve(destDir);
+            const resolvedDestDir = path41.resolve(destDir);
             const realDestDirPromise = fs42.promises.realpath(resolvedDestDir).catch(() => resolvedDestDir);
             let entryCount = 0;
             let successCount = 0;
@@ -256777,8 +256911,8 @@ var require_utils13 = __commonJS({
               if (isFinish && entryCount === successCount) resolve3();
             }
             async function processEntry(header, stream4) {
-              const destFilePath = path40.join(resolvedDestDir, stripFileName(strip, header.name, header.type));
-              const resolvedDestPath = path40.resolve(destFilePath);
+              const destFilePath = path41.join(resolvedDestDir, stripFileName(strip, header.name, header.type));
+              const resolvedDestPath = path41.resolve(destFilePath);
               if (!isPathWithinParent(resolvedDestPath, resolvedDestDir)) {
                 console.warn(`[compressing] Skipping entry with path traversal: "${header.name}" -> "${resolvedDestPath}"`);
                 stream4.resume();
@@ -256791,7 +256925,7 @@ var require_utils13 = __commonJS({
                 return;
               }
               if (header.type === "file") {
-                const dir = path40.dirname(destFilePath);
+                const dir = path41.dirname(destFilePath);
                 await fs42.promises.mkdir(dir, { recursive: true });
                 entryCount++;
                 pump(stream4, fs42.createWriteStream(destFilePath, { mode: opts.mode || header.mode }), (err2) => {
@@ -256800,8 +256934,8 @@ var require_utils13 = __commonJS({
                   done();
                 });
               } else if (header.type === "symlink") {
-                const dir = path40.dirname(destFilePath);
-                const target = path40.resolve(dir, header.linkname);
+                const dir = path41.dirname(destFilePath);
+                const target = path41.resolve(dir, header.linkname);
                 if (!isPathWithinParent(target, resolvedDestDir)) {
                   console.warn(`[compressing] Skipping symlink "${header.name}": target "${target}" escapes extraction directory`);
                   stream4.resume();
@@ -256814,7 +256948,7 @@ var require_utils13 = __commonJS({
                 }
                 entryCount++;
                 await fs42.promises.mkdir(dir, { recursive: true });
-                const relativeTarget = path40.relative(dir, target);
+                const relativeTarget = path41.relative(dir, target);
                 await fs42.promises.symlink(relativeTarget, destFilePath);
                 successCount++;
                 stream4.resume();
@@ -256853,7 +256987,7 @@ var require_utils13 = __commonJS({
     }
     exports2.safePipe = safePipe;
     function normalizePath(fileName) {
-      fileName = path40.normalize(fileName);
+      fileName = path41.normalize(fileName);
       if (process.platform === "win32") fileName = fileName.replace(/\\+/g, "/");
       return fileName;
     }
@@ -261775,9 +261909,9 @@ var require_base_stream = __commonJS({
       }
       emit(event, data) {
         if (event === "error") {
-          const error74 = data;
-          if (error74.name === "Error") {
-            error74.name = this.constructor.name + "Error";
+          const error69 = data;
+          if (error69.name === "Error") {
+            error69.name = this.constructor.name + "Error";
           }
         }
         super.emit(event, data);
@@ -261792,7 +261926,7 @@ var require_stream9 = __commonJS({
   "node_modules/.pnpm/compressing@2.1.1/node_modules/compressing/lib/tar/stream.js"(exports2, module2) {
     "use strict";
     var fs42 = require("fs");
-    var path40 = require("path");
+    var path41 = require("path");
     var stream4 = require("stream");
     var tar = require_tar_stream();
     var utils = require_utils13();
@@ -261839,7 +261973,7 @@ var require_stream9 = __commonJS({
       _addFileEntry(entry, opts) {
         fs42.stat(entry, (err, stat) => {
           if (err) return this.emit("error", err);
-          const entryStream = this._pack.entry({ name: opts.relativePath || path40.basename(entry), size: stat.size, mode: stat.mode & 511 }, this._onEntryFinish.bind(this));
+          const entryStream = this._pack.entry({ name: opts.relativePath || path41.basename(entry), size: stat.size, mode: stat.mode & 511 }, this._onEntryFinish.bind(this));
           const stream5 = fs42.createReadStream(entry, opts.fs);
           stream5.on("error", (err2) => this.emit("error", err2));
           stream5.pipe(entryStream);
@@ -261852,12 +261986,12 @@ var require_stream9 = __commonJS({
           files.forEach((fileOrDir) => {
             const newOpts = utils.clone(opts);
             if (opts.ignoreBase) {
-              newOpts.relativePath = path40.posix.join(relativePath, fileOrDir);
+              newOpts.relativePath = path41.posix.join(relativePath, fileOrDir);
             } else {
-              newOpts.relativePath = path40.posix.join(relativePath, path40.basename(entry), fileOrDir);
+              newOpts.relativePath = path41.posix.join(relativePath, path41.basename(entry), fileOrDir);
             }
             newOpts.ignoreBase = true;
-            this.addEntry(path40.posix.join(entry, fileOrDir), newOpts);
+            this.addEntry(path41.posix.join(entry, fileOrDir), newOpts);
           });
           this._onEntryFinish();
         });
@@ -261914,7 +262048,7 @@ var require_stream9 = __commonJS({
 var require_stream10 = __commonJS({
   "node_modules/.pnpm/compressing@2.1.1/node_modules/compressing/lib/zip/stream.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var yazl = require_yazl();
     var TarStream = require_stream9();
     var ZipStream = class extends TarStream {
@@ -261926,7 +262060,7 @@ var require_stream10 = __commonJS({
         stream4.on("error", (err) => this.emit("error", err));
       }
       _addFileEntry(entry, opts) {
-        this._zipfile.addFile(entry, opts.relativePath || path40.basename(entry), opts);
+        this._zipfile.addFile(entry, opts.relativePath || path41.basename(entry), opts);
         this._onEntryFinish();
       }
       _addBufferEntry(entry, opts) {
@@ -261985,7 +262119,7 @@ var require_get_ready = __commonJS({
 var require_file_stream = __commonJS({
   "node_modules/.pnpm/compressing@2.1.1/node_modules/compressing/lib/zip/file_stream.js"(exports2, module2) {
     "use strict";
-    var path40 = require("path");
+    var path41 = require("path");
     var yazl = require_yazl();
     var assert3 = require("assert");
     var stream4 = require("stream");
@@ -262007,7 +262141,7 @@ var require_file_stream = __commonJS({
           this.end();
         }
         if (sourceType === "file") {
-          zipfile.addFile(opts.source, opts.relativePath || path40.basename(opts.source), opts.yazl);
+          zipfile.addFile(opts.source, opts.relativePath || path41.basename(opts.source), opts.yazl);
         } else if (sourceType === "buffer") {
           zipfile.addBuffer(opts.source, opts.relativePath, opts.yazl);
         } else if (sourceType === "stream") {
@@ -262362,7 +262496,7 @@ var require_yauzl = __commonJS({
     exports2.ZipFile = ZipFile;
     exports2.Entry = Entry;
     exports2.RandomAccessReader = RandomAccessReader;
-    function open(path40, options, callback) {
+    function open(path41, options, callback) {
       if (typeof options === "function") {
         callback = options;
         options = null;
@@ -262374,7 +262508,7 @@ var require_yauzl = __commonJS({
       if (options.validateEntrySizes == null) options.validateEntrySizes = true;
       if (options.strictFileNames == null) options.strictFileNames = false;
       if (callback == null) callback = defaultCallback;
-      fs42.open(path40, "r", function(err, fd) {
+      fs42.open(path41, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options, function(err2, zipfile) {
           if (err2) fs42.close(fd, defaultCallback);
@@ -262913,8 +263047,8 @@ var require_yauzl = __commonJS({
         cb();
       };
       writeStream.on("finish", callback);
-      readStream2.on("error", function(error74) {
-        callback(error74);
+      readStream2.on("error", function(error69) {
+        callback(error69);
       });
       readStream2.pipe(writeStream);
     };
@@ -262978,9 +263112,9 @@ var require_base_write_stream = __commonJS({
     var UncompressBaseStream = class extends stream4.Writable {
       emit(event, data) {
         if (event === "error") {
-          const error74 = data;
-          if (error74.name === "Error") {
-            error74.name = this.constructor.name + "Error";
+          const error69 = data;
+          if (error69.name === "Error") {
+            error69.name = this.constructor.name + "Error";
           }
         }
         super.emit.apply(this, arguments);
@@ -266796,7 +266930,7 @@ var require_file_stream3 = __commonJS({
   "node_modules/.pnpm/compressing@2.1.1/node_modules/compressing/lib/tar/file_stream.js"(exports2, module2) {
     "use strict";
     var fs42 = require("fs");
-    var path40 = require("path");
+    var path41 = require("path");
     var stream4 = require("stream");
     var tar = require_tar_stream();
     var utils = require_utils13();
@@ -266811,7 +266945,7 @@ var require_file_stream3 = __commonJS({
         if (sourceType === "file") {
           fs42.stat(opts.source, (err, stat) => {
             if (err) return this.emit("error", err);
-            this.entry = pack.entry({ name: opts.relativePath || path40.basename(opts.source), size: stat.size, mode: stat.mode & 511 }, (err2) => {
+            this.entry = pack.entry({ name: opts.relativePath || path41.basename(opts.source), size: stat.size, mode: stat.mode & 511 }, (err2) => {
               if (err2) return this.emit("error", err2);
               pack.finalize();
             });
@@ -268119,17 +268253,19 @@ var init_updateSwitchAiDevTool = __esm({
 });
 
 // src/routes/setting/fileManagement/openFolder.ts
-var import_express148, import_child_process, router148, openFolder_default;
+var import_express148, import_child_process, import_path25, router148, openFolder_default;
 var init_openFolder = __esm({
   "src/routes/setting/fileManagement/openFolder.ts"() {
     "use strict";
     import_express148 = __toESM(require_express2());
     init_zod();
     import_child_process = require("child_process");
+    init_is_path_inside();
     init_responseFormat();
     init_middleware();
     init_getPath();
     init_utils3();
+    import_path25 = __toESM(require("path"));
     router148 = import_express148.default.Router();
     openFolder_default = router148.post(
       "/",
@@ -268142,9 +268278,13 @@ var init_openFolder = __esm({
         }
         const { path: folderPath } = req.body;
         const platform = process.platform;
-        const target = utils_default.getPath(folderPath);
-        const cmd = platform === "win32" ? `explorer "${target}"` : platform === "darwin" ? `open "${target}"` : `xdg-open "${target}"`;
-        (0, import_child_process.exec)(cmd, (err) => {
+        const dataRoot = import_path25.default.resolve(utils_default.getPath());
+        const target = import_path25.default.resolve(utils_default.getPath(folderPath));
+        if (target !== dataRoot && !isPathInside(target, dataRoot)) {
+          return res.status(400).send(error53("\u65E0\u6548\u7684\u8DEF\u5F84"));
+        }
+        const cmd = platform === "win32" ? "explorer" : platform === "darwin" ? "open" : "xdg-open";
+        (0, import_child_process.execFile)(cmd, [target], (err) => {
           if (err) {
             return res.status(200).send(error53(err.message));
           }
@@ -268257,8 +268397,16 @@ var init_delAllMemory = __esm({
     import_express153 = __toESM(require_express2());
     init_responseFormat();
     init_utils3();
+    init_getPath();
+    init_requestContext();
     router153 = import_express153.default.Router();
     delAllMemory_default = router153.post("/", async (req, res) => {
+      if (!isEletron()) {
+        const userId = getCurrentUserId();
+        if (!userId) return res.status(401).send(error53("\u672A\u767B\u5F55"));
+        await utils_default.db("memories").where("isolationKey", "like", `u${userId}:%`).del();
+        return res.status(200).send(success3(true));
+      }
       await utils_default.db("memories").del();
       res.status(200).send(success3(true));
     });
@@ -268305,7 +268453,7 @@ var init_getMemory2 = __esm({
 });
 
 // src/routes/setting/memoryConfig/sureMemory.ts
-var import_express155, router155, sureMemory_default;
+var import_express155, router155, DEFAULT_MODEL_ONNX_FILE2, DEFAULT_MODEL_DTYPE2, sureMemory_default;
 var init_sureMemory = __esm({
   "src/routes/setting/memoryConfig/sureMemory.ts"() {
     "use strict";
@@ -268314,7 +268462,10 @@ var init_sureMemory = __esm({
     init_responseFormat();
     init_middleware();
     init_userConfig();
+    init_getPath();
     router155 = import_express155.default.Router();
+    DEFAULT_MODEL_ONNX_FILE2 = ["all-MiniLM-L6-v2", "onnx", "model_fp16.onnx"];
+    DEFAULT_MODEL_DTYPE2 = "fp16";
     sureMemory_default = router155.post(
       "/",
       validateFields({
@@ -268329,6 +268480,11 @@ var init_sureMemory = __esm({
       }),
       async (req, res) => {
         const { messagesPerSummary, shortTermLimit, summaryMaxLength, summaryLimit, ragLimit, deepRetrieveSummaryLimit, modelOnnxFile, modelDtype } = req.body;
+        if (isEletron() && modelOnnxFile.some((seg) => !seg || seg === "." || seg === ".." || seg.includes("/") || seg.includes("\\"))) {
+          return res.status(400).send(error53("\u65E0\u6548\u7684\u6A21\u578B\u8DEF\u5F84"));
+        }
+        const safeModelOnnxFile = isEletron() ? modelOnnxFile : DEFAULT_MODEL_ONNX_FILE2;
+        const safeModelDtype = isEletron() ? modelDtype : DEFAULT_MODEL_DTYPE2;
         await setUserSettings({
           messagesPerSummary: String(messagesPerSummary),
           shortTermLimit: String(shortTermLimit),
@@ -268336,8 +268492,8 @@ var init_sureMemory = __esm({
           summaryLimit: String(summaryLimit),
           ragLimit: String(ragLimit),
           deepRetrieveSummaryLimit: String(deepRetrieveSummaryLimit),
-          modelOnnxFile: JSON.stringify(modelOnnxFile),
-          modelDtype
+          modelOnnxFile: JSON.stringify(safeModelOnnxFile),
+          modelDtype: safeModelDtype
         });
         res.status(200).send(success3("\u4FDD\u5B58\u8BBE\u7F6E\u6210\u529F"));
       }
@@ -268346,7 +268502,7 @@ var init_sureMemory = __esm({
 });
 
 // src/routes/setting/modelMap/bindingPrompt.ts
-var import_express156, import_promises9, import_path25, router156, bindingPrompt_default;
+var import_express156, import_promises9, import_path26, router156, bindingPrompt_default;
 var init_bindingPrompt = __esm({
   "src/routes/setting/modelMap/bindingPrompt.ts"() {
     "use strict";
@@ -268358,7 +268514,7 @@ var init_bindingPrompt = __esm({
     init_requestContext();
     init_userConfig();
     import_promises9 = __toESM(require("fs/promises"));
-    import_path25 = __toESM(require("path"));
+    import_path26 = __toESM(require("path"));
     init_vendorVisibility();
     router156 = import_express156.default.Router();
     bindingPrompt_default = router156.post(
@@ -268370,11 +268526,11 @@ var init_bindingPrompt = __esm({
         fileName: external_exports.string()
       }),
       async (req, res) => {
-        const { vendorId, model, path: path40, fileName } = req.body;
+        const { vendorId, model, path: path41, fileName } = req.body;
         const internalVendorId = toInternalVendorId(vendorId);
         const userId = getCurrentUserId();
-        const normalizedPath = import_path25.default.normalize(path40).replace(/\\/g, "/");
-        if (normalizedPath.startsWith("../") || import_path25.default.isAbsolute(normalizedPath)) {
+        const normalizedPath = import_path26.default.normalize(path41).replace(/\\/g, "/");
+        if (normalizedPath.startsWith("../") || import_path26.default.isAbsolute(normalizedPath)) {
           return res.status(400).send(error53("\u975E\u6CD5\u63D0\u793A\u8BCD\u6A21\u677F\u8DEF\u5F84"));
         }
         if (userId && isUserModelPromptPath(normalizedPath) && !normalizedPath.startsWith(`users/${userId}/`)) {
@@ -268402,7 +268558,7 @@ var init_bindingPrompt = __esm({
 });
 
 // src/routes/setting/modelMap/deletePrompt.ts
-var import_express157, import_promises10, import_path26, router157, deletePrompt_default;
+var import_express157, import_promises10, import_path27, router157, deletePrompt_default;
 var init_deletePrompt = __esm({
   "src/routes/setting/modelMap/deletePrompt.ts"() {
     "use strict";
@@ -268411,7 +268567,7 @@ var init_deletePrompt = __esm({
     init_zod();
     init_middleware();
     import_promises10 = __toESM(require("fs/promises"));
-    import_path26 = __toESM(require("path"));
+    import_path27 = __toESM(require("path"));
     init_requestContext();
     init_userConfig();
     init_utils3();
@@ -268434,9 +268590,9 @@ var init_deletePrompt = __esm({
         if (!relativePath.startsWith("image/") && !relativePath.startsWith("video/")) {
           return res.status(400).send(error53("\u975E\u6CD5\u8DEF\u5F84"));
         }
-        const resolvedRoot = import_path26.default.resolve(modelPromptRoot);
-        const resolvedFile = import_path26.default.resolve(modelPromptRoot, relativePath);
-        if (!resolvedFile.startsWith(resolvedRoot + import_path26.default.sep)) {
+        const resolvedRoot = import_path27.default.resolve(modelPromptRoot);
+        const resolvedFile = import_path27.default.resolve(modelPromptRoot, relativePath);
+        if (!resolvedFile.startsWith(resolvedRoot + import_path27.default.sep)) {
           return res.status(400).send(error53("\u975E\u6CD5\u8DEF\u5F84"));
         }
         try {
@@ -268495,7 +268651,7 @@ var init_getImageAndVideoModel = __esm({
 });
 
 // src/routes/setting/modelMap/getPromptList.ts
-var import_express159, import_fast_glob2, import_promises11, import_path27, router159, getPromptList_default;
+var import_express159, import_fast_glob2, import_promises11, import_path28, router159, getPromptList_default;
 var init_getPromptList = __esm({
   "src/routes/setting/modelMap/getPromptList.ts"() {
     "use strict";
@@ -268503,7 +268659,7 @@ var init_getPromptList = __esm({
     init_responseFormat();
     import_fast_glob2 = __toESM(require_out4());
     import_promises11 = __toESM(require("fs/promises"));
-    import_path27 = __toESM(require("path"));
+    import_path28 = __toESM(require("path"));
     init_requestContext();
     init_userConfig();
     router159 = import_express159.default.Router();
@@ -268522,11 +268678,11 @@ var init_getPromptList = __esm({
         })
       ) : [];
       const readEntry = async (root2, entry, scope) => {
-        const fullPath = import_path27.default.join(root2, entry);
+        const fullPath = import_path28.default.join(root2, entry);
         const content = await import_promises11.default.readFile(fullPath, "utf-8");
-        const name28 = import_path27.default.basename(entry, ".md");
+        const name28 = import_path28.default.basename(entry, ".md");
         const type = entry.includes("/") ? entry.split("/")[0] : "";
-        const storedPath = scope === "user" && userId ? import_path27.default.join("users", String(userId), entry).replace(/\\/g, "/") : entry;
+        const storedPath = scope === "user" && userId ? import_path28.default.join("users", String(userId), entry).replace(/\\/g, "/") : entry;
         return { path: storedPath, name: name28, type, data: content, scope };
       };
       const globalResult = await Promise.all(globalEntries.map((entry) => readEntry(globalRoot, entry, "global")));
@@ -268541,7 +268697,7 @@ var init_getPromptList = __esm({
 });
 
 // src/routes/setting/modelMap/savePrompt.ts
-var import_express160, import_promises12, import_path28, router160, savePrompt_default;
+var import_express160, import_promises12, import_path29, router160, savePrompt_default;
 var init_savePrompt = __esm({
   "src/routes/setting/modelMap/savePrompt.ts"() {
     "use strict";
@@ -268550,51 +268706,10 @@ var init_savePrompt = __esm({
     init_zod();
     init_middleware();
     import_promises12 = __toESM(require("fs/promises"));
-    import_path28 = __toESM(require("path"));
+    import_path29 = __toESM(require("path"));
     init_userConfig();
     router160 = import_express160.default.Router();
     savePrompt_default = router160.post(
-      "/",
-      validateFields({
-        name: external_exports.string().min(1),
-        data: external_exports.string(),
-        type: external_exports.enum(["image", "video"])
-      }),
-      async (req, res) => {
-        const { name: name28, data, type } = req.body;
-        if (import_path28.default.basename(name28) !== name28) {
-          return res.status(400).send(error53("\u975E\u6CD5\u6587\u4EF6\u540D"));
-        }
-        const modelPromptRoot = getModelPromptRootForUser();
-        const dir = import_path28.default.join(modelPromptRoot, type);
-        const filePath = import_path28.default.join(dir, `${name28}.md`);
-        const resolvedRoot = import_path28.default.resolve(dir);
-        const resolvedFile = import_path28.default.resolve(filePath);
-        if (!resolvedFile.startsWith(resolvedRoot + import_path28.default.sep)) {
-          return res.status(400).send(error53("\u975E\u6CD5\u8DEF\u5F84"));
-        }
-        await import_promises12.default.mkdir(import_path28.default.dirname(resolvedFile), { recursive: true });
-        await import_promises12.default.writeFile(resolvedFile, data, "utf-8");
-        res.status(200).send(success3("\u4FDD\u5B58\u6210\u529F"));
-      }
-    );
-  }
-});
-
-// src/routes/setting/modelMap/updatePrompt.ts
-var import_express161, import_promises13, import_path29, router161, updatePrompt_default;
-var init_updatePrompt = __esm({
-  "src/routes/setting/modelMap/updatePrompt.ts"() {
-    "use strict";
-    import_express161 = __toESM(require_express2());
-    init_responseFormat();
-    init_zod();
-    init_middleware();
-    import_promises13 = __toESM(require("fs/promises"));
-    import_path29 = __toESM(require("path"));
-    init_userConfig();
-    router161 = import_express161.default.Router();
-    updatePrompt_default = router161.post(
       "/",
       validateFields({
         name: external_exports.string().min(1),
@@ -268607,13 +268722,54 @@ var init_updatePrompt = __esm({
           return res.status(400).send(error53("\u975E\u6CD5\u6587\u4EF6\u540D"));
         }
         const modelPromptRoot = getModelPromptRootForUser();
-        const filePath = import_path29.default.join(modelPromptRoot, type, `${name28}.md`);
-        const resolvedRoot = import_path29.default.resolve(modelPromptRoot, type);
+        const dir = import_path29.default.join(modelPromptRoot, type);
+        const filePath = import_path29.default.join(dir, `${name28}.md`);
+        const resolvedRoot = import_path29.default.resolve(dir);
         const resolvedFile = import_path29.default.resolve(filePath);
         if (!resolvedFile.startsWith(resolvedRoot + import_path29.default.sep)) {
           return res.status(400).send(error53("\u975E\u6CD5\u8DEF\u5F84"));
         }
-        await import_promises13.default.mkdir(import_path29.default.dirname(resolvedFile), { recursive: true });
+        await import_promises12.default.mkdir(import_path29.default.dirname(resolvedFile), { recursive: true });
+        await import_promises12.default.writeFile(resolvedFile, data, "utf-8");
+        res.status(200).send(success3("\u4FDD\u5B58\u6210\u529F"));
+      }
+    );
+  }
+});
+
+// src/routes/setting/modelMap/updatePrompt.ts
+var import_express161, import_promises13, import_path30, router161, updatePrompt_default;
+var init_updatePrompt = __esm({
+  "src/routes/setting/modelMap/updatePrompt.ts"() {
+    "use strict";
+    import_express161 = __toESM(require_express2());
+    init_responseFormat();
+    init_zod();
+    init_middleware();
+    import_promises13 = __toESM(require("fs/promises"));
+    import_path30 = __toESM(require("path"));
+    init_userConfig();
+    router161 = import_express161.default.Router();
+    updatePrompt_default = router161.post(
+      "/",
+      validateFields({
+        name: external_exports.string().min(1),
+        data: external_exports.string(),
+        type: external_exports.enum(["image", "video"])
+      }),
+      async (req, res) => {
+        const { name: name28, data, type } = req.body;
+        if (import_path30.default.basename(name28) !== name28) {
+          return res.status(400).send(error53("\u975E\u6CD5\u6587\u4EF6\u540D"));
+        }
+        const modelPromptRoot = getModelPromptRootForUser();
+        const filePath = import_path30.default.join(modelPromptRoot, type, `${name28}.md`);
+        const resolvedRoot = import_path30.default.resolve(modelPromptRoot, type);
+        const resolvedFile = import_path30.default.resolve(filePath);
+        if (!resolvedFile.startsWith(resolvedRoot + import_path30.default.sep)) {
+          return res.status(400).send(error53("\u975E\u6CD5\u8DEF\u5F84"));
+        }
+        await import_promises13.default.mkdir(import_path30.default.dirname(resolvedFile), { recursive: true });
         await import_promises13.default.writeFile(resolvedFile, data, "utf-8");
         res.status(200).send(success3("\u66F4\u65B0\u6210\u529F"));
       }
@@ -268622,7 +268778,7 @@ var init_updatePrompt = __esm({
 });
 
 // src/routes/setting/pluginConfig/addPlugin.ts
-var import_express162, import_fs17, import_fast_glob3, import_path30, import_compressing2, router162, addPlugin_default;
+var import_express162, import_fs17, import_fast_glob3, import_path31, import_compressing2, router162, addPlugin_default;
 var init_addPlugin = __esm({
   "src/routes/setting/pluginConfig/addPlugin.ts"() {
     "use strict";
@@ -268633,7 +268789,7 @@ var init_addPlugin = __esm({
     init_zod();
     import_fs17 = __toESM(require("fs"));
     import_fast_glob3 = __toESM(require_out4());
-    import_path30 = __toESM(require("path"));
+    import_path31 = __toESM(require("path"));
     import_compressing2 = __toESM(require_compressing());
     router162 = import_express162.default.Router();
     addPlugin_default = router162.post(
@@ -268673,7 +268829,7 @@ var init_addPlugin = __esm({
         }
         const tempDir = utils_default.getPath(["temp", "plugin", utils_default.uuid()]);
         import_fs17.default.mkdirSync(tempDir, { recursive: true });
-        const zipPath = import_path30.default.join(tempDir, "plugin.zip");
+        const zipPath = import_path31.default.join(tempDir, "plugin.zip");
         import_fs17.default.writeFileSync(zipPath, zipBuffer);
         try {
           await import_compressing2.default.zip.uncompress(zipPath, tempDir);
@@ -268685,7 +268841,7 @@ var init_addPlugin = __esm({
             import_fs17.default.rmSync(tempDir, { recursive: true, force: true });
             return res.status(400).send(error53("\u538B\u7F29\u5305\u4E2D\u672A\u627E\u5230 manifest.json\uFF0C\u6BCF\u4E2A\u63D2\u4EF6\u5305\u5FC5\u987B\u5305\u542B manifest.json"));
           }
-          const manifestPath = import_path30.default.join(tempDir, manifestFiles[0]);
+          const manifestPath = import_path31.default.join(tempDir, manifestFiles[0]);
           const manifestContent = JSON.parse(import_fs17.default.readFileSync(manifestPath, "utf-8"));
           if (!manifestContent.id) {
             import_fs17.default.rmSync(tempDir, { recursive: true, force: true });
@@ -268705,7 +268861,7 @@ var init_addPlugin = __esm({
             import_fs17.default.rmSync(tempDir, { recursive: true, force: true });
             return res.status(400).send(error53(`\u63D2\u4EF6 ${pluginId} \u5DF2\u5B58\u5728\uFF0C\u8BF7\u4F7F\u7528\u66F4\u65B0\u63A5\u53E3`));
           }
-          const sourceDir = import_path30.default.dirname(manifestPath);
+          const sourceDir = import_path31.default.dirname(manifestPath);
           import_fs17.default.cpSync(sourceDir, pluginDir, { recursive: true });
           import_fs17.default.rmSync(tempDir, { recursive: true, force: true });
           res.status(200).send(success3(manifestContent, "\u63D2\u4EF6\u5B89\u88C5\u6210\u529F"));
@@ -268721,7 +268877,7 @@ var init_addPlugin = __esm({
 });
 
 // src/routes/setting/pluginConfig/deletePlugin.ts
-var import_express163, import_path31, import_fs18, router163, deletePlugin_default;
+var import_express163, import_path32, import_fs18, router163, deletePlugin_default;
 var init_deletePlugin = __esm({
   "src/routes/setting/pluginConfig/deletePlugin.ts"() {
     "use strict";
@@ -268731,7 +268887,7 @@ var init_deletePlugin = __esm({
     init_middleware();
     init_zod();
     init_is_path_inside();
-    import_path31 = __toESM(require("path"));
+    import_path32 = __toESM(require("path"));
     import_fs18 = __toESM(require("fs"));
     router163 = import_express163.default.Router();
     deletePlugin_default = router163.post(
@@ -268742,7 +268898,7 @@ var init_deletePlugin = __esm({
       async (req, res) => {
         const { id } = req.body;
         const pluginRoot = utils_default.getPath(["plugin"]);
-        const pluginDir = import_path31.default.resolve(pluginRoot, id);
+        const pluginDir = import_path32.default.resolve(pluginRoot, id);
         if (!isPathInside(pluginDir, pluginRoot)) {
           return res.status(400).send(error53("\u65E0\u6548\u7684\u8DEF\u5F84"));
         }
@@ -268761,7 +268917,7 @@ var init_deletePlugin = __esm({
 });
 
 // src/routes/setting/pluginConfig/getAllManifest.ts
-var import_express164, import_fast_glob4, import_path32, router164, getAllManifest_default;
+var import_express164, import_fast_glob4, import_path33, router164, getAllManifest_default;
 var init_getAllManifest = __esm({
   "src/routes/setting/pluginConfig/getAllManifest.ts"() {
     "use strict";
@@ -268769,7 +268925,7 @@ var init_getAllManifest = __esm({
     init_responseFormat();
     init_utils3();
     import_fast_glob4 = __toESM(require_out4());
-    import_path32 = __toESM(require("path"));
+    import_path33 = __toESM(require("path"));
     router164 = import_express164.default.Router();
     getAllManifest_default = router164.get("/", async (req, res) => {
       const plugintRoot = utils_default.getPath(["plugin"]);
@@ -268778,7 +268934,7 @@ var init_getAllManifest = __esm({
         onlyFiles: true
       });
       const allPaths = entries.map((i) => {
-        return import_path32.default.join("/plugin", i).replace(/\\/g, "/");
+        return import_path33.default.join("/plugin", i).replace(/\\/g, "/");
       });
       res.status(200).send(success3(allPaths));
     });
@@ -268786,7 +268942,7 @@ var init_getAllManifest = __esm({
 });
 
 // src/routes/setting/pluginConfig/getPlugin.ts
-var import_express165, import_fast_glob5, import_promises14, import_path33, router165, getPlugin_default;
+var import_express165, import_fast_glob5, import_promises14, import_path34, router165, getPlugin_default;
 var init_getPlugin = __esm({
   "src/routes/setting/pluginConfig/getPlugin.ts"() {
     "use strict";
@@ -268795,7 +268951,7 @@ var init_getPlugin = __esm({
     init_utils3();
     import_fast_glob5 = __toESM(require_out4());
     import_promises14 = __toESM(require("fs/promises"));
-    import_path33 = __toESM(require("path"));
+    import_path34 = __toESM(require("path"));
     router165 = import_express165.default.Router();
     getPlugin_default = router165.get("/", async (req, res) => {
       const plugintRoot = utils_default.getPath(["plugin"]);
@@ -268806,7 +268962,7 @@ var init_getPlugin = __esm({
       const allPlugin = [];
       console.log("%c Line:13 \u{1F36F} entries", "background:#b03734", entries);
       for (const item of entries) {
-        const content = await import_promises14.default.readFile(import_path33.default.join(plugintRoot, item), "utf-8");
+        const content = await import_promises14.default.readFile(import_path34.default.join(plugintRoot, item), "utf-8");
         const data = JSON.parse(content);
         allPlugin.push({ ...data, url: `/plugin/${data.id}` });
       }
@@ -268816,7 +268972,7 @@ var init_getPlugin = __esm({
 });
 
 // src/routes/setting/pluginConfig/getPluginInfo.ts
-var import_express166, import_path34, import_fs19, router166, getPluginInfo_default;
+var import_express166, import_path35, import_fs19, router166, getPluginInfo_default;
 var init_getPluginInfo = __esm({
   "src/routes/setting/pluginConfig/getPluginInfo.ts"() {
     "use strict";
@@ -268826,7 +268982,7 @@ var init_getPluginInfo = __esm({
     init_middleware();
     init_zod();
     init_is_path_inside();
-    import_path34 = __toESM(require("path"));
+    import_path35 = __toESM(require("path"));
     import_fs19 = __toESM(require("fs"));
     router166 = import_express166.default.Router();
     getPluginInfo_default = router166.post(
@@ -268838,14 +268994,14 @@ var init_getPluginInfo = __esm({
       async (req, res) => {
         const { id, filePath } = req.body;
         const pluginRoot = utils_default.getPath(["plugin"]);
-        const pluginDir = import_path34.default.resolve(pluginRoot, id);
+        const pluginDir = import_path35.default.resolve(pluginRoot, id);
         if (!isPathInside(pluginDir, pluginRoot) && pluginDir !== pluginRoot) {
           return res.status(400).send(error53("\u65E0\u6548\u7684\u63D2\u4EF6 id"));
         }
         if (!import_fs19.default.existsSync(pluginDir)) {
           return res.status(400).send(error53(`\u63D2\u4EF6 ${id} \u4E0D\u5B58\u5728`));
         }
-        const targetFile = import_path34.default.resolve(pluginDir, filePath);
+        const targetFile = import_path35.default.resolve(pluginDir, filePath);
         if (!isPathInside(targetFile, pluginDir) && targetFile !== pluginDir) {
           return res.status(400).send(error53("\u65E0\u6548\u7684\u6587\u4EF6\u8DEF\u5F84\uFF1A\u68C0\u6D4B\u5230\u8DEF\u5F84\u7A7F\u8D8A\u653B\u51FB"));
         }
@@ -268868,7 +269024,7 @@ var init_getPluginInfo = __esm({
 });
 
 // src/routes/setting/pluginConfig/updatePlugin.ts
-var import_express167, import_fs20, import_fast_glob6, import_path35, import_compressing3, router167, updatePlugin_default;
+var import_express167, import_fs20, import_fast_glob6, import_path36, import_compressing3, router167, updatePlugin_default;
 var init_updatePlugin = __esm({
   "src/routes/setting/pluginConfig/updatePlugin.ts"() {
     "use strict";
@@ -268879,7 +269035,7 @@ var init_updatePlugin = __esm({
     init_zod();
     import_fs20 = __toESM(require("fs"));
     import_fast_glob6 = __toESM(require_out4());
-    import_path35 = __toESM(require("path"));
+    import_path36 = __toESM(require("path"));
     import_compressing3 = __toESM(require_compressing());
     router167 = import_express167.default.Router();
     updatePlugin_default = router167.post(
@@ -268919,7 +269075,7 @@ var init_updatePlugin = __esm({
         }
         const tempDir = utils_default.getPath(["temp", "plugin", utils_default.uuid()]);
         import_fs20.default.mkdirSync(tempDir, { recursive: true });
-        const zipPath = import_path35.default.join(tempDir, "plugin.zip");
+        const zipPath = import_path36.default.join(tempDir, "plugin.zip");
         import_fs20.default.writeFileSync(zipPath, zipBuffer);
         try {
           await import_compressing3.default.zip.uncompress(zipPath, tempDir);
@@ -268931,7 +269087,7 @@ var init_updatePlugin = __esm({
             import_fs20.default.rmSync(tempDir, { recursive: true, force: true });
             return res.status(400).send(error53("\u538B\u7F29\u5305\u4E2D\u672A\u627E\u5230 manifest.json\uFF0C\u6BCF\u4E2A\u63D2\u4EF6\u5305\u5FC5\u987B\u5305\u542B manifest.json"));
           }
-          const manifestPath = import_path35.default.join(tempDir, manifestFiles[0]);
+          const manifestPath = import_path36.default.join(tempDir, manifestFiles[0]);
           const manifestContent = JSON.parse(import_fs20.default.readFileSync(manifestPath, "utf-8"));
           if (!manifestContent.id) {
             import_fs20.default.rmSync(tempDir, { recursive: true, force: true });
@@ -268952,7 +269108,7 @@ var init_updatePlugin = __esm({
             import_fs20.default.rmSync(tempDir, { recursive: true, force: true });
             return res.status(400).send(error53(`\u63D2\u4EF6 ${pluginId} \u4E0D\u5B58\u5728\uFF0C\u8BF7\u5148\u5B89\u88C5`));
           }
-          const sourceDir = import_path35.default.dirname(manifestPath);
+          const sourceDir = import_path36.default.dirname(manifestPath);
           import_fs20.default.rmSync(pluginDir, { recursive: true, force: true });
           import_fs20.default.cpSync(sourceDir, pluginDir, { recursive: true });
           import_fs20.default.rmSync(tempDir, { recursive: true, force: true });
@@ -269023,7 +269179,7 @@ var init_updatePrompt2 = __esm({
 });
 
 // src/routes/setting/skillManagement/getSkillContent.ts
-var import_express170, import_path36, fs37, router170, getSkillContent_default;
+var import_express170, import_path37, fs37, router170, getSkillContent_default;
 var init_getSkillContent = __esm({
   "src/routes/setting/skillManagement/getSkillContent.ts"() {
     "use strict";
@@ -269033,7 +269189,7 @@ var init_getSkillContent = __esm({
     init_zod();
     init_is_path_inside();
     init_utils3();
-    import_path36 = __toESM(require("path"));
+    import_path37 = __toESM(require("path"));
     fs37 = __toESM(require("fs"));
     router170 = import_express170.default.Router();
     getSkillContent_default = router170.post(
@@ -269042,9 +269198,9 @@ var init_getSkillContent = __esm({
         path: external_exports.string()
       }),
       async (req, res) => {
-        const { path: path40 } = req.body;
+        const { path: path41 } = req.body;
         const skillsRoot = utils_default.getPath(["skills"]);
-        const filePath = import_path36.default.join(skillsRoot, path40);
+        const filePath = import_path37.default.join(skillsRoot, path41);
         if (!isPathInside(filePath, skillsRoot)) {
           return res.status(400).send(error53("\u65E0\u6548\u7684\u8DEF\u5F84"));
         }
@@ -269077,7 +269233,7 @@ var init_getSkillList = __esm({
 });
 
 // src/routes/setting/skillManagement/saveSkillContent.ts
-var import_express172, import_path37, fs38, router172, saveSkillContent_default;
+var import_express172, import_path38, fs38, router172, saveSkillContent_default;
 var init_saveSkillContent = __esm({
   "src/routes/setting/skillManagement/saveSkillContent.ts"() {
     "use strict";
@@ -269087,7 +269243,7 @@ var init_saveSkillContent = __esm({
     init_zod();
     init_is_path_inside();
     init_utils3();
-    import_path37 = __toESM(require("path"));
+    import_path38 = __toESM(require("path"));
     fs38 = __toESM(require("fs"));
     router172 = import_express172.default.Router();
     saveSkillContent_default = router172.post(
@@ -269097,9 +269253,9 @@ var init_saveSkillContent = __esm({
         content: external_exports.string()
       }),
       async (req, res) => {
-        const { path: path40, content } = req.body;
+        const { path: path41, content } = req.body;
         const skillsRoot = utils_default.getPath(["skills"]);
-        const filePath = import_path37.default.join(skillsRoot, path40);
+        const filePath = import_path38.default.join(skillsRoot, path41);
         if (!isPathInside(filePath, skillsRoot)) {
           return res.status(400).send(error53("\u65E0\u6548\u7684\u8DEF\u5F84"));
         }
@@ -269195,7 +269351,7 @@ var init_addVendor = __esm({
         const result = vendorConfigSchema.safeParse(vendor);
         if (!result.success) {
           const issueLines = result.error.issues.map((issue3, index) => {
-            const path40 = issue3.path.length ? issue3.path.join(".") : "root";
+            const path41 = issue3.path.length ? issue3.path.join(".") : "root";
             let detail = issue3.message;
             if (issue3.code === "invalid_union") {
               const unionDetails = [
@@ -269207,7 +269363,7 @@ var init_addVendor = __esm({
                 detail = `${issue3.message}\uFF08${unionDetails.join("\uFF1B")}\uFF09`;
               }
             }
-            return `${index + 1}. ${path40}: ${detail}`;
+            return `${index + 1}. ${path41}: ${detail}`;
           });
           return res.status(400).send(error53(`vendor\u914D\u7F6E\u6821\u9A8C\u5931\u8D25\uFF0C\u5171 ${issueLines.length} \u5904:
 ${issueLines.join("\n")}`));
@@ -269305,14 +269461,14 @@ var init_addVendorModel = __esm({
 });
 
 // src/routes/setting/vendorConfig/deleteVendor.ts
-var import_express175, import_path38, import_fs21, router175, deleteVendor_default;
+var import_express175, import_path39, import_fs21, router175, deleteVendor_default;
 var init_deleteVendor = __esm({
   "src/routes/setting/vendorConfig/deleteVendor.ts"() {
     "use strict";
     import_express175 = __toESM(require_express2());
     init_responseFormat();
     init_middleware();
-    import_path38 = __toESM(require("path"));
+    import_path39 = __toESM(require("path"));
     import_fs21 = __toESM(require("fs"));
     init_utils3();
     init_zod();
@@ -269339,7 +269495,7 @@ var init_deleteVendor = __esm({
           model: null,
           vendorId: null
         });
-        import_fs21.default.rmSync(import_path38.default.join(utils_default.getPath("vendor"), `${id}.ts`), { recursive: true, force: true });
+        import_fs21.default.rmSync(import_path39.default.join(utils_default.getPath("vendor"), `${id}.ts`), { recursive: true, force: true });
         res.status(200).send(success3("\u5220\u9664\u6210\u529F"));
       }
     );
@@ -269466,6 +269622,7 @@ var init_getVendorList = __esm({
     init_userConfig();
     init_subrouter();
     init_vendorVisibility();
+    init_getPath();
     router179 = import_express179.default.Router();
     getVendorList_default = router179.post("/", async (req, res) => {
       await ensureSubrouterVendor();
@@ -269479,7 +269636,7 @@ var init_getVendorList = __esm({
             vendor = null;
           }
           if (!vendor) {
-            await utils_default.db("o_vendorConfig").where("id", item.id).delete();
+            if (isEletron()) await utils_default.db("o_vendorConfig").where("id", item.id).delete();
             return null;
           }
           const effective = await getEffectiveVendorConfig(item.id);
@@ -269514,6 +269671,7 @@ var init_modelTest = __esm({
     init_zod();
     init_dist22();
     init_userConfig();
+    init_requestContext();
     router180 = import_express180.default.Router();
     modelTest_default = router180.post(
       "/",
@@ -269592,8 +269750,10 @@ var init_modelTest = __esm({
             const reqFn = await utils_default.Ai[aiTypeFn[type]](`${id}:${modelName}`).run({
               ...reqConfig.modelData
             });
-            await reqFn.save(type == "video" ? "test.mp4" : "testImage.jpg");
-            const resultUrl = await utils_default.oss.getFileUrl(type == "video" ? "test.mp4" : "testImage.jpg");
+            const userId = getCurrentUserId();
+            const fileName = `modelTest/${userId ?? "local"}_${Date.now()}.${type == "video" ? "mp4" : "jpg"}`;
+            await reqFn.save(fileName);
+            const resultUrl = await utils_default.oss.getFileUrl(fileName);
             res.status(200).send(success3(resultUrl));
           }
         } catch (err) {
@@ -269896,6 +270056,57 @@ var init_updateCode = __esm({
   }
 });
 
+// src/utils/outboundUrl.ts
+function isPrivateIpv4(ip) {
+  const parts = ip.split(".").map((segment) => Number(segment));
+  if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+  const [a, b] = parts;
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a >= 224) return true;
+  return false;
+}
+function isPrivateIpv6(ip) {
+  const normalized = ip.toLowerCase();
+  if (normalized === "::" || normalized === "::1") return true;
+  if (normalized.startsWith("::ffff:")) {
+    const v42 = normalized.slice("::ffff:".length);
+    if (import_node_net.default.isIP(v42) === 4) return isPrivateIpv4(v42);
+  }
+  if (normalized.startsWith("fc") || normalized.startsWith("fd")) return true;
+  if (/^fe[89ab]/.test(normalized)) return true;
+  return false;
+}
+function isSafePublicHttpUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+  if (parsed.username || parsed.password) return false;
+  const hostname4 = parsed.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  if (!hostname4) return false;
+  if (hostname4 === "localhost" || hostname4.endsWith(".localhost") || hostname4.endsWith(".local") || hostname4.endsWith(".internal")) {
+    return false;
+  }
+  const ipType = import_node_net.default.isIP(hostname4);
+  if (ipType === 4) return !isPrivateIpv4(hostname4);
+  if (ipType === 6) return !isPrivateIpv6(hostname4);
+  return true;
+}
+var import_node_net;
+var init_outboundUrl = __esm({
+  "src/utils/outboundUrl.ts"() {
+    "use strict";
+    import_node_net = __toESM(require("node:net"));
+  }
+});
+
 // src/routes/setting/vendorConfig/updateVendorInputs.ts
 var import_express185, router185, updateVendorInputs_default;
 var init_updateVendorInputs = __esm({
@@ -269908,6 +270119,8 @@ var init_updateVendorInputs = __esm({
     init_zod();
     init_requestContext();
     init_userConfig();
+    init_getPath();
+    init_outboundUrl();
     router185 = import_express185.default.Router();
     updateVendorInputs_default = router185.post(
       "/",
@@ -269917,6 +270130,18 @@ var init_updateVendorInputs = __esm({
       }),
       async (req, res) => {
         const { id, inputValues } = req.body;
+        if (!isEletron()) {
+          for (const [key, value] of Object.entries(inputValues)) {
+            const trimmed = value.trim();
+            if (!trimmed) continue;
+            if (/url/i.test(key) || /^https?:\/\//i.test(trimmed)) {
+              const candidates = trimmed.split(/[\s,]+/).filter(Boolean);
+              if (candidates.some((candidate) => !isSafePublicHttpUrl(candidate))) {
+                return res.status(400).send(error53("\u6258\u7BA1\u7248\u4E0D\u5141\u8BB8\u914D\u7F6E\u5185\u7F51\u6216\u975E\u6CD5\u5730\u5740"));
+              }
+            }
+          }
+        }
         const userId = getCurrentUserId();
         if (userId) {
           const effective = await getEffectiveVendorConfig(id);
@@ -270773,12 +270998,12 @@ process.on("unhandledRejection", (reason, promise3) => {
   }
   console.error("Promise:", promise3);
 });
-process.on("uncaughtException", (error74) => {
+process.on("uncaughtException", (error69) => {
   console.error("[\u672A\u6355\u83B7\u7684\u5F02\u5E38]");
-  console.error("\u9519\u8BEF\u540D\u79F0:", error74.name);
-  console.error("\u9519\u8BEF\u6D88\u606F:", error74.message);
-  console.error("\u5806\u6808\u4FE1\u606F:", error74.stack);
-  console.error("\u5E8F\u5217\u5316\u8BE6\u60C5:", JSON.stringify(serializeError(error74), null, 2));
+  console.error("\u9519\u8BEF\u540D\u79F0:", error69.name);
+  console.error("\u9519\u8BEF\u6D88\u606F:", error69.message);
+  console.error("\u5806\u6808\u4FE1\u606F:", error69.stack);
+  console.error("\u5E8F\u5217\u5316\u8BE6\u60C5:", JSON.stringify(serializeError(error69), null, 2));
 });
 
 // src/env.ts
@@ -270874,10 +271099,11 @@ import { Express } from "express";
 }
 
 // src/app.ts
-var import_path39 = __toESM(require("path"));
+var import_path40 = __toESM(require("path"));
 var import_fs23 = __toESM(require("fs"));
 var import_zlib2 = __toESM(require("zlib"));
 var import_crypto4 = __toESM(require("crypto"));
+init_is_path_inside();
 
 // src/utils/image.ts
 var import_promises2 = __toESM(require("node:fs/promises"));
@@ -271782,6 +272008,9 @@ var BaseBlockBuilder = class {
     this._parent = _parent;
     this._notify = _notify;
   }
+  _block;
+  _parent;
+  _notify;
   /** 设置该块状态：pending / streaming / complete / stop / error */
   status(s) {
     this._block.status = s;
@@ -272074,6 +272303,8 @@ var MessageHandle = class extends BlockContainer {
     this._kit = _kit;
     this._notify = notify2;
   }
+  message;
+  _kit;
   _notify;
   _list() {
     const m = this.message;
@@ -272230,14 +272461,14 @@ var chatKit_default = ChatKit;
 // src/socket/routes/productionAgent.ts
 init_requestContext();
 init_isolation();
+init_sessionSigning();
 async function verifyToken(rawToken) {
-  const setting = await utils_default.db("o_setting").where("key", "tokenKey").select("value").first();
-  if (!setting) return null;
-  const { value: tokenKey } = setting;
   if (!rawToken) return null;
+  const tokenKey = await getSessionSigningKey();
+  if (!tokenKey) return null;
   const token = rawToken.replace("Bearer ", "");
   try {
-    const decoded = import_jsonwebtoken3.default.verify(token, tokenKey);
+    const decoded = import_jsonwebtoken3.default.verify(token, tokenKey, { algorithms: ["HS256"] });
     return normalizeAuthUser(decoded) ?? null;
   } catch (err) {
     return null;
@@ -272901,11 +273132,11 @@ var ResTool = class {
     return new MessageBuilder(this.socket, messageId, role, name28, datetime4);
   }
   // 发送错误消息
-  sendError(messageId, error74) {
+  sendError(messageId, error69) {
     this.socket.emit("message:update", {
       id: messageId,
       status: "error",
-      ext: { error: error74 }
+      ext: { error: error69 }
     });
   }
   // 发送完成状态
@@ -273461,14 +273692,14 @@ var resTool_default = ResTool;
 // src/socket/routes/scriptAgent.ts
 init_requestContext();
 init_isolation();
+init_sessionSigning();
 async function verifyToken2(rawToken) {
-  const setting = await utils_default.db("o_setting").where("key", "tokenKey").select("value").first();
-  if (!setting) return null;
-  const { value: tokenKey } = setting;
   if (!rawToken) return null;
+  const tokenKey = await getSessionSigningKey();
+  if (!tokenKey) return null;
   const token = rawToken.replace("Bearer ", "");
   try {
-    const decoded = import_jsonwebtoken4.default.verify(token, tokenKey);
+    const decoded = import_jsonwebtoken4.default.verify(token, tokenKey, { algorithms: ["HS256"] });
     return normalizeAuthUser(decoded) ?? null;
   } catch (err) {
     return null;
@@ -273579,6 +273810,37 @@ var socket_default = (io2) => {
 // src/app.ts
 init_getPath();
 init_requestContext();
+
+// src/middleware/desktopOperations.ts
+init_responseFormat();
+init_getPath();
+var desktopOperations = [
+  "/setting/dbConfig",
+  "/other/deleteAllData",
+  "/setting/loginConfig",
+  "/setting/vendorConfig/addVendor",
+  "/setting/vendorConfig/updateCode",
+  "/setting/vendorConfig/deleteVendor",
+  "/setting/vendorConfig/getCodeByLink",
+  "/setting/pluginConfig",
+  "/setting/skillManagement/saveSkillContent",
+  "/setting/logViewer/getLogs",
+  "/setting/fileManagement/openFolder",
+  "/plugin"
+];
+function restrictDesktopOperations(app2, desktop = isEletron()) {
+  const paths = desktopOperations.flatMap((path41) => [`/api${path41}`, path41]);
+  app2.use(paths, (req, res, next) => {
+    const peer = req.socket.remoteAddress;
+    if (desktop && (peer === "127.0.0.1" || peer === "::1" || peer === "::ffff:127.0.0.1")) {
+      return next();
+    }
+    res.status(403).send(error53("\u8BE5\u64CD\u4F5C\u4EC5\u652F\u6301\u672C\u673A\u684C\u9762\u7AEF"));
+  });
+}
+
+// src/app.ts
+init_sessionSigning();
 var app = (0, import_express192.default)();
 var server = import_node_http.default.createServer(app);
 var WEB_CACHE_VERSION = "v11";
@@ -274291,12 +274553,12 @@ function patchLegacyApiBaseUrls(content) {
   );
 }
 function prepareWebAssets(webDir) {
-  const indexPath = import_path39.default.join(webDir, "index.html");
+  const indexPath = import_path40.default.join(webDir, "index.html");
   if (!import_fs23.default.existsSync(indexPath)) return webDir;
   const indexStat = import_fs23.default.statSync(indexPath);
   const cacheKey = import_crypto4.default.createHash("sha256").update(`${WEB_CACHE_VERSION}:${webDir}:${indexStat.size}:${indexStat.mtimeMs}`).digest("hex").slice(0, 16);
   const cacheDir = utils_default.getPath(["web-cache", cacheKey]);
-  const cachedIndexPath = import_path39.default.join(cacheDir, "index.html");
+  const cachedIndexPath = import_path40.default.join(cacheDir, "index.html");
   if (import_fs23.default.existsSync(cachedIndexPath)) return cacheDir;
   import_fs23.default.mkdirSync(cacheDir, { recursive: true });
   let html = import_fs23.default.readFileSync(indexPath, "utf8");
@@ -274320,7 +274582,7 @@ function prepareWebAssets(webDir) {
     const scriptBuffer = Buffer.from(match[1], "utf8");
     const scriptHash = import_crypto4.default.createHash("sha256").update(scriptBuffer).digest("hex").slice(0, 12);
     const scriptFile = `${WEB_MAIN_SCRIPT_PREFIX}-${scriptHash}.js`;
-    const scriptPath = import_path39.default.join(cacheDir, scriptFile);
+    const scriptPath = import_path40.default.join(cacheDir, scriptFile);
     import_fs23.default.writeFileSync(scriptPath, match[1], "utf8");
     writeCompressedVariants(scriptPath, scriptBuffer);
     html = html.replace(match[0], `<script type="module" crossorigin src="./${scriptFile}"></script>`);
@@ -274331,18 +274593,18 @@ function prepareWebAssets(webDir) {
     const styleBuffer = Buffer.from(styleMatch[1], "utf8");
     const styleHash = import_crypto4.default.createHash("sha256").update(styleBuffer).digest("hex").slice(0, 12);
     const styleFile = `${WEB_STYLESHEET_PREFIX}-${styleHash}.css`;
-    const stylePath = import_path39.default.join(cacheDir, styleFile);
+    const stylePath = import_path40.default.join(cacheDir, styleFile);
     import_fs23.default.writeFileSync(stylePath, styleMatch[1], "utf8");
     writeCompressedVariants(stylePath, styleBuffer);
     html = html.replace(styleMatch[0], `<link rel="stylesheet" crossorigin href="./${styleFile}" />`);
   }
   for (const file3 of import_fs23.default.readdirSync(webDir)) {
     if (!file3.endsWith(".js")) continue;
-    const filePath = import_path39.default.join(webDir, file3);
+    const filePath = import_path40.default.join(webDir, file3);
     if (!import_fs23.default.statSync(filePath).isFile()) continue;
-    writeCompressedVariants(import_path39.default.join(cacheDir, file3), import_fs23.default.readFileSync(filePath));
+    writeCompressedVariants(import_path40.default.join(cacheDir, file3), import_fs23.default.readFileSync(filePath));
   }
-  import_fs23.default.writeFileSync(import_path39.default.join(cacheDir, "index.html"), html, "utf8");
+  import_fs23.default.writeFileSync(import_path40.default.join(cacheDir, "index.html"), html, "utf8");
   return cacheDir;
 }
 function writeCompressedVariants(targetPath, content) {
@@ -274350,7 +274612,7 @@ function writeCompressedVariants(targetPath, content) {
   import_fs23.default.writeFileSync(`${targetPath}.br`, import_zlib2.default.brotliCompressSync(content, { params: { [import_zlib2.default.constants.BROTLI_PARAM_QUALITY]: 5 } }));
 }
 function setWebStaticHeaders(res, filePath) {
-  if (import_path39.default.basename(filePath) === "index.html") {
+  if (import_path40.default.basename(filePath) === "index.html") {
     res.setHeader("Cache-Control", "no-cache");
     return;
   }
@@ -274361,14 +274623,17 @@ function setWebStaticHeaders(res, filePath) {
 function getStaticContentType(fileName) {
   return fileName.endsWith(".css") ? "text/css; charset=utf-8" : "application/javascript; charset=utf-8";
 }
-var projectIdFromIdRoutes = /* @__PURE__ */ new Set([
+function createRouteSet(routes) {
+  return new Set(routes.map((route) => route.toLowerCase()));
+}
+var projectIdFromIdRoutes = createRouteSet([
   "/api/project/delProject",
   "/api/project/editProject",
   "/api/general/getSingleProject",
   "/api/general/updateProject",
   "/api/general/generalStatistics"
 ]);
-var assetIdFromIdRoutes = /* @__PURE__ */ new Set([
+var assetIdFromIdRoutes = createRouteSet([
   "/api/assets/batchDelete",
   "/api/assets/delAssets",
   "/api/assets/saveAssets",
@@ -274380,24 +274645,25 @@ var assetIdFromIdRoutes = /* @__PURE__ */ new Set([
   "/api/production/assets/pollingImage",
   "/api/production/assets/updateAssetsUrl"
 ]);
-var scriptIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/script/delScript", "/api/script/exportScript", "/api/script/pollScriptAssets", "/api/script/updateScript"]);
-var storyboardIdFromIdRoutes = /* @__PURE__ */ new Set([
+var scriptIdFromIdRoutes = createRouteSet(["/api/script/delScript", "/api/script/exportScript", "/api/script/pollScriptAssets", "/api/script/updateScript"]);
+var storyboardIdFromIdRoutes = createRouteSet([
   "/api/production/storyboard/batchDelete",
   "/api/production/storyboard/editStoryboardInfo",
   "/api/production/storyboard/pollingImage",
   "/api/production/storyboard/removeFrame",
   "/api/production/storyboard/updateStoryboardUrl"
 ]);
-var novelIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/novel/batchDeleteNovel", "/api/novel/delNovel", "/api/novel/getNovelEventState", "/api/novel/updateNovel"]);
-var eventIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/novel/event/batchDeleteEvent", "/api/novel/event/deletEvent"]);
-var imageIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/assets/delImage", "/api/assetsGenerate/cancelGenerate"]);
-var videoIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/production/workbench/delVideo"]);
-var videoTrackIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/production/workbench/deleteTrack", "/api/production/workbench/updateVideoDuration", "/api/production/workbench/updateVideoPrompt"]);
-var flowIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/production/editImage/getImageFlow"]);
-var agentWorkDataIdFromIdRoutes = /* @__PURE__ */ new Set(["/api/scriptAgent/updateData"]);
-var scriptAssetsFieldRoutes = /* @__PURE__ */ new Set(["/api/script/addScript", "/api/script/updateScript"]);
+var novelIdFromIdRoutes = createRouteSet(["/api/novel/batchDeleteNovel", "/api/novel/delNovel", "/api/novel/getNovelEventState", "/api/novel/updateNovel"]);
+var eventIdFromIdRoutes = createRouteSet(["/api/novel/event/batchDeleteEvent", "/api/novel/event/deletEvent"]);
+var imageIdFromIdRoutes = createRouteSet(["/api/assets/delImage", "/api/assetsGenerate/cancelGenerate"]);
+var videoIdFromIdRoutes = createRouteSet(["/api/production/workbench/delVideo"]);
+var videoTrackIdFromIdRoutes = createRouteSet(["/api/production/workbench/deleteTrack", "/api/production/workbench/updateVideoDuration", "/api/production/workbench/updateVideoPrompt"]);
+var flowIdFromIdRoutes = createRouteSet(["/api/production/editImage/getImageFlow"]);
+var agentWorkDataIdFromIdRoutes = createRouteSet(["/api/scriptAgent/updateData"]);
+var scriptAssetsFieldRoutes = createRouteSet(["/api/script/addScript", "/api/script/updateScript"]);
 function getApiPath(req) {
-  return req.path.startsWith("/api/") ? req.path : `/api${req.path}`;
+  const normalized = req.path.replace(/\/+/g, "/").replace(/\/+$/, "").toLowerCase() || "/";
+  return normalized === "/api" || normalized.startsWith("/api/") ? normalized : `/api${normalized}`;
 }
 function asRecord(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
@@ -274478,16 +274744,16 @@ function collectRequestResourceIds(req) {
   if (projectIdFromIdRoutes.has(apiPath)) addIds(resourceIds.directProjectIds, collectIdsFromKeys(req, ["id", "ids"]));
   if (assetIdFromIdRoutes.has(apiPath)) addIds(resourceIds.assetIds, collectIdsFromKeys(req, ["id", "ids"]));
   if (scriptAssetsFieldRoutes.has(apiPath)) addIds(resourceIds.assetIds, collectIdsFromKeys(req, ["assets"]));
-  if (apiPath === "/api/assets/updateAudioAssets") {
+  if (apiPath === "/api/assets/updateaudioassets") {
     addIds(resourceIds.assetIds, collectNestedIdsByKey(body.assetsItem, "id"));
     addIds(resourceIds.assetIds, collectNestedIdsByKey(query.assetsItem, "id"));
   }
-  if (apiPath === "/api/assetsGenerate/batchGenerateImageAssets") {
+  if (apiPath === "/api/assetsgenerate/batchgenerateimageassets") {
     addIds(resourceIds.assetIds, collectNestedIdsByKey(body.items, "id"));
     addIds(resourceIds.assetIds, collectNestedIdsByKey(query.items, "id"));
   }
   if (scriptIdFromIdRoutes.has(apiPath)) addIds(resourceIds.scriptIds, collectIdsFromKeys(req, ["id", "ids"]));
-  if (apiPath === "/api/production/getFlowData" || apiPath === "/api/production/saveFlowData") {
+  if (apiPath === "/api/production/getflowdata" || apiPath === "/api/production/saveflowdata") {
     addIds(resourceIds.scriptIds, collectIdsFromKeys(req, ["episodesId"]));
   }
   if (storyboardIdFromIdRoutes.has(apiPath)) addIds(resourceIds.storyboardIds, collectIdsFromKeys(req, ["id", "ids"]));
@@ -274585,11 +274851,11 @@ async function assertProjectAccess(req, res, userId) {
 function sendPrecompressedStatic(cacheDir) {
   return (req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
-    const requestedFile = import_path39.default.basename(req.path);
+    const requestedFile = import_path40.default.basename(req.path);
     if (req.path !== `/${requestedFile}` || !/\.(?:js|css)$/i.test(requestedFile)) return next();
     const acceptEncoding = String(req.headers["accept-encoding"] || "");
-    const brotliPath = import_path39.default.join(cacheDir, `${requestedFile}.br`);
-    const gzipPath = import_path39.default.join(cacheDir, `${requestedFile}.gz`);
+    const brotliPath = import_path40.default.join(cacheDir, `${requestedFile}.br`);
+    const gzipPath = import_path40.default.join(cacheDir, `${requestedFile}.gz`);
     if (/\bbr\b/.test(acceptEncoding) && import_fs23.default.existsSync(brotliPath)) {
       res.setHeader("Content-Encoding", "br");
       res.setHeader("Content-Type", getStaticContentType(requestedFile));
@@ -274611,7 +274877,7 @@ async function checkPermissions() {
   const userDataPath = utils_default.getPath();
   try {
     import_fs23.default.mkdirSync(userDataPath, { recursive: true });
-    const testFile = import_path39.default.join(userDataPath, ".access_test");
+    const testFile = import_path40.default.join(userDataPath, ".access_test");
     import_fs23.default.writeFileSync(testFile, "test");
     import_fs23.default.unlinkSync(testFile);
   } catch (e) {
@@ -274641,6 +274907,7 @@ async function startServe(randomPort = false) {
   (0, import_express_ws.default)(app);
   app.use((0, import_morgan.default)("dev"));
   app.use((0, import_cors.default)({ origin: "*" }));
+  restrictDesktopOperations(app);
   app.use(import_express192.default.json({ limit: "100mb" }));
   app.use(import_express192.default.urlencoded({ extended: true, limit: "100mb" }));
   app.get("/healthz", (_2, res) => res.status(200).send("ok"));
@@ -274656,9 +274923,19 @@ async function startServe(randomPort = false) {
         req.url = req.url.slice(4) || "/";
       }
       if (req.query.size) {
-        const size = req.query.size;
-        const smallImageBaseDir = import_path39.default.join(ossDir, "smallImage");
-        const originalPath = import_path39.default.join(ossDir, req.path);
+        const size = String(req.query.size);
+        const resolvedOssDir = import_path40.default.resolve(ossDir);
+        const smallImageBaseDir = import_path40.default.resolve(resolvedOssDir, "smallImage");
+        let decodedPath;
+        try {
+          decodedPath = decodeURIComponent(req.path);
+        } catch {
+          return res.status(400).end();
+        }
+        const originalPath = import_path40.default.resolve(resolvedOssDir, `.${decodedPath}`);
+        if (!isPathInside(originalPath, resolvedOssDir)) {
+          return res.status(403).end();
+        }
         let sizeSubDir;
         let sizeOpts;
         const dimensMatch = size.match(/^(\d+)x(\d+)$/i);
@@ -274666,32 +274943,42 @@ async function startServe(randomPort = false) {
         if (dimensMatch) {
           const w = parseInt(dimensMatch[1], 10);
           const h = parseInt(dimensMatch[2], 10);
+          if (w < 1 || h < 1 || w > 2048 || h > 2048) {
+            return res.status(400).end();
+          }
           sizeSubDir = `${w}x${h}`;
           sizeOpts = { type: "dimensions", width: w, height: h };
         } else if (percentMatch) {
           const pct = parseFloat(percentMatch[1]);
+          if (!Number.isFinite(pct) || pct < 1 || pct > 100) {
+            return res.status(400).end();
+          }
           sizeSubDir = `${percentMatch[1]}p`;
           sizeOpts = { type: "percentage", value: pct };
         } else {
-          import_express192.default.static(ossDir, { acceptRanges: false })(req, res, next);
+          import_express192.default.static(ossDir)(req, res, next);
           return;
         }
-        const ext = import_path39.default.extname(req.path);
-        const base = import_path39.default.basename(req.path, ext);
-        const dir = import_path39.default.dirname(req.path);
-        const smallImagePath = import_path39.default.join(smallImageBaseDir, dir, `${base}_${sizeSubDir}${ext}`);
+        const relOriginal = import_path40.default.relative(resolvedOssDir, originalPath);
+        const ext = import_path40.default.extname(relOriginal);
+        const base = import_path40.default.basename(relOriginal, ext);
+        const dir = import_path40.default.dirname(relOriginal);
+        const smallImagePath = import_path40.default.resolve(smallImageBaseDir, dir, `${base}_${sizeSubDir}${ext}`);
+        if (!isPathInside(smallImagePath, smallImageBaseDir)) {
+          return res.status(403).end();
+        }
         ensureThumbnail(originalPath, smallImagePath, sizeOpts).then((thumbnailPath) => {
-          if (thumbnailPath) {
+          if (thumbnailPath && isPathInside(import_path40.default.resolve(thumbnailPath), smallImageBaseDir)) {
             res.sendFile(thumbnailPath);
           } else {
-            import_express192.default.static(ossDir, { acceptRanges: false })(req, res, next);
+            import_express192.default.static(ossDir)(req, res, next);
           }
         });
         return;
       }
       next();
     },
-    import_express192.default.static(ossDir, { acceptRanges: false }),
+    import_express192.default.static(ossDir),
     (_2, res) => res.status(404).end()
   );
   const pluginDir = utils_default.getPath("plugin");
@@ -274730,16 +275017,15 @@ async function startServe(randomPort = false) {
   }
   console.log("\u9759\u6001\u7F51\u7AD9\u76EE\u5F55:", webDir);
   app.use(async (req, res, next) => {
-    const setting = await utils_default.db("o_setting").where("key", "tokenKey").select("value").first();
-    if (!setting) return res.status(444).send({ message: "\u670D\u52A1\u5668\u79D8\u94A5\u672A\u914D\u7F6E\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458" });
-    const { value: tokenKey } = setting;
+    const tokenKey = await getSessionSigningKey();
+    if (!tokenKey) return res.status(444).send({ message: "\u670D\u52A1\u5668\u79D8\u94A5\u672A\u914D\u7F6E\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458" });
     const rawToken = req.headers.authorization || req.query.token || "";
     const token = rawToken.replace("Bearer ", "");
-    const apiPath = req.path.startsWith("/api/") ? req.path : `/api${req.path}`;
+    const apiPath = getApiPath(req);
     if (apiPath === "/api/login/login" || apiPath === "/api/model-service/login") return next();
     if (!token) return res.status(401).send({ message: "\u672A\u63D0\u4F9Btoken" });
     try {
-      const decoded = import_jsonwebtoken6.default.verify(token, tokenKey);
+      const decoded = import_jsonwebtoken6.default.verify(token, tokenKey, { algorithms: ["HS256"] });
       const authUser = normalizeAuthUser(decoded);
       if (!authUser) return res.status(401).send({ message: "\u65E0\u6548\u7684token" });
       req.user = decoded;
@@ -274755,10 +275041,12 @@ async function startServe(randomPort = false) {
     return res.status(404).send({ message: "API 404 Not Found" });
   });
   app.use((err, _2, res, __) => {
-    res.locals.message = err.message;
+    const status = typeof err?.status === "number" && err.status >= 400 && err.status < 600 ? err.status : 500;
+    const message = typeof err?.message === "string" && err.message ? err.message : "Internal Server Error";
+    res.locals.message = message;
     res.locals.error = err;
     console.error(err);
-    res.status(err.status || 500).send(err);
+    res.status(status).send({ message });
   });
   const configuredPort = Number.parseInt(process.env.PORT ?? "10588", 10);
   const port = randomPort ? 0 : Number.isFinite(configuredPort) ? configuredPort : 10588;

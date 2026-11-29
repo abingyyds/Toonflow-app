@@ -55,6 +55,7 @@ export default async (knex: Knex, forceInit: boolean = false): Promise<void> => 
         table.text("fileUrl");
         table.text("label");
         table.text("prompt");
+        table.integer("userId");
         table.primary(["id"]);
         table.unique(["id"]);
       },
@@ -1133,8 +1134,8 @@ export default async (knex: Knex, forceInit: boolean = false): Promise<void> => 
         table.text("name");
         table.text("intro");
         table.text("workFlow");
+        table.integer("userId");
         table.integer("createTime").notNullable();
-        table.primary(["id"]);
         table.unique(["id"]);
       },
     },

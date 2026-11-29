@@ -187,6 +187,8 @@ export default async (knex: Knex): Promise<void> => {
   await addColumn("o_subrouterAccount", "distributorId", "integer");
   await addColumn("o_subrouterAccount", "distributorSlug", "text");
   await addColumn("o_subrouterAccount", "distributorName", "text");
+  await addColumn("o_flowProject", "userId", "integer");
+  await addColumn("o_artStyle", "userId", "integer");
   await u.db("o_vendorConfig").whereIn("id", HIDDEN_BUILT_IN_VENDOR_IDS).delete();
   await u.db("o_userVendorConfig").whereIn("vendorId", HIDDEN_BUILT_IN_VENDOR_IDS).delete();
   //检测是否包含新增音色绑定提示词

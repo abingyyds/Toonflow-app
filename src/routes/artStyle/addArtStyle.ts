@@ -4,6 +4,7 @@ import { z } from "zod";
 import { v4 as uuidv4 } from "uuid";
 import { success } from "@/lib/responseFormat";
 import { validateFields } from "@/middleware/middleware";
+import { getCurrentUserId } from "@/utils/requestContext";
 const router = express.Router();
 
 export default router.post(
@@ -15,6 +16,7 @@ export default router.post(
   }),
   async (req, res) => {
     const { name, fileUrl, prompt } = req.body;
+    const userId = getCurrentUserId();
     const imagePath = `/artStyle/${uuidv4()}.jpg`;
     const matches = fileUrl.match(/^data:image\/\w+;base64,(.+)$/);
     const realBase64 = matches ? matches[1] : fileUrl;
@@ -24,6 +26,7 @@ export default router.post(
       fileUrl: imagePath,
       label: name,
       prompt,
+      userId: userId ?? null,
     });
     res.status(200).send(success("艺术风格添加成功"));
   },

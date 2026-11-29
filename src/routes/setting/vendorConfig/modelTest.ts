@@ -5,6 +5,7 @@ import u from "@/utils";
 import { z } from "zod";
 import { tool, jsonSchema } from "ai";
 import { getEffectiveVendorConfig } from "@/utils/userConfig";
+import { getCurrentUserId } from "@/utils/requestContext";
 const router = express.Router();
 
 // 检查语言模型
@@ -92,8 +93,10 @@ export default router.post(
         const reqFn = await u.Ai[aiTypeFn[type as "image" | "video"]](`${id}:${modelName}`).run({
           ...reqConfig.modelData,
         });
-        await reqFn.save(type == "video" ? "test.mp4" : "testImage.jpg");
-        const resultUrl = await u.oss.getFileUrl(type == "video" ? "test.mp4" : "testImage.jpg");
+        const userId = getCurrentUserId();
+        const fileName = `modelTest/${userId ?? "local"}_${Date.now()}.${type == "video" ? "mp4" : "jpg"}`;
+        await reqFn.save(fileName);
+        const resultUrl = await u.oss.getFileUrl(fileName);
         res.status(200).send(success(resultUrl));
       }
     } catch (err) {

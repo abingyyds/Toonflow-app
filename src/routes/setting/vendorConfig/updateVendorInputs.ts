@@ -5,6 +5,8 @@ import u from "@/utils";
 import { z } from "zod";
 import { getCurrentUserId } from "@/utils/requestContext";
 import { getEffectiveVendorConfig, upsertUserVendorConfig } from "@/utils/userConfig";
+import { isEletron } from "@/utils/getPath";
+import { isSafePublicHttpUrl } from "@/utils/outboundUrl";
 const router = express.Router();
 
 export default router.post(
@@ -15,6 +17,18 @@ export default router.post(
   }),
   async (req, res) => {
     const { id, inputValues } = req.body;
+    if (!isEletron()) {
+      for (const [key, value] of Object.entries(inputValues as Record<string, string>)) {
+        const trimmed = value.trim();
+        if (!trimmed) continue;
+        if (/url/i.test(key) || /^https?:\/\//i.test(trimmed)) {
+          const candidates = trimmed.split(/[\s,]+/).filter(Boolean);
+          if (candidates.some((candidate) => !isSafePublicHttpUrl(candidate))) {
+            return res.status(400).send(error("托管版不允许配置内网或非法地址"));
+          }
+        }
+      }
+    }
     const userId = getCurrentUserId();
 
     if (userId) {
