@@ -13,6 +13,7 @@ RUN npm config set registry https://registry.npmmirror.com/ && \
 
 ENV ELECTRON_SKIP_BINARY_DOWNLOAD=1
 ENV npm_config_electron_skip_binary_download=true
+ENV npm_config_onnxruntime_node_install_cuda=skip
 
 # Copy the repository contents into the image and install all dependencies
 COPY . .
