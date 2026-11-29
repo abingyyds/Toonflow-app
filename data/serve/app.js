@@ -236926,6 +236926,7 @@ __export(subrouter_exports, {
   formatSubrouterError: () => formatSubrouterError,
   getDefaultSubrouterLoginProviders: () => getDefaultSubrouterLoginProviders,
   getStoredSubrouterAccount: () => getStoredSubrouterAccount,
+  getSubrouterTurnstileConfig: () => getSubrouterTurnstileConfig,
   loginAndPrepareSubrouter: () => loginAndPrepareSubrouter,
   loginWithDefaultSubrouterProviders: () => loginWithDefaultSubrouterProviders,
   refreshStoredModels: () => refreshStoredModels,
@@ -237142,9 +237143,14 @@ function findReusableKey(items) {
   const key = existing.key || existing.api_key || existing.token;
   return { key: normalizeSubrouterAIKey(key), id: existing.id != null ? String(existing.id) : void 0 };
 }
-async function loginSubrouterAI(baseUrl, username, password, timeoutMs) {
+async function loginSubrouterAI(baseUrl, username, password, timeoutMs, turnstileToken) {
   const client = getAxios(baseUrl, {}, timeoutMs);
-  const res = await client.post("/api/user/login", { username, password });
+  const trimmedTurnstile = typeof turnstileToken === "string" ? turnstileToken.trim() : "";
+  const res = await client.post(
+    "/api/user/login",
+    { username, password },
+    trimmedTurnstile ? { params: { turnstile: trimmedTurnstile } } : void 0
+  );
   if (res.data?.success === false) throw new Error(res.data?.message || "\u6A21\u578B\u8D26\u53F7\u767B\u5F55\u5931\u8D25");
   const cookie = buildCookie(res.headers["set-cookie"]);
   if (!cookie) throw new Error("\u6A21\u578B\u8D26\u53F7\u767B\u5F55\u6210\u529F\u4F46\u672A\u8FD4\u56DE\u4F1A\u8BDD\u4FE1\u606F");
@@ -237718,14 +237724,39 @@ async function getStoredSubrouterAccount(userId, provider, baseUrl) {
   const row = await query.first();
   return row;
 }
+async function getSubrouterTurnstileConfig() {
+  const now2 = Date.now();
+  if (cachedTurnstileConfig && cachedTurnstileConfig.expiresAt > now2) {
+    return cachedTurnstileConfig.value;
+  }
+  const providers = await getDefaultSubrouterLoginProviders();
+  const subrouterProvider = providers.find((item) => item.provider === "subrouterai");
+  if (subrouterProvider) {
+    try {
+      const client = getAxios(subrouterProvider.baseUrl, {}, 5e3);
+      const res = await client.get("/api/status");
+      const data = res.data?.data ?? res.data ?? {};
+      const siteKey = typeof data?.turnstile_site_key === "string" ? data.turnstile_site_key.trim() : "";
+      const enabled = Boolean(data?.turnstile_check && siteKey);
+      const value = { enabled, siteKey: enabled ? siteKey : "" };
+      cachedTurnstileConfig = { value, expiresAt: now2 + 6e4 };
+      return value;
+    } catch {
+    }
+  }
+  const envSiteKey = (process.env.TOONFLOW_TURNSTILE_SITE_KEY || "").trim();
+  const fallback = { enabled: Boolean(envSiteKey), siteKey: envSiteKey };
+  cachedTurnstileConfig = { value: fallback, expiresAt: now2 + 15e3 };
+  return fallback;
+}
 async function authenticateSubrouter(options) {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
   if (isEletron()) {
-    return options.provider === "subrouterai" ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs) : loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
+    return options.provider === "subrouterai" ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs, options.turnstileToken) : loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
   }
   const trusted = configuredSubrouterLoginProviders().find((source) => source.provider === options.provider && apiBase(source.baseUrl) === apiBase(baseUrl));
   if (!trusted) throw new Error("\u6258\u7BA1\u7248\u4EC5\u652F\u6301\u5E73\u53F0\u914D\u7F6E\u7684\u6A21\u578B\u8D26\u53F7\u767B\u5F55");
-  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs);
+  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs, options.turnstileToken);
   if (!/^[1-9]\d*$/.test(login.externalUserId ?? "")) throw new Error("\u6A21\u578B\u8D26\u53F7\u767B\u5F55\u672A\u8FD4\u56DE\u6709\u6548\u7684\u7528\u6237 ID");
   return login;
 }
@@ -237764,13 +237795,13 @@ async function loginAndPrepareSubrouter(options) {
   const login = await authenticateSubrouter(options);
   return prepareSubrouterLogin(login, options.username, options.password);
 }
-async function loginWithDefaultSubrouterProviders(username, password) {
+async function loginWithDefaultSubrouterProviders(username, password, turnstileToken) {
   const providers = await getDefaultSubrouterLoginProviders();
   let lastAuthError;
   for (const provider of providers) {
     let login;
     try {
-      login = await authenticateSubrouter({ ...provider, username, password, timeoutMs: 1e4 });
+      login = await authenticateSubrouter({ ...provider, username, password, timeoutMs: 1e4, turnstileToken });
     } catch (err) {
       lastAuthError = err;
       continue;
@@ -237840,7 +237871,7 @@ async function selectSubrouterModel(userId, modelName, targets) {
 function formatSubrouterError(err) {
   return getErrorMessage6(err).replace(/subrouterai/gi, "\u6A21\u578B\u670D\u52A1").replace(/subrouter/gi, "\u6A21\u578B\u670D\u52A1").replace(/sub2api/gi, "\u6A21\u578B\u8D26\u53F7\u670D\u52A1");
 }
-var import_jsonwebtoken2, SUBROUTER_VENDOR_ID, SUBROUTER_VENDOR_VERSION, AUTO_KEY_PREFIX, INTERNAL_SUBROUTER_BASE_URL, SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY, DEFAULT_TEXT_AGENT_TARGETS;
+var import_jsonwebtoken2, SUBROUTER_VENDOR_ID, SUBROUTER_VENDOR_VERSION, AUTO_KEY_PREFIX, INTERNAL_SUBROUTER_BASE_URL, SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY, DEFAULT_TEXT_AGENT_TARGETS, cachedTurnstileConfig;
 var init_subrouter = __esm({
   "src/utils/subrouter.ts"() {
     "use strict";
@@ -237857,6 +237888,7 @@ var init_subrouter = __esm({
     INTERNAL_SUBROUTER_BASE_URL = "http://subrouter.railway.internal:8080";
     SUBROUTER_LOGIN_PROVIDERS_SETTING_KEY = "subrouterLoginProviders";
     DEFAULT_TEXT_AGENT_TARGETS = ["scriptAgent", "productionAgent", "universalAi"];
+    cachedTurnstileConfig = null;
   }
 });
 
@@ -246267,15 +246299,16 @@ var init_login = __esm({
         username: external_exports.string(),
         password: external_exports.string(),
         provider: external_exports.string().optional(),
-        baseUrl: external_exports.string().optional()
+        baseUrl: external_exports.string().optional(),
+        turnstileToken: external_exports.string().optional()
       }),
       async (req, res) => {
-        const { username, password, provider, baseUrl } = req.body;
+        const { username, password, provider, baseUrl, turnstileToken } = req.body;
         if (provider && baseUrl) {
           const loginProvider = normalizeLoginProvider(provider);
           if (!loginProvider) return res.status(400).send(error53("\u6A21\u578B\u8D26\u53F7\u767B\u5F55\u65B9\u5F0F\u4E0D\u53EF\u7528"));
           try {
-            const result = await loginAndPrepareSubrouter({ provider: loginProvider, baseUrl, username, password });
+            const result = await loginAndPrepareSubrouter({ provider: loginProvider, baseUrl, username, password, turnstileToken });
             return res.status(200).send(
               success3(
                 {
@@ -246310,7 +246343,7 @@ var init_login = __esm({
           return res.status(200).send(success3({ token: "Bearer " + token, name: data.name, id: data.id }, "\u767B\u5F55\u6210\u529F"));
         }
         try {
-          const result = await loginWithDefaultSubrouterProviders(username, password);
+          const result = await loginWithDefaultSubrouterProviders(username, password, turnstileToken);
           if (result) {
             return res.status(200).send(
               success3(
@@ -246357,7 +246390,8 @@ var init_login2 = __esm({
         provider: external_exports.string().min(1),
         baseUrl: external_exports.string().min(1),
         username: external_exports.string().min(1),
-        password: external_exports.string().min(1)
+        password: external_exports.string().min(1),
+        turnstileToken: external_exports.string().optional()
       }),
       async (req, res) => {
         const provider = normalizeLoginProvider2(req.body.provider);
@@ -273841,9 +273875,10 @@ function restrictDesktopOperations(app2, desktop = isEletron()) {
 
 // src/app.ts
 init_sessionSigning();
+init_subrouter();
 var app = (0, import_express192.default)();
 var server = import_node_http.default.createServer(app);
-var WEB_CACHE_VERSION = "v11";
+var WEB_CACHE_VERSION = "v12";
 var WEB_MAIN_SCRIPT_PREFIX = "toonflow-inline-main";
 var WEB_STYLESHEET_PREFIX = "toonflow-inline-style";
 var LONG_CACHE_SECONDS = 60 * 60 * 24 * 365;
@@ -274041,6 +274076,195 @@ function getWebApiBaseUrlPatch() {
     window.__TOONFLOW_BROWSER_API_BASE_URL__ = apiBaseUrl;
     window.__TOONFLOW_LOCKED_API_BASE_URL__ = apiBaseUrl;
   } catch (err) {}
+})();
+</script>`;
+}
+function getLoginTurnstilePatch() {
+  return `<script>
+(function () {
+  if (window.__TOONFLOW_TURNSTILE_PATCH__) return;
+  window.__TOONFLOW_TURNSTILE_PATCH__ = true;
+  if (location.protocol === "file:" || location.protocol === "toonflow:") return;
+
+  var state = {
+    enabled: false,
+    siteKey: "",
+    token: "",
+    widgetId: null,
+    scriptLoaded: false,
+    scriptLoading: false,
+    mounted: false,
+  };
+
+  function isLoginEndpoint(rawUrl) {
+    if (!rawUrl) return false;
+    try {
+      var parsed = new URL(String(rawUrl), location.href);
+      var p = parsed.pathname.replace(/\\/+$/, "").toLowerCase();
+      return (
+        p === "/api/login/login" ||
+        p === "/login/login" ||
+        p === "/api/model-service/login" ||
+        p === "/model-service/login"
+      );
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function injectTokenIntoBody(body) {
+    if (!state.token || typeof body !== "string") return body;
+    try {
+      var parsed = JSON.parse(body);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && !parsed.turnstileToken) {
+        parsed.turnstileToken = state.token;
+        return JSON.stringify(parsed);
+      }
+    } catch (err) {}
+    return body;
+  }
+
+  function resetWidget() {
+    state.token = "";
+    if (state.widgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+      try {
+        window.turnstile.reset(state.widgetId);
+      } catch (err) {}
+    }
+  }
+
+  var prevFetch = window.fetch;
+  if (typeof prevFetch === "function") {
+    window.fetch = function (input, init) {
+      var url = typeof Request !== "undefined" && input instanceof Request ? input.url : input;
+      var loginCall = isLoginEndpoint(url);
+      if (loginCall && init && typeof init.body === "string") {
+        init = Object.assign({}, init, { body: injectTokenIntoBody(init.body) });
+      }
+      var promise = prevFetch.call(this, input, init);
+      if (loginCall && promise && typeof promise.finally === "function") {
+        promise.finally(function () {
+          window.setTimeout(resetWidget, 300);
+        });
+      }
+      return promise;
+    };
+  }
+
+  var prevXhrOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__tfIsLogin = isLoginEndpoint(url);
+    return prevXhrOpen.apply(this, arguments);
+  };
+
+  var prevXhrSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function (body) {
+    if (this.__tfIsLogin) {
+      if (typeof body === "string") {
+        body = injectTokenIntoBody(body);
+      }
+      this.addEventListener("loadend", function () {
+        window.setTimeout(resetWidget, 300);
+      });
+    }
+    return prevXhrSend.call(this, body);
+  };
+
+  function ensureScript(onReady) {
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      state.scriptLoaded = true;
+      onReady();
+      return;
+    }
+    if (state.scriptLoading) return;
+    state.scriptLoading = true;
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      state.scriptLoaded = true;
+      state.scriptLoading = false;
+      onReady();
+    };
+    s.onerror = function () {
+      state.scriptLoading = false;
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function findLoginSubmitAnchor() {
+    var pwd = document.querySelector('input[type="password"]');
+    if (!pwd || !pwd.offsetParent) return null;
+    var form = pwd.closest("form") || pwd.parentElement;
+    if (!form) return null;
+    var buttons = form.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var text = (buttons[i].textContent || "").trim();
+      if (/\u767B\u5F55|login/i.test(text)) {
+        return { form: form, button: buttons[i] };
+      }
+    }
+    return null;
+  }
+
+  function mountTurnstile() {
+    if (!state.enabled || !state.siteKey) return;
+    var existing = document.getElementById("tf-turnstile-wrap");
+    if (existing && document.body.contains(existing)) return;
+    if (existing) existing.remove();
+    state.mounted = false;
+    state.widgetId = null;
+
+    var anchor = findLoginSubmitAnchor();
+    if (!anchor) return;
+
+    var wrap = document.createElement("div");
+    wrap.id = "tf-turnstile-wrap";
+    wrap.style.cssText = "display:flex;justify-content:center;margin:12px 0;min-height:65px;";
+    var target = anchor.button.closest(".el-form-item, .t-form__item, .ant-form-item") || anchor.button;
+    if (target && target.parentNode) {
+      target.parentNode.insertBefore(wrap, target);
+    } else {
+      anchor.form.appendChild(wrap);
+    }
+    state.mounted = true;
+
+    ensureScript(function () {
+      var container = document.getElementById("tf-turnstile-wrap");
+      if (!container || state.widgetId !== null || !window.turnstile) return;
+      state.widgetId = window.turnstile.render(container, {
+        sitekey: state.siteKey,
+        theme: "auto",
+        callback: function (token) {
+          state.token = token || "";
+        },
+        "expired-callback": function () {
+          state.token = "";
+        },
+        "error-callback": function () {
+          state.token = "";
+        },
+      });
+    });
+  }
+
+  fetch(location.origin + "/api/login/turnstile-config")
+    .then(function (r) { return r.json(); })
+    .then(function (json) {
+      var data = json && json.data ? json.data : {};
+      if (!data.enabled || !data.siteKey) return;
+      state.enabled = true;
+      state.siteKey = data.siteKey;
+      mountTurnstile();
+      var observer = new MutationObserver(function () {
+        if (!document.getElementById("tf-turnstile-wrap")) {
+          mountTurnstile();
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    })
+    .catch(function () {});
 })();
 </script>`;
 }
@@ -274564,6 +274788,7 @@ function prepareWebAssets(webDir) {
   let html = import_fs23.default.readFileSync(indexPath, "utf8");
   const hasPatchedApiBaseUrl = html.includes("window.__TOONFLOW_API_BASE_URL__");
   const hasModelServiceSettingsPatch = html.includes("window.__TOONFLOW_MODEL_SERVICE_SETTINGS__");
+  const hasTurnstilePatch = html.includes("window.__TOONFLOW_TURNSTILE_PATCH__");
   html = patchLegacyApiBaseUrls(html);
   if (!hasPatchedApiBaseUrl && !html.includes('(location.origin + "/api")')) {
     html = html.replace('<script type="module"', `${getWebApiBaseUrlPatch()}
@@ -274574,6 +274799,10 @@ function prepareWebAssets(webDir) {
   }
   if (!hasModelServiceSettingsPatch) {
     html = html.replace('<script type="module"', `${getModelServiceSettingsPatch()}
+    <script type="module"`);
+  }
+  if (!hasTurnstilePatch) {
+    html = html.replace('<script type="module"', `${getLoginTurnstilePatch()}
     <script type="module"`);
   }
   const inlineModuleScript = /<script type="module" crossorigin>([\s\S]*?)<\/script>/;
@@ -274911,6 +275140,10 @@ async function startServe(randomPort = false) {
   app.use(import_express192.default.json({ limit: "100mb" }));
   app.use(import_express192.default.urlencoded({ extended: true, limit: "100mb" }));
   app.get("/healthz", (_2, res) => res.status(200).send("ok"));
+  app.get(["/api/login/turnstile-config", "/login/turnstile-config"], async (_2, res) => {
+    const config3 = await getSubrouterTurnstileConfig();
+    res.status(200).send({ code: 200, data: config3 });
+  });
   const ossDir = utils_default.getPath("oss");
   if (!import_fs23.default.existsSync(ossDir)) {
     import_fs23.default.mkdirSync(ossDir, { recursive: true });

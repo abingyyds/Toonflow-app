@@ -21,10 +21,11 @@ import { isEletron } from "@/utils/getPath";
 import { normalizeAuthUser, runWithUser } from "@/utils/requestContext";
 import { restrictDesktopOperations } from "@/middleware/desktopOperations";
 import { getSessionSigningKey } from "@/utils/sessionSigning";
+import { getSubrouterTurnstileConfig } from "@/utils/subrouter";
 
 const app = express();
 const server = http.createServer(app);
-const WEB_CACHE_VERSION = "v11";
+const WEB_CACHE_VERSION = "v12";
 const WEB_MAIN_SCRIPT_PREFIX = "toonflow-inline-main";
 const WEB_STYLESHEET_PREFIX = "toonflow-inline-style";
 const LONG_CACHE_SECONDS = 60 * 60 * 24 * 365;
@@ -223,6 +224,196 @@ function getWebApiBaseUrlPatch() {
     window.__TOONFLOW_BROWSER_API_BASE_URL__ = apiBaseUrl;
     window.__TOONFLOW_LOCKED_API_BASE_URL__ = apiBaseUrl;
   } catch (err) {}
+})();
+</script>`;
+}
+
+function getLoginTurnstilePatch() {
+  return `<script>
+(function () {
+  if (window.__TOONFLOW_TURNSTILE_PATCH__) return;
+  window.__TOONFLOW_TURNSTILE_PATCH__ = true;
+  if (location.protocol === "file:" || location.protocol === "toonflow:") return;
+
+  var state = {
+    enabled: false,
+    siteKey: "",
+    token: "",
+    widgetId: null,
+    scriptLoaded: false,
+    scriptLoading: false,
+    mounted: false,
+  };
+
+  function isLoginEndpoint(rawUrl) {
+    if (!rawUrl) return false;
+    try {
+      var parsed = new URL(String(rawUrl), location.href);
+      var p = parsed.pathname.replace(/\\/+$/, "").toLowerCase();
+      return (
+        p === "/api/login/login" ||
+        p === "/login/login" ||
+        p === "/api/model-service/login" ||
+        p === "/model-service/login"
+      );
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function injectTokenIntoBody(body) {
+    if (!state.token || typeof body !== "string") return body;
+    try {
+      var parsed = JSON.parse(body);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && !parsed.turnstileToken) {
+        parsed.turnstileToken = state.token;
+        return JSON.stringify(parsed);
+      }
+    } catch (err) {}
+    return body;
+  }
+
+  function resetWidget() {
+    state.token = "";
+    if (state.widgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+      try {
+        window.turnstile.reset(state.widgetId);
+      } catch (err) {}
+    }
+  }
+
+  var prevFetch = window.fetch;
+  if (typeof prevFetch === "function") {
+    window.fetch = function (input, init) {
+      var url = typeof Request !== "undefined" && input instanceof Request ? input.url : input;
+      var loginCall = isLoginEndpoint(url);
+      if (loginCall && init && typeof init.body === "string") {
+        init = Object.assign({}, init, { body: injectTokenIntoBody(init.body) });
+      }
+      var promise = prevFetch.call(this, input, init);
+      if (loginCall && promise && typeof promise.finally === "function") {
+        promise.finally(function () {
+          window.setTimeout(resetWidget, 300);
+        });
+      }
+      return promise;
+    };
+  }
+
+  var prevXhrOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__tfIsLogin = isLoginEndpoint(url);
+    return prevXhrOpen.apply(this, arguments);
+  };
+
+  var prevXhrSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function (body) {
+    if (this.__tfIsLogin) {
+      if (typeof body === "string") {
+        body = injectTokenIntoBody(body);
+      }
+      this.addEventListener("loadend", function () {
+        window.setTimeout(resetWidget, 300);
+      });
+    }
+    return prevXhrSend.call(this, body);
+  };
+
+  function ensureScript(onReady) {
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      state.scriptLoaded = true;
+      onReady();
+      return;
+    }
+    if (state.scriptLoading) return;
+    state.scriptLoading = true;
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      state.scriptLoaded = true;
+      state.scriptLoading = false;
+      onReady();
+    };
+    s.onerror = function () {
+      state.scriptLoading = false;
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function findLoginSubmitAnchor() {
+    var pwd = document.querySelector('input[type="password"]');
+    if (!pwd || !pwd.offsetParent) return null;
+    var form = pwd.closest("form") || pwd.parentElement;
+    if (!form) return null;
+    var buttons = form.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var text = (buttons[i].textContent || "").trim();
+      if (/登录|login/i.test(text)) {
+        return { form: form, button: buttons[i] };
+      }
+    }
+    return null;
+  }
+
+  function mountTurnstile() {
+    if (!state.enabled || !state.siteKey) return;
+    var existing = document.getElementById("tf-turnstile-wrap");
+    if (existing && document.body.contains(existing)) return;
+    if (existing) existing.remove();
+    state.mounted = false;
+    state.widgetId = null;
+
+    var anchor = findLoginSubmitAnchor();
+    if (!anchor) return;
+
+    var wrap = document.createElement("div");
+    wrap.id = "tf-turnstile-wrap";
+    wrap.style.cssText = "display:flex;justify-content:center;margin:12px 0;min-height:65px;";
+    var target = anchor.button.closest(".el-form-item, .t-form__item, .ant-form-item") || anchor.button;
+    if (target && target.parentNode) {
+      target.parentNode.insertBefore(wrap, target);
+    } else {
+      anchor.form.appendChild(wrap);
+    }
+    state.mounted = true;
+
+    ensureScript(function () {
+      var container = document.getElementById("tf-turnstile-wrap");
+      if (!container || state.widgetId !== null || !window.turnstile) return;
+      state.widgetId = window.turnstile.render(container, {
+        sitekey: state.siteKey,
+        theme: "auto",
+        callback: function (token) {
+          state.token = token || "";
+        },
+        "expired-callback": function () {
+          state.token = "";
+        },
+        "error-callback": function () {
+          state.token = "";
+        },
+      });
+    });
+  }
+
+  fetch(location.origin + "/api/login/turnstile-config")
+    .then(function (r) { return r.json(); })
+    .then(function (json) {
+      var data = json && json.data ? json.data : {};
+      if (!data.enabled || !data.siteKey) return;
+      state.enabled = true;
+      state.siteKey = data.siteKey;
+      mountTurnstile();
+      var observer = new MutationObserver(function () {
+        if (!document.getElementById("tf-turnstile-wrap")) {
+          mountTurnstile();
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    })
+    .catch(function () {});
 })();
 </script>`;
 }
@@ -759,6 +950,7 @@ function prepareWebAssets(webDir: string) {
   let html = fs.readFileSync(indexPath, "utf8");
   const hasPatchedApiBaseUrl = html.includes("window.__TOONFLOW_API_BASE_URL__");
   const hasModelServiceSettingsPatch = html.includes("window.__TOONFLOW_MODEL_SERVICE_SETTINGS__");
+  const hasTurnstilePatch = html.includes("window.__TOONFLOW_TURNSTILE_PATCH__");
   html = patchLegacyApiBaseUrls(html);
 
   if (!hasPatchedApiBaseUrl && !html.includes("(location.origin + \"/api\")")) {
@@ -768,6 +960,9 @@ function prepareWebAssets(webDir: string) {
   }
   if (!hasModelServiceSettingsPatch) {
     html = html.replace("<script type=\"module\"", `${getModelServiceSettingsPatch()}\n    <script type="module"`);
+  }
+  if (!hasTurnstilePatch) {
+    html = html.replace("<script type=\"module\"", `${getLoginTurnstilePatch()}\n    <script type="module"`);
   }
 
   const inlineModuleScript = /<script type="module" crossorigin>([\s\S]*?)<\/script>/;
@@ -1172,6 +1367,10 @@ export default async function startServe(randomPort: Boolean = false) {
   app.use(express.json({ limit: "100mb" }));
   app.use(express.urlencoded({ extended: true, limit: "100mb" }));
   app.get("/healthz", (_, res) => res.status(200).send("ok"));
+  app.get(["/api/login/turnstile-config", "/login/turnstile-config"], async (_, res) => {
+    const config = await getSubrouterTurnstileConfig();
+    res.status(200).send({ code: 200, data: config });
+  });
 
   // oss 静态资源
   const ossDir = u.getPath("oss");

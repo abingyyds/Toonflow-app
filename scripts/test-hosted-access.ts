@@ -35,9 +35,14 @@ const desktopRoutes = [
 async function main() {
   const dataDir = await mkdtemp(join(tmpdir(), "toonflow-hosted-access-"));
   const fixtureSigningKey = "local-hosted-regression-fixture-only-key";
+  let seenTurnstileQuery: string | null = null;
   const fixtureGateway = createServer((req, res) => {
     res.setHeader("content-type", "application/json");
-    if (req.method === "POST" && req.url === "/api/user/login") {
+    const parsedUrl = new URL(req.url || "/", "http://127.0.0.1");
+    if (req.method === "GET" && parsedUrl.pathname === "/api/status") {
+      res.end(JSON.stringify({ success: true, data: { turnstile_check: true, turnstile_site_key: "fixture-turnstile-site-key" } }));
+    } else if (req.method === "POST" && parsedUrl.pathname === "/api/user/login") {
+      seenTurnstileQuery = parsedUrl.searchParams.get("turnstile");
       let body = "";
       req.on("data", (chunk) => { body += chunk; });
       req.on("end", () => {
@@ -46,9 +51,9 @@ async function main() {
         res.setHeader("set-cookie", "session=local-regression-fixture; Path=/");
         res.end(JSON.stringify({ success: true, data: { id: isSecondUser ? 102 : 101, username: isSecondUser ? "other-user" : "test-user" } }));
       });
-    } else if (req.url === "/api/token/") {
+    } else if (parsedUrl.pathname === "/api/token/") {
       res.end(JSON.stringify({ data: { items: [{ id: 123, name: "toonflow-auto-fixture", key: "local-qa-key" }] } }));
-    } else if (req.url === "/api/user/self/subrouter/models") {
+    } else if (parsedUrl.pathname === "/api/user/self/subrouter/models") {
       res.end(JSON.stringify({ data: [{ model_name: "fixture-text-model" }] }));
     } else {
       res.writeHead(404).end();
@@ -95,12 +100,18 @@ async function main() {
     }
     assert.ok(legacyKey, "the local fixture must have a legacy signing key");
 
+    const tsConfigRes = await fetch(`${url}/api/login/turnstile-config`);
+    assert.equal(tsConfigRes.status, 200, "turnstile-config must be accessible without auth");
+    const tsConfigJson = await tsConfigRes.json() as { data: { enabled: boolean; siteKey: string } };
+    assert.deepEqual(tsConfigJson.data, { enabled: true, siteKey: "fixture-turnstile-site-key" });
+
     const login = await fetch(`${url}/api/model-service/login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ provider: "subrouterai", baseUrl: gatewayUrl, username: "test-user", password: "test-password" }),
+      body: JSON.stringify({ provider: "subrouterai", baseUrl: gatewayUrl, username: "test-user", password: "test-password", turnstileToken: "fixture-ts-token" }),
     });
     assert.equal(login.status, 200, "login through the configured gateway must remain available");
+    assert.equal(seenTurnstileQuery, "fixture-ts-token", "turnstileToken must be forwarded as ?turnstile= query param");
     const { data: user } = await login.json() as { data: { token: string; id: number; name: string } };
     const authorization = user.token;
     const sessionCheck = await fetch(`${url}/api/model-service/status`, { method: "POST", headers: { authorization } });

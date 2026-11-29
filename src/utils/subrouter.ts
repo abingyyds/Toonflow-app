@@ -19,6 +19,12 @@ export interface SubrouterLoginOptions {
   username: string;
   password: string;
   timeoutMs?: number;
+  turnstileToken?: string;
+}
+
+export interface SubrouterTurnstileConfig {
+  enabled: boolean;
+  siteKey: string;
 }
 
 export interface NormalizedModel {
@@ -341,9 +347,20 @@ function findReusableKey(items: any[]): { key: string; id?: string } | undefined
   return { key: normalizeSubrouterAIKey(key), id: existing.id != null ? String(existing.id) : undefined };
 }
 
-async function loginSubrouterAI(baseUrl: string, username: string, password: string, timeoutMs?: number): Promise<LoginResult> {
+async function loginSubrouterAI(
+  baseUrl: string,
+  username: string,
+  password: string,
+  timeoutMs?: number,
+  turnstileToken?: string,
+): Promise<LoginResult> {
   const client = getAxios(baseUrl, {}, timeoutMs);
-  const res = await client.post("/api/user/login", { username, password });
+  const trimmedTurnstile = typeof turnstileToken === "string" ? turnstileToken.trim() : "";
+  const res = await client.post(
+    "/api/user/login",
+    { username, password },
+    trimmedTurnstile ? { params: { turnstile: trimmedTurnstile } } : undefined,
+  );
   if (res.data?.success === false) throw new Error(res.data?.message || "模型账号登录失败");
   const cookie = buildCookie(res.headers["set-cookie"]);
   if (!cookie) throw new Error("模型账号登录成功但未返回会话信息");
@@ -948,11 +965,40 @@ export async function getStoredSubrouterAccount(userId: number, provider?: Subro
   return row as StoredAccount | undefined;
 }
 
+let cachedTurnstileConfig: { value: SubrouterTurnstileConfig; expiresAt: number } | null = null;
+
+export async function getSubrouterTurnstileConfig(): Promise<SubrouterTurnstileConfig> {
+  const now = Date.now();
+  if (cachedTurnstileConfig && cachedTurnstileConfig.expiresAt > now) {
+    return cachedTurnstileConfig.value;
+  }
+
+  const providers = await getDefaultSubrouterLoginProviders();
+  const subrouterProvider = providers.find((item) => item.provider === "subrouterai");
+  if (subrouterProvider) {
+    try {
+      const client = getAxios(subrouterProvider.baseUrl, {}, 5000);
+      const res = await client.get("/api/status");
+      const data = res.data?.data ?? res.data ?? {};
+      const siteKey = typeof data?.turnstile_site_key === "string" ? data.turnstile_site_key.trim() : "";
+      const enabled = Boolean(data?.turnstile_check && siteKey);
+      const value = { enabled, siteKey: enabled ? siteKey : "" };
+      cachedTurnstileConfig = { value, expiresAt: now + 60_000 };
+      return value;
+    } catch {}
+  }
+
+  const envSiteKey = (process.env.TOONFLOW_TURNSTILE_SITE_KEY || "").trim();
+  const fallback = { enabled: Boolean(envSiteKey), siteKey: envSiteKey };
+  cachedTurnstileConfig = { value: fallback, expiresAt: now + 15_000 };
+  return fallback;
+}
+
 async function authenticateSubrouter(options: SubrouterLoginOptions): Promise<LoginResult> {
   const baseUrl = normalizeBaseUrl(options.baseUrl);
   if (isEletron()) {
     return options.provider === "subrouterai"
-      ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs)
+      ? loginSubrouterAI(baseUrl, options.username, options.password, options.timeoutMs, options.turnstileToken)
       : loginSub2API(baseUrl, options.username, options.password, options.timeoutMs);
   }
 
@@ -960,7 +1006,7 @@ async function authenticateSubrouter(options: SubrouterLoginOptions): Promise<Lo
   // The upstream user ID by itself does not identify a user at another gateway.
   const trusted = configuredSubrouterLoginProviders().find((source) => source.provider === options.provider && apiBase(source.baseUrl) === apiBase(baseUrl));
   if (!trusted) throw new Error("托管版仅支持平台配置的模型账号登录");
-  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs);
+  const login = await loginSubrouterAI(trusted.baseUrl, options.username, options.password, options.timeoutMs, options.turnstileToken);
   if (!/^[1-9]\d*$/.test(login.externalUserId ?? "")) throw new Error("模型账号登录未返回有效的用户 ID");
   return login;
 }
@@ -1005,13 +1051,17 @@ export async function loginAndPrepareSubrouter(options: SubrouterLoginOptions): 
   return prepareSubrouterLogin(login, options.username, options.password);
 }
 
-export async function loginWithDefaultSubrouterProviders(username: string, password: string): Promise<PreparedSubrouterLogin | undefined> {
+export async function loginWithDefaultSubrouterProviders(
+  username: string,
+  password: string,
+  turnstileToken?: string,
+): Promise<PreparedSubrouterLogin | undefined> {
   const providers = await getDefaultSubrouterLoginProviders();
   let lastAuthError: unknown;
   for (const provider of providers) {
     let login: LoginResult;
     try {
-      login = await authenticateSubrouter({ ...provider, username, password, timeoutMs: 10000 });
+      login = await authenticateSubrouter({ ...provider, username, password, timeoutMs: 10000, turnstileToken });
     } catch (err) {
       lastAuthError = err;
       continue;

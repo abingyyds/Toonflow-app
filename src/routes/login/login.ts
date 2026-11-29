@@ -24,15 +24,16 @@ export default router.post(
     password: z.string(),
     provider: z.string().optional(),
     baseUrl: z.string().optional(),
+    turnstileToken: z.string().optional(),
   }),
   async (req, res) => {
-    const { username, password, provider, baseUrl } = req.body;
+    const { username, password, provider, baseUrl, turnstileToken } = req.body;
 
     if (provider && baseUrl) {
       const loginProvider = normalizeLoginProvider(provider);
       if (!loginProvider) return res.status(400).send(error("模型账号登录方式不可用"));
       try {
-        const result = await loginAndPrepareSubrouter({ provider: loginProvider, baseUrl, username, password });
+        const result = await loginAndPrepareSubrouter({ provider: loginProvider, baseUrl, username, password, turnstileToken });
         return res.status(200).send(
           success(
             {
@@ -71,7 +72,7 @@ export default router.post(
     }
 
     try {
-      const result = await loginWithDefaultSubrouterProviders(username, password);
+      const result = await loginWithDefaultSubrouterProviders(username, password, turnstileToken);
       if (result) {
         return res.status(200).send(
           success(
